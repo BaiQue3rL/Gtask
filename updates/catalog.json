@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "revision": "2026-12-02.zenless-deadly-assault-3.4",
-  "publishedAt": "2026-12-02T14:47:20.347Z",
+  "revision": "2026-12-02.wuthering-waves-matrix-3.8",
+  "publishedAt": "2026-12-02T14:58:26.277Z",
   "games": [
     {
       "gameId": "genshin",
@@ -1932,6 +1932,18 @@
           ],
           "scheduleKind": "fixed_window",
           "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "endgame:endstate-matrix",
+          "title": "终焉矩阵",
+          "startsAt": "2026-11-18T20:00:00.000Z",
+          "endsAt": "2026-12-22T04:00:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/869645690047825113",
+          "category": "endgame",
+          "modeKey": "endstate-matrix",
+          "periodKey": "predicted:wuthering-waves:endstate-matrix:2026-11-18T20:00:00.000Z",
+          "scheduleKind": "remote_schedule",
+          "timeZone": "Asia/Shanghai"
         }
       ],
       "archives": [
@@ -1942,6 +1954,19 @@
         "ww:event:3.8:dreamland-wonders",
         "ww:event:3.8:where-the-wind-leads",
         "ww:event:3.8:tacet-field-double-drop"
+      ],
+      "scheduleUpdates": [
+        {
+          "key": "endstate-matrix:3.8-in-danger",
+          "sourceUrl": "https://www.taptap.cn/moment/869645690047825113",
+          "kind": "cycle_window",
+          "remoteKey": "endgame:endstate-matrix",
+          "modeKey": "endstate-matrix",
+          "periodKey": "predicted:wuthering-waves:endstate-matrix:2026-11-18T20:00:00.000Z",
+          "nominalStartsAt": "2026-11-18T20:00:00.000Z",
+          "startsAt": "2026-11-18T20:00:00.000Z",
+          "endsAt": "2026-12-22T04:00:00+08:00"
+        }
       ]
     }
   ]
