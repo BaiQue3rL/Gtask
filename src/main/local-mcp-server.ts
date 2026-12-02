@@ -107,7 +107,7 @@ const publicScheduleItemSchema = z.object({
   mapNodeKind: mapNodeKindSchema.nullable().optional(),
   parentRemoteKey: z.string().max(200).nullable().optional(),
   startsAt: isoDateSchema.nullable().optional()
-    .describe('新增活动必须提供完整开始时间；缺失时留研究并安排补查'),
+    .describe('未开放活动须提供可靠开始时间；已开放活动可依据公告或可靠观察填写起点'),
   endsAt: isoDateSchema.nullable().optional()
     .describe('新增活动必须提供完整结束时间；旧版 deadlineReview 仅保留读取兼容'),
   deadlineReview: deadlineReviewSchema.optional(),
