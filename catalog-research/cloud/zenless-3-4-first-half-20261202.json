@@ -1,0 +1,487 @@
+{
+  "schemaVersion": 1,
+  "gameId": "zenless",
+  "nodeKey": "zenless/3.3/version_end",
+  "checkedAt": "2026-12-02T10:06:49.227Z",
+  "baseMainSha": "0a6ed8a3f8203c6e3121be52697d61623f8c9f10",
+  "carriedNodes": [
+    "zenless/3.2/version_end",
+    "zenless/3.3/first_half_end"
+  ],
+  "auditComplete": false,
+  "catalogChanged": true,
+  "catalogRevision": "2026-12-02.zenless-3.4-first-half",
+  "pending": [
+    "「决战于黎明之前」480菲林游戏内签到的活动起止时间待独立活动规则或游戏活动面板核实。同名网页预约和回归的时段不适用。",
+    "危局强袭战3.4第一期官方注明12月2日04:00更新，现有14日锚点对应12月4日04:00。第一期实际截止及随后各期边界待确认，尚不能判断是一时变动还是新锚点。",
+    "拟境湮灭战：3.4更新公告及本轮定向补查仍未确认适用国服的持续周期三字段，历史pending继续保留。",
+    "官方前瞻给出1月1日的后段调频日期，但本轮未取得国服官方适用于整体下半的精确切换时刻。"
+  ],
+  "announcementReview": {
+    "checkedAt": "2026-12-02T10:06:49.227Z",
+    "games": [
+      {
+        "gameId": "zenless",
+        "coverage": "partial",
+        "checkedSources": [
+          "https://www.taptap.cn/app/234493/topic?type=official",
+          "https://www.taptap.cn/app/234493/topic?page=2&type=official",
+          "https://www.taptap.cn/app/234493/topic?page=3&type=official",
+          "https://www.taptap.cn/app/234493/topic?page=4&type=official",
+          "https://www.taptap.cn/app/234493/topic?page=7&type=official",
+          "https://www.taptap.cn/app/234493/topic?page=8&type=official",
+          "https://www.taptap.cn/app/234493/topic?page=9&type=official",
+          "https://www.taptap.cn/moment/861685253129898403?group_id=330333",
+          "https://www.taptap.cn/moment/876883340051874263",
+          "https://www.taptap.cn/moment/877105911565388181?group_id=330333",
+          "https://img2-tc.tapimg.com/moment/etag/tc_1796171129387_365967aad4eb3dbc.jpg/_tap_ugc.jpg",
+          "https://zenless.hoyoverse.com/zh-cn/news/167400",
+          "https://www.taptap.cn/moment/872895687367328295?group_id=330333",
+          "https://www.taptap.cn/moment/877109478565087988?group_id=330333",
+          "https://www.taptap.cn/moment/876422676959199405?group_id=330333",
+          "https://www.taptap.cn/moment/876785297755475472?group_id=330333",
+          "https://zenless.hoyoverse.com/zh-cn/news/167527",
+          "https://www.taptap.cn/moment/876424707224634761?group_id=330333",
+          "https://www.taptap.cn/moment/876788975702903065?group_id=330333",
+          "https://www.taptap.cn/moment/876786314928718982?group_id=330333"
+        ],
+        "evidencePath": "catalog-research/cloud/zenless-3-4-first-half-20261202.json",
+        "pending": [
+          "「决战于黎明之前」480菲林游戏内签到的活动起止时间待独立活动规则或游戏活动面板核实。同名网页预约和回归的时段不适用。",
+          "危局强袭战3.4第一期官方注明12月2日04:00更新，现有14日锚点对应12月4日04:00。第一期实际截止及随后各期边界待确认，尚不能判断是一时变动还是新锚点。",
+          "拟境湮灭战：3.4更新公告及本轮定向补查仍未确认适用国服的持续周期三字段，历史pending继续保留。",
+          "官方前瞻给出1月1日的后段调频日期，但本轮未取得国服官方适用于整体下半的精确切换时刻。"
+        ],
+        "eventNotices": {
+          "since": "2026-10-21T03:00:00.000Z",
+          "sources": [
+            "https://www.taptap.cn/app/234493/topic?type=official",
+            "https://www.taptap.cn/app/234493/topic?page=2&type=official",
+            "https://www.taptap.cn/app/234493/topic?page=3&type=official",
+            "https://www.taptap.cn/app/234493/topic?page=4&type=official",
+            "https://www.taptap.cn/app/234493/topic?page=7&type=official",
+            "https://www.taptap.cn/app/234493/topic?page=8&type=official",
+            "https://www.taptap.cn/app/234493/topic?page=9&type=official",
+            "https://www.taptap.cn/moment/861685253129898403?group_id=330333",
+            "https://www.taptap.cn/moment/876883340051874263",
+            "https://www.taptap.cn/moment/877105911565388181?group_id=330333",
+            "https://img2-tc.tapimg.com/moment/etag/tc_1796171129387_365967aad4eb3dbc.jpg/_tap_ugc.jpg",
+            "https://zenless.hoyoverse.com/zh-cn/news/167400",
+            "https://www.taptap.cn/moment/872895687367328295?group_id=330333",
+            "https://www.taptap.cn/moment/877109478565087988?group_id=330333"
+          ],
+          "status": "follow_up",
+          "reason": "从国服TapTap官方列表查到3.3更新节点，复用3.3下半记录，核对3.4上期原图、完整更新、独立规则与福利速递。当前缺游戏内签到独立时段；次日复核。12月23日另有一批已定时上半活动，安排对应开放日补查。",
+          "nextReviewKey": "3.4-first-half-notices-20261203"
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://www.taptap.cn/app/234493/topic?type=official"
+    },
+    {
+      "url": "https://www.taptap.cn/app/234493/topic?page=2&type=official"
+    },
+    {
+      "url": "https://www.taptap.cn/app/234493/topic?page=3&type=official"
+    },
+    {
+      "url": "https://www.taptap.cn/app/234493/topic?page=4&type=official"
+    },
+    {
+      "url": "https://www.taptap.cn/app/234493/topic?page=7&type=official"
+    },
+    {
+      "url": "https://www.taptap.cn/app/234493/topic?page=8&type=official"
+    },
+    {
+      "url": "https://www.taptap.cn/app/234493/topic?page=9&type=official"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/861685253129898403?group_id=330333"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/876883340051874263"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/877105911565388181?group_id=330333"
+    },
+    {
+      "url": "https://img2-tc.tapimg.com/moment/etag/tc_1796171129387_365967aad4eb3dbc.jpg/_tap_ugc.jpg"
+    },
+    {
+      "url": "https://zenless.hoyoverse.com/zh-cn/news/167400"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/872895687367328295?group_id=330333"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/877109478565087988?group_id=330333"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/876422676959199405?group_id=330333"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/876785297755475472?group_id=330333"
+    },
+    {
+      "url": "https://zenless.hoyoverse.com/zh-cn/news/167527"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/876424707224634761?group_id=330333"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/876788975702903065?group_id=330333"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/876786314928718982?group_id=330333"
+    }
+  ],
+  "reusedEvidence": [
+    "catalog-research/cloud/zenless-3-3-first-half-end-20261111.json",
+    "catalog-research/cloud/zenless-3-2-version-end.json"
+  ],
+  "decisions": [
+    {
+      "key": "event:3.4:special-visitor",
+      "title": "特别访客",
+      "status": "resolved",
+      "adoptedValue": {
+        "startsAt": "2026-12-02T11:00:00+08:00",
+        "endsAt": "2027-02-24T05:59:00+08:00"
+      },
+      "timeBasis": "nominal_maintenance",
+      "sources": [
+        "https://www.taptap.cn/moment/876785297755475472?group_id=330333",
+        "https://www.taptap.cn/moment/876883340051874263",
+        "https://www.taptap.cn/moment/876422676959199405?group_id=330333",
+        "https://www.taptap.cn/moment/877105911565388181?group_id=330333"
+      ]
+    },
+    {
+      "key": "event:3.4:lost-in-a-theatrical-dream",
+      "title": "戏梦不知归处",
+      "status": "resolved",
+      "adoptedValue": {
+        "startsAt": "2026-12-02T11:00:00+08:00",
+        "endsAt": "2027-01-12T03:59:00+08:00"
+      },
+      "timeBasis": "nominal_maintenance",
+      "sources": [
+        "https://zenless.hoyoverse.com/zh-cn/news/167527",
+        "https://www.taptap.cn/moment/876883340051874263",
+        "https://www.taptap.cn/moment/876422676959199405?group_id=330333",
+        "https://www.taptap.cn/moment/877105911565388181?group_id=330333"
+      ]
+    },
+    {
+      "key": "event:3.4:return-to-ridu",
+      "title": "回归丽都 梦现新生",
+      "status": "resolved",
+      "adoptedValue": {
+        "startsAt": "2026-12-02T11:00:00+08:00",
+        "endsAt": "2027-01-13T05:59:59+08:00"
+      },
+      "timeBasis": "nominal_maintenance",
+      "sources": [
+        "https://www.taptap.cn/moment/877109478565087988?group_id=330333",
+        "https://www.taptap.cn/moment/876883340051874263",
+        "https://www.taptap.cn/moment/876422676959199405?group_id=330333",
+        "https://www.taptap.cn/moment/877105911565388181?group_id=330333"
+      ]
+    },
+    {
+      "key": "event:3.4:premiere-rewards",
+      "title": "点映返礼",
+      "status": "resolved",
+      "adoptedValue": {
+        "startsAt": "2026-12-02T11:00:00+08:00",
+        "endsAt": "2027-01-13T05:59:00+08:00"
+      },
+      "timeBasis": "nominal_maintenance",
+      "sources": [
+        "https://www.taptap.cn/moment/876424707224634761?group_id=330333",
+        "https://www.taptap.cn/moment/876883340051874263",
+        "https://www.taptap.cn/moment/876422676959199405?group_id=330333",
+        "https://www.taptap.cn/moment/877105911565388181?group_id=330333"
+      ]
+    },
+    {
+      "key": "event:3.4:potential-preview-thunder",
+      "title": "潜能预演·惊雷飞羽",
+      "status": "resolved",
+      "adoptedValue": {
+        "startsAt": "2026-12-02T11:00:00+08:00",
+        "endsAt": "2027-01-13T05:59:00+08:00"
+      },
+      "timeBasis": "nominal_maintenance",
+      "sources": [
+        "https://www.taptap.cn/moment/876788975702903065?group_id=330333",
+        "https://www.taptap.cn/moment/876883340051874263",
+        "https://www.taptap.cn/moment/876422676959199405?group_id=330333",
+        "https://www.taptap.cn/moment/877105911565388181?group_id=330333"
+      ]
+    },
+    {
+      "key": "event:3.4:all-new-program",
+      "title": "全新放送",
+      "status": "resolved",
+      "adoptedValue": {
+        "startsAt": "2026-12-02T11:00:00+08:00",
+        "endsAt": "2027-01-12T03:59:00+08:00"
+      },
+      "timeBasis": "nominal_maintenance",
+      "sources": [
+        "https://www.taptap.cn/moment/876786314928718982?group_id=330333",
+        "https://www.taptap.cn/moment/876883340051874263",
+        "https://www.taptap.cn/moment/876422676959199405?group_id=330333",
+        "https://www.taptap.cn/moment/877105911565388181?group_id=330333"
+      ]
+    },
+    {
+      "key": "event:3.4:tea-party",
+      "title": "畅所欲言茶话会！",
+      "status": "resolved",
+      "adoptedValue": {
+        "startsAt": "2026-12-09T10:00:00+08:00",
+        "endsAt": "2027-01-04T03:59:00+08:00"
+      },
+      "timeBasis": "official_explicit",
+      "sources": [
+        "https://www.taptap.cn/moment/876883340051874263"
+      ]
+    },
+    {
+      "key": "event:3.4:regional-patrol-bounty",
+      "title": "先遣赏金-区域巡防",
+      "status": "resolved",
+      "adoptedValue": {
+        "startsAt": "2026-12-14T04:00:00+08:00",
+        "endsAt": "2026-12-19T03:59:00+08:00"
+      },
+      "timeBasis": "official_explicit",
+      "sources": [
+        "https://www.taptap.cn/moment/876883340051874263"
+      ]
+    },
+    {
+      "key": "event:3.4:heartfelt-messages",
+      "title": "心意不可思议！",
+      "status": "resolved",
+      "adoptedValue": {
+        "startsAt": "2026-12-16T10:00:00+08:00",
+        "endsAt": "2027-01-04T03:59:00+08:00"
+      },
+      "timeBasis": "official_explicit",
+      "sources": [
+        "https://www.taptap.cn/moment/876883340051874263"
+      ]
+    },
+    {
+      "key": "event:3.4:starbound-appointment",
+      "title": "星途赴约",
+      "status": "resolved",
+      "adoptedValue": {
+        "startsAt": "2026-12-23T10:00:00+08:00",
+        "endsAt": "2027-01-12T03:59:00+08:00"
+      },
+      "timeBasis": "official_explicit",
+      "sources": [
+        "https://www.taptap.cn/moment/876883340051874263"
+      ]
+    },
+    {
+      "key": "event:3.4:boopons-from-above",
+      "title": "「嗯呢」从天降",
+      "status": "resolved",
+      "adoptedValue": {
+        "startsAt": "2026-12-23T10:00:00+08:00",
+        "endsAt": "2027-01-12T03:59:00+08:00"
+      },
+      "timeBasis": "official_explicit",
+      "sources": [
+        "https://www.taptap.cn/moment/876883340051874263"
+      ]
+    },
+    {
+      "key": "event:3.4:full-volume-operation",
+      "title": "满格音浪大作战",
+      "status": "resolved",
+      "adoptedValue": {
+        "startsAt": "2026-12-23T10:00:00+08:00",
+        "endsAt": "2027-01-12T03:59:00+08:00"
+      },
+      "timeBasis": "official_explicit",
+      "sources": [
+        "https://www.taptap.cn/moment/876883340051874263"
+      ]
+    },
+    {
+      "key": "event:3.4:auction-tycoon",
+      "title": "迷宫诡域：拍卖大亨",
+      "status": "resolved",
+      "adoptedValue": {
+        "startsAt": "2026-12-02T11:00:00+08:00",
+        "endsAt": "2027-01-13T05:59:59+08:00"
+      },
+      "timeBasis": "nominal_maintenance",
+      "sources": [
+        "https://www.taptap.cn/moment/876883340051874263",
+        "https://www.taptap.cn/moment/876422676959199405?group_id=330333",
+        "https://www.taptap.cn/moment/877105911565388181?group_id=330333"
+      ]
+    },
+    {
+      "key": "event:3.4:opening-act-enter-the-knight",
+      "title": "启幕编演：骑士初临",
+      "status": "resolved",
+      "adoptedValue": {
+        "startsAt": "2026-12-02T11:00:00+08:00",
+        "endsAt": "2027-01-13T05:59:00+08:00"
+      },
+      "timeBasis": "nominal_maintenance",
+      "sources": [
+        "https://www.taptap.cn/moment/876883340051874263",
+        "https://www.taptap.cn/moment/876422676959199405?group_id=330333",
+        "https://www.taptap.cn/moment/877105911565388181?group_id=330333"
+      ]
+    },
+    {
+      "key": "event:3.4:return-to-ridu",
+      "status": "resolved",
+      "reason": "以完整更新公告给出的3.4更新后作为本期回归参与起点；11月20日同页还含预约、梦现追影和回归，不将容器开始日期套给本期回归。12月2日独立活动页明确补足截止的秒精度。",
+      "sources": [
+        "https://www.taptap.cn/moment/872895687367328295?group_id=330333",
+        "https://www.taptap.cn/moment/876883340051874263",
+        "https://www.taptap.cn/moment/877109478565087988?group_id=330333"
+      ]
+    },
+    {
+      "key": "map-catalog:zenless:subregion:tower-top-secret-room",
+      "status": "resolved",
+      "adoptedValue": {
+        "remoteKey": "map-catalog:zenless:subregion:tower-top-secret-room",
+        "title": "塔顶密室",
+        "sourceUrl": "https://www.taptap.cn/moment/876883340051874263",
+        "category": "exploration",
+        "mapNodeKind": "subregion",
+        "parentRemoteKey": "map-catalog:zenless:region:e27477172b3cccb95766",
+        "parentTitle": "罗斯凯利法"
+      },
+      "reason": "国服更新第五节列为罗斯凯利法子地区，更新后完成主线第三季第五章解锁。",
+      "sources": [
+        "https://www.taptap.cn/moment/876883340051874263"
+      ]
+    },
+    {
+      "key": "map:darkwater-research-center",
+      "status": "excluded",
+      "reason": "黑水基地属于迷宫诡域的可重复基地调查场景，区域通过该玩法匹配调查和跨区进入，现有证据支持其为玩法内部区域。",
+      "sources": [
+        "https://www.taptap.cn/moment/876883340051874263"
+      ]
+    },
+    {
+      "key": "3.4-version",
+      "status": "resolved",
+      "adoptedValue": {
+        "startsAt": "2026-12-02T11:00:00+08:00",
+        "endsAt": "2027-01-13T06:00:00+08:00"
+      },
+      "reason": "06:00开始维护，预计5小时，11:00是维护排期推算。公告明确42天、1月13日06:00结束，版本周期无需例行覆盖。",
+      "sources": [
+        "https://www.taptap.cn/moment/876883340051874263",
+        "https://www.taptap.cn/moment/876422676959199405?group_id=330333",
+        "https://www.taptap.cn/moment/877105911565388181?group_id=330333"
+      ]
+    },
+    {
+      "key": "3.4-half",
+      "status": "pending",
+      "adoptedValue": {
+        "date": "2027-01-01"
+      },
+      "reason": "前瞻给出卡芙卡1月1日加入，TapTap预约将其列为第二期。首期频段延续到1月12日，两批重叠，首期频段结束不用于判断半场。12月23日星途赴约在官方上期总览点名，同日另外两项按参与开始归入上半。1月1日起的同批活动留到下半节点。",
+      "sources": [
+        "https://zenless.hoyoverse.com/zh-cn/news/167400",
+        "https://www.taptap.cn/moment/877105911565388181?group_id=330333",
+        "https://www.taptap.cn/moment/876883340051874263",
+        "https://www.taptap.cn/moment/876423693687852343?group_id=330333",
+        "https://www.taptap.cn/game-event/14137"
+      ]
+    },
+    {
+      "key": "event:3.4:before-dawn-check-in",
+      "status": "pending",
+      "reason": "「决战于黎明之前」480菲林游戏内签到的活动起止时间待独立活动规则或游戏活动面板核实。同名网页预约和回归的时段不适用。",
+      "sources": [
+        "https://www.taptap.cn/moment/872895687367328295?group_id=330333",
+        "https://zenless.hoyoverse.com/zh-cn/news/167400",
+        "https://www.taptap.cn/moment/876883340051874263"
+      ]
+    },
+    {
+      "key": "endgame:deadly-assault",
+      "status": "pending",
+      "oldValue": "14日周期锚点预测2026-12-04 04:00",
+      "adoptedValue": null,
+      "reason": "危局强袭战3.4第一期官方注明12月2日04:00更新，现有14日锚点对应12月4日04:00。第一期实际截止及随后各期边界待确认，尚不能判断是一时变动还是新锚点。",
+      "sources": [
+        "https://www.taptap.cn/moment/876883340051874263"
+      ]
+    },
+    {
+      "key": "endgame:shiyu-defense",
+      "status": "resolved",
+      "reason": "公告更新三期增益内容，未给出改变开启规则的依据，继续使用既有周期定义。",
+      "sources": [
+        "https://www.taptap.cn/moment/876883340051874263"
+      ]
+    },
+    {
+      "key": "endgame:simulated-annihilation",
+      "status": "pending",
+      "reason": "拟境湮灭战：3.4更新公告及本轮定向补查仍未确认适用国服的持续周期三字段，历史pending继续保留。",
+      "sources": [
+        "https://www.taptap.cn/moment/876883340051874263",
+        "https://www.taptap.cn/moment/861685253129898403?group_id=330333"
+      ]
+    },
+    {
+      "key": "3.4-20270101-and-later",
+      "status": "deferred",
+      "candidates": [
+        "惊喜派送中",
+        "咔嚓！热点追踪！",
+        "数据悬赏-实战模拟"
+      ],
+      "reason": "公告的参与日期是1月1日或之后，留待下半节点收录。",
+      "sources": [
+        "https://www.taptap.cn/moment/876883340051874263",
+        "https://zenless.hoyoverse.com/zh-cn/news/167400"
+      ]
+    },
+    {
+      "key": "expired-and-ineligible",
+      "status": "excluded",
+      "reason": "3.3公开活动均已到期。网页预约和梦现追影在12月2日05:59收口，首日前瞻讨论已结束。频段及其附属试镜、城募、商城时装、维护邮件和社交讨论抽奖按其性质不收录。潜能预演为独立限时任务，沿用该系列既有收录标准。点映返礼为独立限时活动，单独参与目标而非商城商品。",
+      "sources": [
+        "https://www.taptap.cn/moment/876883340051874263",
+        "https://www.taptap.cn/moment/872895687367328295?group_id=330333"
+      ]
+    }
+  ],
+  "catalogSha256": "01be2c99481d261b4c1bf638a6566e8458b425d55c593cb0a572f3c4b2769eee",
+  "compiledAgainstMainSha": "f77923c51eb93d2ab2aafb22f6321dc7daa09b04",
+  "delivery": {
+    "pullRequestUrl": "https://github.com/BaiQue3rL/Gtask/pull/64",
+    "localChecks": [
+      "production build",
+      "real catalog compiler and consumer",
+      "34 planner tests",
+      "review and publication scope"
+    ]
+  }
+}

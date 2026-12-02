@@ -80,6 +80,18 @@
         "https://www.taptap.cn/moment/868821283758934283?group_id=330015"
       ],
       "checkedAt": "2026-11-12T03:08:48.310219Z"
+    },
+    {
+      "gameId": "zenless",
+      "periodKey": "3.4",
+      "node": "first_half_end",
+      "date": "2027-01-01",
+      "sources": [
+        "https://zenless.hoyoverse.com/zh-cn/news/167400",
+        "https://www.taptap.cn/game-event/14137",
+        "https://www.taptap.cn/moment/877105911565388181?group_id=330333"
+      ],
+      "checkedAt": "2026-12-02T10:06:49.227Z"
     }
   ],
   "periods": [
@@ -211,6 +223,20 @@
         "https://www.taptap.cn/moment/869528003246293506?group_id=330015"
       ],
       "checkedAt": "2026-11-12T03:08:48.310219Z"
+    },
+    {
+      "gameId": "zenless",
+      "periodKey": "3.4",
+      "startsAt": "2026-12-02T11:00:00+08:00",
+      "endsAt": "2027-01-13T06:00:00+08:00",
+      "firstHalfEndsAt": null,
+      "versionSources": [
+        "https://www.taptap.cn/moment/876883340051874263",
+        "https://www.taptap.cn/moment/876422676959199405?group_id=330333",
+        "https://www.taptap.cn/moment/877105911565388181?group_id=330333"
+      ],
+      "firstHalfSources": [],
+      "checkedAt": "2026-12-02T10:06:49.227Z"
     }
   ],
   "scheduleGaps": [
@@ -228,13 +254,12 @@
     {
       "gameId": "zenless",
       "periodKey": "3.4",
-      "reason": "已再次核验3.3版本结束为12月2日06:00 UTC+8；当前官方列表及一次3.4定向补查未取得3.4下半开始日期、版本结束或独立维护公告。保留既有下一版更边界，不平分版本，不安排缺口轮询。",
+      "reason": "官方前瞻给出1月1日的后段调频日期，但本轮未取得国服官方适用于整体下半的精确切换时刻。",
       "checkedSources": [
-        "https://www.taptap.cn/app/234493/topic?type=official",
-        "https://www.taptap.cn/app/234493/topic?page=2&type=official",
-        "https://www.taptap.cn/moment/861685253129898403?group_id=330333"
+        "https://zenless.hoyoverse.com/zh-cn/news/167400",
+        "https://www.taptap.cn/moment/877105911565388181?group_id=330333"
       ],
-      "checkedAt": "2026-11-11T04:06:32.604Z"
+      "checkedAt": "2026-12-02T10:06:49.227Z"
     },
     {
       "gameId": "wuthering-waves",
@@ -410,6 +435,24 @@
       "evidencePath": "catalog-research/cloud/star-rail-4-7-second-half-20261202.json",
       "completedAt": null,
       "notes": "同键恢复异器盈界，吸收本次已确认下半差异。独立规则及同期增补通告见关联补查。"
+    },
+    {
+      "key": "zenless/3.3/version_end",
+      "gameId": "zenless",
+      "periodKey": "3.3",
+      "node": "version_end",
+      "boundaryAt": "2026-12-02T06:00:00+08:00",
+      "status": "pending",
+      "attempts": 1,
+      "updatedAt": "2026-12-02T10:06:49.227Z",
+      "retryAt": null,
+      "branch": "codex/cloud-baseline/zenless-3-4-first-half-20261202",
+      "pullRequestUrl": "https://github.com/BaiQue3rL/Gtask/pull/64",
+      "catalogRevision": "2026-12-02.zenless-3.4-first-half",
+      "catalogSha256": "01be2c99481d261b4c1bf638a6566e8458b425d55c593cb0a572f3c4b2769eee",
+      "evidencePath": "catalog-research/cloud/zenless-3-4-first-half-20261202.json",
+      "completedAt": null,
+      "notes": "3.4确认的上半活动与地图差异已编入本次发布。游戏内签到、危局强袭战首期校时、精确下半边界及历史周期证据继续待核。"
     }
   ],
   "followUps": [
@@ -450,6 +493,48 @@
         "https://img2-tc.tapimg.com/moment/etag/Ftk76jMYt3LRbXXtbX9noqykA4JI_20261106165807.jpg/_tap_ugc.jpg",
         "https://www.taptap.cn/moment/872859636460424409?group_id=311675",
         "https://www.taptap.cn/moment/849349895214075347"
+      ]
+    },
+    {
+      "gameId": "zenless",
+      "key": "3.4-first-half-notices-20261203",
+      "targets": [
+        "events",
+        "cycles"
+      ],
+      "remoteKeys": [
+        "event:3.4:before-dawn-check-in",
+        "endgame:deadly-assault"
+      ],
+      "reviewAt": "2026-12-03T18:00:00+08:00",
+      "checkedAt": "2026-12-02T10:06:49.227Z",
+      "reason": "上半已开服，前瞻披露的游戏内签到未列入首日完整更新说明；次日公告批次可查独立规则及游戏活动面板。趁危局第一期仍开放同步查实倒计时，区分单期调整和锚点变更。",
+      "sources": [
+        "https://www.taptap.cn/app/234493/topic?type=official",
+        "https://www.taptap.cn/moment/876883340051874263",
+        "https://www.taptap.cn/moment/872895687367328295?group_id=330333",
+        "https://zenless.hoyoverse.com/zh-cn/news/167400",
+        "https://www.taptap.cn/moment/877105911565388181?group_id=330333"
+      ]
+    },
+    {
+      "gameId": "zenless",
+      "key": "3.4-dec23-events-20261223",
+      "targets": [
+        "events"
+      ],
+      "remoteKeys": [
+        "event:3.4:starbound-appointment",
+        "event:3.4:boopons-from-above",
+        "event:3.4:full-volume-operation"
+      ],
+      "reviewAt": "2026-12-23T18:00:00+08:00",
+      "checkedAt": "2026-12-02T10:06:49.227Z",
+      "reason": "官方上期总览及更新公告确认12月23日另有三项活动同批开启；届时核对独立公告、玩法字段和同批新增活动。",
+      "sources": [
+        "https://www.taptap.cn/app/234493/topic?type=official",
+        "https://www.taptap.cn/moment/876883340051874263",
+        "https://www.taptap.cn/moment/877105911565388181?group_id=330333"
       ]
     }
   ]

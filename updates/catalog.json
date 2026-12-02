@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "revision": "2026-12-02.star-rail-4.7-second-half",
-  "publishedAt": "2026-12-02T10:06:32.352Z",
+  "revision": "2026-12-02.zenless-3.4-first-half",
+  "publishedAt": "2026-12-02T10:06:49.227Z",
   "games": [
     {
       "gameId": "genshin",
@@ -1345,6 +1345,201 @@
           "remoteKey": "map-catalog:zenless:subregion:airspace-control-tower",
           "title": "[管制区]空域总控塔",
           "sourceUrl": "https://www.taptap.cn/moment/861685253129898403?group_id=330333",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:zenless:region:e27477172b3cccb95766",
+          "parentTitle": "罗斯凯利法"
+        },
+        {
+          "remoteKey": "event:3.4:special-visitor",
+          "title": "特别访客",
+          "startsAt": "2026-12-02T11:00:00+08:00",
+          "endsAt": "2027-02-24T05:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/876785297755475472?group_id=330333",
+          "category": "limited_event",
+          "activityTags": [
+            "sign-in"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.4:lost-in-a-theatrical-dream",
+          "title": "戏梦不知归处",
+          "startsAt": "2026-12-02T11:00:00+08:00",
+          "endsAt": "2027-01-12T03:59:00+08:00",
+          "sourceUrl": "https://zenless.hoyoverse.com/zh-cn/news/167527",
+          "category": "limited_event",
+          "activityTags": [
+            "story",
+            "quest"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.4:return-to-ridu",
+          "title": "回归丽都 梦现新生",
+          "startsAt": "2026-12-02T11:00:00+08:00",
+          "endsAt": "2027-01-13T05:59:59+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/877109478565087988?group_id=330333",
+          "category": "limited_event",
+          "activityTags": [
+            "web-event"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.4:premiere-rewards",
+          "title": "点映返礼",
+          "startsAt": "2026-12-02T11:00:00+08:00",
+          "endsAt": "2027-01-13T05:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/876424707224634761?group_id=330333",
+          "category": "limited_event",
+          "activityTags": [
+            "unknown"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.4:potential-preview-thunder",
+          "title": "潜能预演·惊雷飞羽",
+          "startsAt": "2026-12-02T11:00:00+08:00",
+          "endsAt": "2027-01-13T05:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/876788975702903065?group_id=330333",
+          "category": "limited_event",
+          "activityTags": [
+            "combat"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.4:all-new-program",
+          "title": "全新放送",
+          "startsAt": "2026-12-02T11:00:00+08:00",
+          "endsAt": "2027-01-12T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/876786314928718982?group_id=330333",
+          "category": "limited_event",
+          "activityTags": [
+            "sign-in"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.4:tea-party",
+          "title": "畅所欲言茶话会！",
+          "startsAt": "2026-12-09T10:00:00+08:00",
+          "endsAt": "2027-01-04T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/876883340051874263",
+          "category": "limited_event",
+          "activityTags": [
+            "quest"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.4:regional-patrol-bounty",
+          "title": "先遣赏金-区域巡防",
+          "startsAt": "2026-12-14T04:00:00+08:00",
+          "endsAt": "2026-12-19T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/876883340051874263",
+          "category": "limited_event",
+          "activityTags": [
+            "combat",
+            "double-reward"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.4:heartfelt-messages",
+          "title": "心意不可思议！",
+          "startsAt": "2026-12-16T10:00:00+08:00",
+          "endsAt": "2027-01-04T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/876883340051874263",
+          "category": "limited_event",
+          "activityTags": [
+            "story"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.4:starbound-appointment",
+          "title": "星途赴约",
+          "startsAt": "2026-12-23T10:00:00+08:00",
+          "endsAt": "2027-01-12T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/876883340051874263",
+          "category": "limited_event",
+          "activityTags": [
+            "sign-in"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.4:boopons-from-above",
+          "title": "「嗯呢」从天降",
+          "startsAt": "2026-12-23T10:00:00+08:00",
+          "endsAt": "2027-01-12T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/876883340051874263",
+          "category": "limited_event",
+          "activityTags": [
+            "sign-in"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.4:full-volume-operation",
+          "title": "满格音浪大作战",
+          "startsAt": "2026-12-23T10:00:00+08:00",
+          "endsAt": "2027-01-12T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/876883340051874263",
+          "category": "limited_event",
+          "activityTags": [
+            "unknown"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.4:auction-tycoon",
+          "title": "迷宫诡域：拍卖大亨",
+          "startsAt": "2026-12-02T11:00:00+08:00",
+          "endsAt": "2027-01-13T05:59:59+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/876883340051874263",
+          "category": "limited_event",
+          "activityTags": [
+            "management",
+            "challenge"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.4:opening-act-enter-the-knight",
+          "title": "启幕编演：骑士初临",
+          "startsAt": "2026-12-02T11:00:00+08:00",
+          "endsAt": "2027-01-13T05:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/876883340051874263",
+          "category": "limited_event",
+          "activityTags": [
+            "combat",
+            "challenge"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "map-catalog:zenless:subregion:tower-top-secret-room",
+          "title": "塔顶密室",
+          "sourceUrl": "https://www.taptap.cn/moment/876883340051874263",
           "category": "exploration",
           "mapNodeKind": "subregion",
           "parentRemoteKey": "map-catalog:zenless:region:e27477172b3cccb95766",
