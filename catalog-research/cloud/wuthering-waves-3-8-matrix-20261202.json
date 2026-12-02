@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "gameId": "wuthering-waves",
+  "checkedAt": "2026-12-02T14:58:26.277Z",
+  "scope": "核查正在开放的终焉矩阵第二周期官方截止。",
+  "parentEvidence": "catalog-research/cloud/wuthering-waves-3-8-baseline-20261112.json",
+  "catalogRevision": "2026-12-02.wuthering-waves-matrix-3.8",
+  "sources": [
+    {
+      "url": "https://www.taptap.cn/moment/869645690047825113",
+      "publishedAt": "2026-11-11",
+      "statement": "〖终焉矩阵〗第二周期「险境强袭」结束时间：2026年12月22日03:59（UTC+8）"
+    }
+  ],
+  "decisions": [
+    {
+      "key": "endgame:endstate-matrix",
+      "target": "cycles",
+      "status": "resolved",
+      "oldValue": {
+        "startsAt": "2026-11-18T20:00:00.000Z",
+        "endsAt": "2026-12-23T20:00:00.000Z"
+      },
+      "adoptedValue": {
+        "kind": "cycle_window",
+        "key": "endstate-matrix:3.8-in-danger",
+        "remoteKey": "endgame:endstate-matrix",
+        "modeKey": "endstate-matrix",
+        "periodKey": "predicted:wuthering-waves:endstate-matrix:2026-11-18T20:00:00.000Z",
+        "nominalStartsAt": "2026-11-18T20:00:00.000Z",
+        "startsAt": "2026-11-18T20:00:00.000Z",
+        "endsAt": "2026-12-22T04:00:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/869645690047825113"
+      },
+      "timeBasis": "official_explicit_minute",
+      "reason": "官方已公布第二周期截止。原有起点与3.8官方日历的11月19日相符。末分钟后以12月22日04:00作为排他边界。同一期校准，保留稳定期次和勾选。 累计清单同时校准同一个模式的起止，覆盖首次启动时按旧版本锚点算出11月18日的旧窗口。"
+    }
+  ]
+}
