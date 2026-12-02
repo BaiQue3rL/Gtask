@@ -186,10 +186,10 @@ const remoteCatalogFeedSchema = z.object({
         if (feed.schemaVersion === 1 || item.endsAt ||
           (item.startsAt && Date.parse(item.startsAt) > Date.parse(item.deadlineReview.checkedAt)) ||
           Date.parse(item.deadlineReview.checkedAt) > Date.parse(feed.publishedAt)) {
-          context.addIssue({ code: 'custom', message: '旧版缺截止记录必须提供限时、当前开放和已完成核查依据' })
+          context.addIssue({ code: 'custom', message: '待确认截止的活动须提供限时、当前开放和已完成核查的依据' })
         }
       } else if (!item.startsAt || !item.endsAt) {
-        context.addIssue({ code: 'custom', message: '限时活动必须提供完整时间；旧版缺截止记录仅保留读取兼容' })
+        context.addIssue({ code: 'custom', message: '限时活动须提供完整起止时间或已开放的截止复查记录' })
       }
     }
     if (gameIds.has(game.gameId)) {
