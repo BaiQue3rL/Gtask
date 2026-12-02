@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "gameId": "zenless",
+  "nodeKey": "zenless/3.3/version_end",
+  "checkedAt": "2026-12-02T14:50:37.296Z",
+  "baseMainSha": "633dfd2ae242f1a6016b9566697f29d542103123",
+  "originalRun": {
+    "url": "https://github.com/BaiQue3rL/Gtask/pull/64",
+    "evidencePath": "catalog-research/cloud/zenless-3-4-first-half-20261202.json",
+    "catalogRevision": "2026-12-02.zenless-3.4-first-half"
+  },
+  "auditComplete": false,
+  "catalogChanged": true,
+  "catalogRevision": "2026-12-02.zenless-deadly-assault-3.4",
+  "pending": [
+    "「决战于黎明之前」480菲林游戏内签到的活动起止时间待独立活动规则或游戏活动面板核实。同名网页预约和回归的时段不适用。",
+    "拟境湮灭战：3.4更新公告及本轮定向补查仍未确认适用国服的持续周期三字段，历史pending继续保留。",
+    "官方前瞻给出1月1日的后段调频日期，但本轮未取得国服官方适用于整体下半的精确切换时刻。"
+  ],
+  "sources": [
+    {
+      "url": "https://www.taptap.cn/moment/876883340051874263",
+      "publishedAt": "2026-12-02",
+      "statement": "3.4版本第一期「危局强袭战」更新时间为2026/12/02 04:00。"
+    },
+    {
+      "kind": "first_party_observation",
+      "provider": "miyoushe",
+      "endpoint": "miyoushe-zenless-deadly-assault",
+      "remoteKey": "endgame:deadly-assault",
+      "periodKey": "zenless:deadly-assault:690511",
+      "startsAt": "2026-12-01T20:00:00.000Z",
+      "endsAt": "2026-12-17T19:59:59.000Z",
+      "observedAt": "2026-12-02T11:36:58.911Z",
+      "timeZone": "Asia/Shanghai",
+      "statement": "国服危局强袭战第一期 12 月 2 日 04:00 开放，12 月 18 日 03:59:59 为最后一秒。"
+    },
+    {
+      "url": "https://www.taptap.cn/app/234493/topic?type=official",
+      "statement": "复核首日研究后可见的绝区零官方帖子、3.4上期总览和更新公告。"
+    },
+    {
+      "url": "https://zzz.mihoyo.com/news/167393",
+      "publishedAt": "2026-11-20",
+      "statement": "游戏内累计登录7日可领取480菲林。活动页所列12月2日05:59明确为网页预约及梦现追影截止。"
+    },
+    {
+      "url": "https://zzz.mihoyo.com/news/167408?fromGame=1&nolandscape=1",
+      "publishedAt": "2026-11-20",
+      "statement": "福利速递确认同名游戏内签到，未公布该签到独立开放时间。"
+    }
+  ],
+  "decisions": [
+    {
+      "key": "endgame:deadly-assault",
+      "target": "cycles",
+      "status": "resolved",
+      "oldValue": {
+        "currentStart": "2026-11-20T04:00:00+08:00",
+        "nextReset": "2026-12-04T04:00:00+08:00"
+      },
+      "adoptedValue": {
+        "key": "deadly-assault:3.4-period-1",
+        "sourceUrl": "https://www.taptap.cn/moment/876883340051874263",
+        "kind": "cycle_window",
+        "remoteKey": "endgame:deadly-assault",
+        "modeKey": "deadly-assault",
+        "periodKey": "zenless:deadly-assault:690511",
+        "nominalStartsAt": "2026-12-04T04:00:00+08:00",
+        "startsAt": "2026-12-02T04:00:00+08:00",
+        "endsAt": "2026-12-18T04:00:00+08:00"
+      },
+      "timeBasis": "official_notice_and_first_party_observation",
+      "reason": "公告明确首期提前到12月2日，米游社档期显示本期落回原规则的12月18日换期边界。按一次性提前处理，延续既有双周周五规则。以04:00作为前一期结束和下一期开启相接的排他边界，保留一秒精度的原始截止。累计清单先截止旧期，再发布当前例外。周五规则从已校准的接续边界生效，并以原名义起点12月4日作为计算锚点，支持在该名义日期之前识别已开例外。",
+      "sources": [
+        "https://www.taptap.cn/moment/876883340051874263",
+        "miyoushe-zenless-deadly-assault"
+      ]
+    },
+    {
+      "key": "endgame:shiyu-defense",
+      "target": "cycles",
+      "status": "resolved",
+      "reason": "国服第一方档期为11月27日04:00至12月11日03:59:59，紧接旧规则的12月11日04:00换期。"
+    }
+  ],
+  "announcementReview": {
+    "checkedAt": "2026-12-02T14:50:37.296Z",
+    "games": [
+      {
+        "gameId": "zenless",
+        "coverage": "partial",
+        "checkedSources": [
+          "https://www.taptap.cn/app/234493/topic?type=official",
+          "https://www.taptap.cn/app/234493/topic?page=2&type=official",
+          "https://www.taptap.cn/app/234493/topic?page=3&type=official",
+          "https://www.taptap.cn/app/234493/topic?page=4&type=official",
+          "https://www.taptap.cn/app/234493/topic?page=7&type=official",
+          "https://www.taptap.cn/app/234493/topic?page=8&type=official",
+          "https://www.taptap.cn/app/234493/topic?page=9&type=official",
+          "https://www.taptap.cn/moment/861685253129898403?group_id=330333",
+          "https://www.taptap.cn/moment/876883340051874263",
+          "https://www.taptap.cn/moment/877105911565388181?group_id=330333",
+          "https://img2-tc.tapimg.com/moment/etag/tc_1796171129387_365967aad4eb3dbc.jpg/_tap_ugc.jpg",
+          "https://zenless.hoyoverse.com/zh-cn/news/167400",
+          "https://www.taptap.cn/moment/872895687367328295?group_id=330333",
+          "https://www.taptap.cn/moment/877109478565087988?group_id=330333",
+          "https://www.taptap.cn/moment/876422676959199405?group_id=330333",
+          "https://www.taptap.cn/moment/876785297755475472?group_id=330333",
+          "https://zenless.hoyoverse.com/zh-cn/news/167527",
+          "https://www.taptap.cn/moment/876424707224634761?group_id=330333",
+          "https://www.taptap.cn/moment/876788975702903065?group_id=330333",
+          "https://www.taptap.cn/moment/876786314928718982?group_id=330333",
+          "https://zzz.mihoyo.com/news/167393",
+          "https://zzz.mihoyo.com/news/167408?fromGame=1&nolandscape=1"
+        ],
+        "evidencePath": "catalog-research/cloud/zenless-3-4-deadly-assault-20261202.json",
+        "pending": [
+          "「决战于黎明之前」480菲林游戏内签到的活动起止时间待独立活动规则或游戏活动面板核实。同名网页预约和回归的时段不适用。",
+          "拟境湮灭战：3.4更新公告及本轮定向补查仍未确认适用国服的持续周期三字段，历史pending继续保留。",
+          "官方前瞻给出1月1日的后段调频日期，但本轮未取得国服官方适用于整体下半的精确切换时刻。"
+        ],
+        "eventNotices": {
+          "since": "2026-10-21T03:00:00.000Z",
+          "sources": [
+            "https://www.taptap.cn/app/234493/topic?type=official",
+            "https://www.taptap.cn/app/234493/topic?page=2&type=official",
+            "https://www.taptap.cn/app/234493/topic?page=3&type=official",
+            "https://www.taptap.cn/app/234493/topic?page=4&type=official",
+            "https://www.taptap.cn/app/234493/topic?page=7&type=official",
+            "https://www.taptap.cn/app/234493/topic?page=8&type=official",
+            "https://www.taptap.cn/app/234493/topic?page=9&type=official",
+            "https://www.taptap.cn/moment/861685253129898403?group_id=330333",
+            "https://www.taptap.cn/moment/876883340051874263",
+            "https://www.taptap.cn/moment/877105911565388181?group_id=330333",
+            "https://img2-tc.tapimg.com/moment/etag/tc_1796171129387_365967aad4eb3dbc.jpg/_tap_ugc.jpg",
+            "https://zenless.hoyoverse.com/zh-cn/news/167400",
+            "https://www.taptap.cn/moment/872895687367328295?group_id=330333",
+            "https://www.taptap.cn/moment/877109478565087988?group_id=330333",
+            "https://zzz.mihoyo.com/news/167393",
+            "https://zzz.mihoyo.com/news/167408?fromGame=1&nolandscape=1"
+          ],
+          "status": "follow_up",
+          "reason": "复用原版更轮对3.3版更以来公告的核查，再检查当晚国服官方公告列表及同名游戏内签到规则。当前资料证实会提供480菲林签到，仍待证实游戏内当前开放。12月3日原活动补查继续。",
+          "nextReviewKey": "3.4-first-half-notices-20261203"
+        }
+      }
+    ]
+  }
+}
