@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "gameId": "star-rail",
+  "nodeKeys": [
+    "star-rail/4.6/version_end",
+    "star-rail/4.7/first_half_end"
+  ],
+  "checkedAt": "2026-12-02T10:06:32.352Z",
+  "auditComplete": false,
+  "unresolvedDecisionCount": 1,
+  "catalogChanged": true,
+  "sources": [
+    {
+      "url": "https://www.taptap.cn/app/224267/topic?type=official",
+      "official": true,
+      "facts": "从12月1日下半跃迁公告查至11月12日音乐活动，衔接此前完整更新说明和11月14日活动审计。中间新帖为展览馆、位面分裂独立规则、4.8赠礼预告等。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/867813797929160485?group_id=311675",
+      "official": true,
+      "publicationDate": "2026-11-07",
+      "facts": "4.7版本内容速览，第14张图列双倍活动。"
+    },
+    {
+      "url": "https://img2-tc.tapimg.com/moment/etag/Ftk76jMYt3LRbXXtbX9noqykA4JI_20261106165807.jpg/_tap_ugc.jpg",
+      "official": true,
+      "facts": "实际查看第14张原图。异器盈界12月11日04:00至12月23日03:59，位面分裂11月23日04:00至12月7日03:59。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/869248465039788964?group_id=311675",
+      "official": true,
+      "publicationDate": "2026-11-10",
+      "facts": "完整版本说明确认新地图、4.7结束时间12月23日06:00、高难正常换期、上半活动窗口和万象和鸣消耗抽取道具的参与机制。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/872859636460424409?group_id=311675",
+      "official": true,
+      "publicationDate": "2026-11-22",
+      "facts": "单项规则确认位面分裂区间，公告领先11月23日04:00开跑约一天。"
+    },
+    {
+      "url": "https://www.miyoushe.com/planet/article/79878794",
+      "official": true,
+      "facts": "下半返场与配套试用12月2日12:00开始；卡池和对应试用为跃迁附属。"
+    },
+    {
+      "url": "https://www.miyoushe.com/sr/article/79216272",
+      "official": true,
+      "publicationDate": "2026-10-30",
+      "facts": "独立领取规则确认4.7开场福利五项已收录条目截至12月23日05:59。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/849349895214075347",
+      "official": true,
+      "publicationDate": "2026-09-17",
+      "facts": "上一期独立异器盈界规则在9月19日04:00活动开启前两天刊发，可用于预测这一期补查时间。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/869911295674025985?group_id=311675",
+      "official": true,
+      "publicationDate": "2026-11-12",
+      "facts": "音乐网页活动11月29日23:59已结束，仍保留累计历史。"
+    },
+    {
+      "url": "https://www.hoyolab.com/accountcenter/postList?id=172534910",
+      "official": true,
+      "facts": "国际官方列表用于交叉检查增发公告。Discord Quest于12月1日结束，未发现适用国服的新增下半条目。"
+    },
+    {
+      "url": "https://www.miyoushe.com/zzz/article/79486222",
+      "official": true,
+      "facts": "国服开服确认欢闹厨房、成名之路、奇库寻遗已开放。"
+    }
+  ],
+  "decisions": [
+    {
+      "key": "event:4.7:realm-of-the-strange",
+      "status": "resolved",
+      "previousValue": "archived: second_half_not_yet_current",
+      "adoptedValue": {
+        "remoteKey": "event:4.7:realm-of-the-strange",
+        "title": "异器盈界",
+        "startsAt": "2026-12-11T04:00:00+08:00",
+        "endsAt": "2026-12-23T03:59:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/867813797929160485?group_id=311675",
+        "category": "limited_event",
+        "activityTags": [
+          "double-drop"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai"
+      },
+      "timeBasis": "official_exact_minute",
+      "sources": [
+        "https://www.taptap.cn/moment/867813797929160485?group_id=311675",
+        "https://img2-tc.tapimg.com/moment/etag/Ftk76jMYt3LRbXXtbX9noqykA4JI_20261106165807.jpg/_tap_ugc.jpg"
+      ],
+      "reason": "下半已自12月2日12:00开始；官方完整起止落在本下半。按原键upsert撤销暂缓记录。"
+    },
+    {
+      "key": "events:4.7:current-and-cross-half",
+      "status": "resolved",
+      "reason": "位面分裂及4.7上半其余9项仍有效的已发布条目按既有时间保留。无中生有已结束，留累计历史。"
+    },
+    {
+      "key": "events:4.7:excluded",
+      "status": "excluded",
+      "reason": "下半返场、锋芒崭露附属试用、幻乐秀场抽取池、万象和鸣累计消耗兑换、常驻货币战争赛季、社区宣传/攻略征集及4.8登录赠礼维持适用范围判断。"
+    },
+    {
+      "key": "cycles:4.7:version-change",
+      "status": "resolved",
+      "sources": [
+        "https://www.taptap.cn/moment/869248465039788964?group_id=311675"
+      ],
+      "reason": "末日幻影11月16日、虚构叙事11月30日、混沌回忆12月14日均04:00开始，下一轮分别是12月28日、1月11日、1月25日04:00，官方所列03:59为各末分钟，周期一致。异相仲裁继续随版更。无新增模式或例外。"
+    },
+    {
+      "key": "maps:4.7:version-change",
+      "status": "resolved",
+      "sources": [
+        "https://www.taptap.cn/moment/869248465039788964?group_id=311675"
+      ],
+      "evidencePath": "catalog-research/cloud/star-rail-4-7-maps-20261115.json",
+      "reason": "完整更新说明及既有核验确认点星船、瞬息欢愉已发布，均归属二相乐园；无其他版更新地图漏项。"
+    },
+    {
+      "key": "star-rail/4.7",
+      "status": "resolved",
+      "sources": [
+        "https://www.taptap.cn/moment/869248465039788964?group_id=311675",
+        "https://www.miyoushe.com/planet/article/79878794"
+      ],
+      "reason": "官方版本末为12月23日06:00，印证现有42天基准；12月2日12:00开始下半，现有上半截止11:59的分钟精度正确。"
+    }
+  ],
+  "pending": [
+    "「异器盈界」起止已由国服官方速览原图确认。下半对应的独立活动规则尚未发出，需查该公告是否更正时间，并核对同期补发的国服活动。"
+  ],
+  "announcementReview": {
+    "checkedAt": "2026-12-02T10:06:32.352Z",
+    "games": [
+      {
+        "gameId": "star-rail",
+        "coverage": "partial",
+        "checkedSources": [
+          "https://www.taptap.cn/app/224267/topic?type=official",
+          "https://www.taptap.cn/moment/867813797929160485?group_id=311675",
+          "https://img2-tc.tapimg.com/moment/etag/Ftk76jMYt3LRbXXtbX9noqykA4JI_20261106165807.jpg/_tap_ugc.jpg",
+          "https://www.taptap.cn/moment/869248465039788964?group_id=311675",
+          "https://www.taptap.cn/moment/872859636460424409?group_id=311675",
+          "https://www.miyoushe.com/planet/article/79878794",
+          "https://www.miyoushe.com/sr/article/79216272",
+          "https://www.taptap.cn/moment/849349895214075347",
+          "https://www.taptap.cn/moment/869911295674025985?group_id=311675",
+          "https://www.hoyolab.com/accountcenter/postList?id=172534910",
+          "https://www.miyoushe.com/zzz/article/79486222"
+        ],
+        "evidencePath": "catalog-research/cloud/star-rail-4-7-second-half-20261202.json",
+        "pending": [
+          "「异器盈界」起止已由国服官方速览原图确认。下半对应的独立活动规则尚未发出，需查该公告是否更正时间，并核对同期补发的国服活动。"
+        ],
+        "eventNotices": {
+          "since": "2026-11-11T03:00:00.000Z",
+          "sources": [
+            "https://www.taptap.cn/app/224267/topic?type=official",
+            "https://www.taptap.cn/moment/867813797929160485?group_id=311675",
+            "https://img2-tc.tapimg.com/moment/etag/Ftk76jMYt3LRbXXtbX9noqykA4JI_20261106165807.jpg/_tap_ugc.jpg",
+            "https://www.taptap.cn/moment/869248465039788964?group_id=311675",
+            "https://www.taptap.cn/moment/872859636460424409?group_id=311675",
+            "https://www.miyoushe.com/planet/article/79878794",
+            "https://www.taptap.cn/moment/869911295674025985?group_id=311675",
+            "https://www.hoyolab.com/accountcenter/postList?id=172534910"
+          ],
+          "status": "follow_up",
+          "nextReviewKey": "4.7-second-half-20261210-notices",
+          "reason": "从11月11日版更衔接到12月2日已刊国服通告，核对活动速览原图及独立规则。异器盈界完整窗口可立即恢复；按同类规则在开启前1–2天发布的惯例，于12月10日傍晚补查最后一批已知下半活动公告。"
+        }
+      }
+    ]
+  },
+  "delivery": {
+    "branch": "codex/cloud-baseline/star-rail-4-7-second-half-20261202",
+    "catalogRevision": "2026-12-02.star-rail-4.7-second-half",
+    "catalogSha256": "3542e86542dba1fc511d2a3ea72b3a843ceafd16210115d0adb303d94ec57cc6",
+    "validation": "真实 catalog:check 已编译累计清单并经真实消费者导入。"
+  }
+}

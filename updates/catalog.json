@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "revision": "2026-11-24.genshin-7.2-second-half",
-  "publishedAt": "2026-11-24T10:00:11.144Z",
+  "revision": "2026-12-02.star-rail-4.7-second-half",
+  "publishedAt": "2026-12-02T10:06:32.352Z",
   "games": [
     {
       "gameId": "genshin",
@@ -848,13 +848,25 @@
           "mapNodeKind": "subregion",
           "parentRemoteKey": "map-catalog:star-rail:region:406b67ad56fd72dd630b",
           "parentTitle": "二相乐园"
+        },
+        {
+          "remoteKey": "event:4.7:realm-of-the-strange",
+          "title": "异器盈界",
+          "startsAt": "2026-12-11T04:00:00+08:00",
+          "endsAt": "2026-12-23T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/867813797929160485?group_id=311675",
+          "category": "limited_event",
+          "activityTags": [
+            "double-drop"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
         }
       ],
       "archives": [
         "hot-update-test:star-rail:events:v1",
         "hot-update-test:star-rail:cycles:v1",
-        "hot-update-test:star-rail:exploration:v1",
-        "event:4.7:realm-of-the-strange"
+        "hot-update-test:star-rail:exploration:v1"
       ],
       "scheduleUpdates": [
         {
