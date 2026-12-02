@@ -452,7 +452,7 @@
       "catalogSha256": "01be2c99481d261b4c1bf638a6566e8458b425d55c593cb0a572f3c4b2769eee",
       "evidencePath": "catalog-research/cloud/zenless-3-4-first-half-20261202.json",
       "completedAt": null,
-      "notes": "3.4确认的上半活动与地图差异已编入本次发布。游戏内签到、危局强袭战首期校时、精确下半边界及历史周期证据继续待核。"
+      "notes": "3.4确认的上半活动与地图差异已在原PR发布。危局强袭战3.4第一期校时已核验，见catalog-research/cloud/zenless-3-4-deadly-assault-20261202.json。游戏内签到、精确下半边界及拟境湮灭战周期证据待核。"
     }
   ],
   "followUps": [
@@ -499,16 +499,14 @@
       "gameId": "zenless",
       "key": "3.4-first-half-notices-20261203",
       "targets": [
-        "events",
-        "cycles"
+        "events"
       ],
       "remoteKeys": [
-        "event:3.4:before-dawn-check-in",
-        "endgame:deadly-assault"
+        "event:3.4:before-dawn-check-in"
       ],
       "reviewAt": "2026-12-03T18:00:00+08:00",
       "checkedAt": "2026-12-02T10:06:49.227Z",
-      "reason": "上半已开服，前瞻披露的游戏内签到未列入首日完整更新说明；次日公告批次可查独立规则及游戏活动面板。趁危局第一期仍开放同步查实倒计时，区分单期调整和锚点变更。",
+      "reason": "上半已开服，前瞻披露的游戏内签到未列入首日完整更新说明；次日公告批次可查独立规则及游戏活动面板。",
       "sources": [
         "https://www.taptap.cn/app/234493/topic?type=official",
         "https://www.taptap.cn/moment/876883340051874263",
