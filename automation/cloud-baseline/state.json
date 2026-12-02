@@ -200,12 +200,13 @@
       "firstHalfEndsAt": "2026-12-02T11:59:00+08:00",
       "versionSources": [
         "https://www.taptap.cn/moment/868821967740865688?group_id=311675",
-        "https://hsr.hoyoverse.com/zh-cn/news/166468"
+        "https://www.taptap.cn/moment/869248465039788964?group_id=311675"
       ],
       "firstHalfSources": [
-        "https://www.taptap.cn/moment/868905398936014841?group_id=311675"
+        "https://www.taptap.cn/moment/868905398936014841?group_id=311675",
+        "https://www.miyoushe.com/planet/article/79878794"
       ],
-      "checkedAt": "2026-11-10T22:03:26.891Z"
+      "checkedAt": "2026-12-02T10:06:32.352Z"
     },
     {
       "gameId": "wuthering-waves",
@@ -251,6 +252,16 @@
       "checkedAt": "2026-11-10T22:03:26.891Z"
     },
     {
+      "gameId": "zenless",
+      "periodKey": "3.4",
+      "reason": "官方前瞻给出1月1日的后段调频日期，但本轮未取得国服官方适用于整体下半的精确切换时刻。",
+      "checkedSources": [
+        "https://zenless.hoyoverse.com/zh-cn/news/167400",
+        "https://www.taptap.cn/moment/877105911565388181?group_id=330333"
+      ],
+      "checkedAt": "2026-12-02T10:06:49.227Z"
+    },
+    {
       "gameId": "wuthering-waves",
       "periodKey": "3.8",
       "reason": "12月22日维护日期由11月9日官方活动笔记原图确认；04:00采用本游戏11月12日维护锚点的nominal_maintenance，不冒充下一版本独立精确维护公告。12月3日10:00下半由官方活动笔记唤取二期原图确认。",
@@ -260,16 +271,6 @@
         "https://www.taptap.cn/moment/869528003246293506?group_id=330015"
       ],
       "checkedAt": "2026-11-12T03:08:48.310219Z"
-    },
-    {
-      "gameId": "zenless",
-      "periodKey": "3.4",
-      "reason": "官方前瞻给出1月1日的后段调频日期，但本轮未取得国服官方适用于整体下半的精确切换时刻。",
-      "checkedSources": [
-        "https://zenless.hoyoverse.com/zh-cn/news/167400",
-        "https://www.taptap.cn/moment/877105911565388181?group_id=330333"
-      ],
-      "checkedAt": "2026-12-02T10:06:49.227Z"
     }
   ],
   "runs": [
@@ -351,17 +352,17 @@
       "periodKey": "4.6",
       "node": "version_end",
       "boundaryAt": "2026-11-11T06:00:00+08:00",
-      "status": "pending",
-      "attempts": 1,
-      "updatedAt": "2026-11-12T13:28:07.230Z",
+      "status": "published",
+      "attempts": 2,
+      "updatedAt": "2026-12-02T10:06:32.352Z",
       "retryAt": null,
       "branch": "codex/cloud-baseline/star-rail-4-6-version-end-20261111",
       "pullRequestUrl": "https://github.com/BaiQue3rL/Gtask/pull/51",
       "catalogRevision": "2026-11-12.blocked-baseline-recovery",
       "catalogSha256": "6f72cdf13e179d3e4ae72938506141cfa9bec332bddd39ffffcd20c813df36f7",
-      "evidencePath": "catalog-research/cloud/star-rail-4-6-version-end-20261111.json",
-      "completedAt": null,
-      "notes": "2026-11-12用户要求立即恢复：已核验2项活动已通过原子领取的本机任务应用，本次累计清单包含同一批差异；软件阻塞由PR #54解除，不再把已确认差异延迟至下半节点。其余预告活动、完整更新说明及新场景必要事实仍保留原pending，auditComplete=false；原任务日期保持。 已通过PR #55发布并核对线上原始UTF-8 SHA-256；这批已确认差异不再待发布。 2026-11-14已按完整更新、前瞻原图和最新官方列表完成当前活动枚举，补10项并修正成名之路日期及奇库标签，共12项；原活动缺口及误读已解决。研究见catalog-research/activity-audit-20261114.json；地图与周期不在本次审计范围，整体记录不改为完成。 2026-11-14后续范围纠正：上半不提前收录下半，异器盈界暂缓到12月2日下半；保留其他11项活动与已修正日期。版更首轮改中午12:00，缺口灵活当天或次日补查。 2026-11-15地图缺口补齐：点星船与瞬息欢愉已核实归属二相乐园并通过已领取MCP任务应用，公开清单同步发布；旧90节点身份与82个子区进度保留，父分组按新增未完成子区重新汇总。研究见catalog-research/cloud/star-rail-4-7-maps-20261115.json。当前4.7地图增量已核对，周期等原有缺口仍独立保留，整体不据此标为完成。"
+      "evidencePath": "catalog-research/cloud/star-rail-4-7-second-half-20261202.json",
+      "completedAt": "2026-12-02T10:06:32.352Z",
+      "notes": "2026-11-12用户要求立即恢复：已核验2项活动已通过原子领取的本机任务应用，本次累计清单包含同一批差异；软件阻塞由PR #54解除，不再把已确认差异延迟至下半节点。其余预告活动、完整更新说明及新场景必要事实仍保留原pending，auditComplete=false；原任务日期保持。 已通过PR #55发布并核对线上原始UTF-8 SHA-256；这批已确认差异不再待发布。 2026-11-14已按完整更新、前瞻原图和最新官方列表完成当前活动枚举，补10项并修正成名之路日期及奇库标签，共12项；原活动缺口及误读已解决。研究见catalog-research/activity-audit-20261114.json；地图与周期不在本次审计范围，整体记录不改为完成。 2026-11-14后续范围纠正：上半不提前收录下半，异器盈界暂缓到12月2日下半；保留其他11项活动与已修正日期。版更首轮改中午12:00，缺口灵活当天或次日补查。 2026-11-15地图缺口补齐：点星船与瞬息欢愉已核实归属二相乐园并通过已领取MCP任务应用，公开清单同步发布；旧90节点身份与82个子区进度保留，父分组按新增未完成子区重新汇总。研究见catalog-research/cloud/star-rail-4-7-maps-20261115.json。当前4.7地图增量已核对，周期等原有缺口仍独立保留，整体不据此标为完成。 2026-12-02已补读4.7官方完整更新说明，确认四项周期及版更常规规则；此前上半活动与地图核验及发布已分别完成。下半公告补查由4.7下半节点单独关联。"
     },
     {
       "key": "zenless/3.3/first_half_end",
@@ -418,6 +419,24 @@
       "notes": "同键恢复厉影定格录、地脉移涌，8项有效旧活动保持。「长夜」国服网页活动精确时间待12月4日定向补查。"
     },
     {
+      "key": "star-rail/4.7/first_half_end",
+      "gameId": "star-rail",
+      "periodKey": "4.7",
+      "node": "first_half_end",
+      "boundaryAt": "2026-12-02T11:59:00+08:00",
+      "status": "pending",
+      "attempts": 1,
+      "updatedAt": "2026-12-02T10:06:32.352Z",
+      "retryAt": null,
+      "branch": "codex/cloud-baseline/star-rail-4-7-second-half-20261202",
+      "pullRequestUrl": null,
+      "catalogRevision": "2026-12-02.star-rail-4.7-second-half",
+      "catalogSha256": "3542e86542dba1fc511d2a3ea72b3a843ceafd16210115d0adb303d94ec57cc6",
+      "evidencePath": "catalog-research/cloud/star-rail-4-7-second-half-20261202.json",
+      "completedAt": null,
+      "notes": "同键恢复异器盈界，吸收本次已确认下半差异。独立规则及同期增补通告见关联补查。"
+    },
+    {
       "key": "zenless/3.3/version_end",
       "gameId": "zenless",
       "periodKey": "3.3",
@@ -428,9 +447,9 @@
       "updatedAt": "2026-12-02T10:06:49.227Z",
       "retryAt": null,
       "branch": "codex/cloud-baseline/zenless-3-4-first-half-20261202",
-      "pullRequestUrl": null,
+      "pullRequestUrl": "https://github.com/BaiQue3rL/Gtask/pull/64",
       "catalogRevision": "2026-12-02.zenless-3.4-first-half",
-      "catalogSha256": "4e6bc83ab2e1d5bbc3cdb182a9be720a02a28319f27f52c7dff44f9cfad872f3",
+      "catalogSha256": "01be2c99481d261b4c1bf638a6566e8458b425d55c593cb0a572f3c4b2769eee",
       "evidencePath": "catalog-research/cloud/zenless-3-4-first-half-20261202.json",
       "completedAt": null,
       "notes": "3.4确认的上半活动与地图差异已编入本次发布。游戏内签到、危局强袭战首期校时、精确下半边界及历史周期证据继续待核。"
@@ -454,6 +473,26 @@
         "https://timesaver.gg/blog/genshin-7-1-events-calendar",
         "https://itemgame.com/zh-sg/blog/genshin-impact-7-2-hour-of-ruin-banner-mitya-zh",
         "https://www.taptap.cn/app/168332/topic?sort=created&type=official"
+      ]
+    },
+    {
+      "gameId": "star-rail",
+      "key": "4.7-second-half-20261210-notices",
+      "targets": [
+        "events"
+      ],
+      "remoteKeys": [
+        "event:4.7:realm-of-the-strange"
+      ],
+      "reviewAt": "2026-12-10T18:00:00+08:00",
+      "checkedAt": "2026-12-02T10:06:32.352Z",
+      "reason": "异器盈界按速览预计12月11日04:00开启。官方同类独立规则通常在前1–2天刊发；检查同一稳定活动的详细规则、官方更正及同期新发4.7下半活动公告。",
+      "sources": [
+        "https://www.taptap.cn/app/224267/topic?type=official",
+        "https://www.taptap.cn/moment/867813797929160485?group_id=311675",
+        "https://img2-tc.tapimg.com/moment/etag/Ftk76jMYt3LRbXXtbX9noqykA4JI_20261106165807.jpg/_tap_ugc.jpg",
+        "https://www.taptap.cn/moment/872859636460424409?group_id=311675",
+        "https://www.taptap.cn/moment/849349895214075347"
       ]
     },
     {

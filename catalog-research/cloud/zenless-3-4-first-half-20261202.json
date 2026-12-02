@@ -473,5 +473,15 @@
       ]
     }
   ],
-  "catalogSha256": "4e6bc83ab2e1d5bbc3cdb182a9be720a02a28319f27f52c7dff44f9cfad872f3"
+  "catalogSha256": "01be2c99481d261b4c1bf638a6566e8458b425d55c593cb0a572f3c4b2769eee",
+  "compiledAgainstMainSha": "f77923c51eb93d2ab2aafb22f6321dc7daa09b04",
+  "delivery": {
+    "pullRequestUrl": "https://github.com/BaiQue3rL/Gtask/pull/64",
+    "localChecks": [
+      "production build",
+      "real catalog compiler and consumer",
+      "34 planner tests",
+      "review and publication scope"
+    ]
+  }
 }
