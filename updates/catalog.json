@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "revision": "2026-12-02.wuthering-waves-matrix-3.8",
-  "publishedAt": "2026-12-02T14:58:26.277Z",
+  "revision": "2026-12-03.wuthering-waves-3.8-second-half",
+  "publishedAt": "2026-12-03T10:09:40.220Z",
   "games": [
     {
       "gameId": "genshin",
@@ -1944,16 +1944,79 @@
           "periodKey": "predicted:wuthering-waves:endstate-matrix:2026-11-18T20:00:00.000Z",
           "scheduleKind": "remote_schedule",
           "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:3.8:wuwu-project-preparation",
+          "title": "呜呜企划・整备",
+          "startsAt": "2026-12-03T10:00:00+08:00",
+          "endsAt": "2026-12-17T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/877230405411930153?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "quest"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:3.8:dreamland-wonders",
+          "title": "梦野寻奇",
+          "startsAt": "2026-12-03T10:00:00+08:00",
+          "endsAt": "2026-12-21T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/877240099648045201?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "combat",
+            "challenge"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:3.8:where-the-wind-leads",
+          "title": "风之所向",
+          "startsAt": "2026-12-07T04:00:00+08:00",
+          "endsAt": "2026-12-21T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/877255037158424612?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "sign-in"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:3.8:tacet-field-double-drop",
+          "title": "声弦涤荡",
+          "startsAt": "2026-12-14T04:00:00+08:00",
+          "endsAt": "2026-12-21T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/877255037158424612?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "double-drop",
+            "material-reward"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:3.8:new-federation-preregistration",
+          "title": "新联邦预约",
+          "startsAt": "2026-11-18T14:00:00+08:00",
+          "endsAt": "2026-12-22T04:00:00+08:00",
+          "sourceUrl": "https://newfederation.kurogames-global.com/",
+          "category": "limited_event",
+          "activityTags": [
+            "web-event"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
         }
       ],
       "archives": [
         "hot-update-test:wuthering-waves:events:v1",
         "hot-update-test:wuthering-waves:cycles:v1",
-        "hot-update-test:wuthering-waves:exploration:v1",
-        "ww:event:3.8:wuwu-project-preparation",
-        "ww:event:3.8:dreamland-wonders",
-        "ww:event:3.8:where-the-wind-leads",
-        "ww:event:3.8:tacet-field-double-drop"
+        "hot-update-test:wuthering-waves:exploration:v1"
       ],
       "scheduleUpdates": [
         {

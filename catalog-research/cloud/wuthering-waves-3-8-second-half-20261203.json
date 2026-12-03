@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "gameId": "wuthering-waves",
+  "checkedAt": "2026-12-03T10:09:40.220Z",
+  "scope": "3.8下半、3.7两个历史节点续核、当前周期与版本时间调整",
+  "baseRef": "049baebb19cc8abd0f031635239bccf7d2cd3d87",
+  "catalogRevision": "2026-12-03.wuthering-waves-3.8-second-half",
+  "catalogSha256": "52857ad880d04cebc39560a14ae657a696f1d6b4fec5ba2d5e7f13273b562940",
+  "auditComplete": false,
+  "sources": [
+    {
+      "url": "https://www.taptap.cn/moment/877255037158424612?group_id=330015",
+      "publishedAt": "2026-12-02",
+      "statement": "第一张原图给出梦野寻奇、风之所向、呜呜企划・整备及声弦涤荡精确档期；第二张为唤取与商城礼包。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/877230405411930153?group_id=330015",
+      "publishedAt": "2026-12-02",
+      "statement": "12月3日10:00至12月17日03:59；每日任务获得邮币，活动结束回收。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/877240099648045201?group_id=330015",
+      "publishedAt": "2026-12-02",
+      "statement": "12月3日10:00至12月21日03:59；在逐段战斗中延长剩余时间。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/869645690047825113?group_id=330015",
+      "publishedAt": "2026-11-12",
+      "statement": "终焉矩阵第二周期险境强袭12月22日03:59结束；灵魂列车跟随第四章第五幕进入；含跨半场活动窗口。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/868821283758934283?group_id=330015",
+      "publishedAt": "2026-11-09",
+      "statement": "版本日历提供当前半场和版本维护日的既有基准。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/874596635701673984?group_id=330015",
+      "publishedAt": "2026-11-25",
+      "statement": "11月26日04:00至12月3日03:59；开场前一天发布独立双倍活动公告。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/872088178612242859?group_id=330015",
+      "publishedAt": "2026-11-18",
+      "statement": "专题页已开放，完成预约后于12月22日开启的新版本内登录领奖，更多预约活动将陆续上线。"
+    },
+    {
+      "url": "https://www.teapawt.net/Wuthering_Waves/status/2122932816900132974",
+      "publishedAt": "2026-11-18T14:00:00+08:00",
+      "statement": "同一专题的官方英文同步帖确认当时已上线；以该公告时刻作为可证实开放起点。"
+    },
+    {
+      "url": "https://newfederation.kurogames-global.com/",
+      "publishedAt": null,
+      "statement": "简体中文专题显示「预约有奖」，预约后开服登录可领100星声；公开规则未提供结束时分。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/877270234329779173",
+      "publishedAt": "2026-12-03",
+      "statement": "12月7日逆境深塔和12月21日冥歌海墟换期与已发布常规周期相符；终焉矩阵当前期仍以官方更新说明及已发布校准为准。"
+    }
+  ],
+  "decisions": [
+    {
+      "key": "ww:event:3.8:wuwu-project-preparation",
+      "target": "events",
+      "status": "resolved",
+      "oldValue": "second_half_not_yet_current",
+      "adoptedValue": {
+        "remoteKey": "ww:event:3.8:wuwu-project-preparation",
+        "title": "呜呜企划・整备",
+        "startsAt": "2026-12-03T10:00:00+08:00",
+        "endsAt": "2026-12-17T03:59:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/877230405411930153?group_id=330015",
+        "category": "limited_event",
+        "activityTags": [
+          "quest"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai"
+      },
+      "timeBasis": "official_explicit_minute",
+      "reason": "独立规则确认活动在12月3日10:00开启，沿稳定键恢复。"
+    },
+    {
+      "key": "ww:event:3.8:dreamland-wonders",
+      "target": "events",
+      "status": "resolved",
+      "oldValue": "second_half_not_yet_current",
+      "adoptedValue": {
+        "remoteKey": "ww:event:3.8:dreamland-wonders",
+        "title": "梦野寻奇",
+        "startsAt": "2026-12-03T10:00:00+08:00",
+        "endsAt": "2026-12-21T03:59:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/877240099648045201?group_id=330015",
+        "category": "limited_event",
+        "activityTags": [
+          "combat",
+          "challenge"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai"
+      },
+      "timeBasis": "official_explicit_minute",
+      "reason": "独立规则确认活动在12月3日10:00开启，沿稳定键恢复。"
+    },
+    {
+      "key": "ww:event:3.8:where-the-wind-leads",
+      "target": "events",
+      "status": "resolved",
+      "oldValue": "second_half_not_yet_current",
+      "adoptedValue": {
+        "remoteKey": "ww:event:3.8:where-the-wind-leads",
+        "title": "风之所向",
+        "startsAt": "2026-12-07T04:00:00+08:00",
+        "endsAt": "2026-12-21T03:59:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/877255037158424612?group_id=330015",
+        "category": "limited_event",
+        "activityTags": [
+          "sign-in"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai"
+      },
+      "timeBasis": "official_explicit_minute",
+      "reason": "12月2日官方活动汇总第一张原图确认完整窗口，当前已进入下半，可提前恢复。"
+    },
+    {
+      "key": "ww:event:3.8:tacet-field-double-drop",
+      "target": "events",
+      "status": "resolved",
+      "oldValue": "second_half_not_yet_current",
+      "adoptedValue": {
+        "remoteKey": "ww:event:3.8:tacet-field-double-drop",
+        "title": "声弦涤荡",
+        "startsAt": "2026-12-14T04:00:00+08:00",
+        "endsAt": "2026-12-21T03:59:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/877255037158424612?group_id=330015",
+        "category": "limited_event",
+        "activityTags": [
+          "double-drop",
+          "material-reward"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai"
+      },
+      "timeBasis": "official_explicit_minute",
+      "reason": "12月2日官方活动汇总第一张原图确认完整窗口，当前已进入下半，可提前恢复。"
+    },
+    {
+      "key": "ww:event:3.8:new-federation-preregistration",
+      "target": "events",
+      "status": "resolved",
+      "oldValue": null,
+      "adoptedValue": {
+        "remoteKey": "ww:event:3.8:new-federation-preregistration",
+        "title": "新联邦预约",
+        "startsAt": "2026-11-18T14:00:00+08:00",
+        "endsAt": "2026-12-22T04:00:00+08:00",
+        "sourceUrl": "https://newfederation.kurogames-global.com/",
+        "category": "limited_event",
+        "activityTags": [
+          "web-event"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai"
+      },
+      "timeBasis": "provisional_prelaunch_maintenance",
+      "reason": "国服官方公告和简体专题确认预约参与及100星声奖励，与4.0上线后登录领奖是两个动作。11月18日14:00为已证实开放观察，活动归上半且下半仍在进行。按「预约」先于12月22日新版本上线，暂以该日名义维护开始04:00作为保守截止；不是官网截止，安排12月13日补校。"
+    },
+    {
+      "key": "events:3.8:cross-half",
+      "status": "resolved",
+      "reason": "保留仍开放的第二索拉：未名之梦和昔梦赠礼；拉海洛方块・逆转及回音盈域12月3日03:59自然到期。"
+    },
+    {
+      "key": "events:3.8:exclusions",
+      "status": "excluded",
+      "reason": "总览中的角色武器唤取、限购礼包及内置奖励层级不纳入。TapTap签到、创作激励、下载抽奖及角色帖抽选属于社区平台或内容征集；回音行动为常驻按账号条件开放的回流系统。"
+    },
+    {
+      "key": "cycles:3.8",
+      "status": "resolved",
+      "reason": "官方列表和版本说明复核，三项既有模式中未见本轮新增提前换期或长期规则调整；复用12月2日终焉矩阵截止校准。"
+    },
+    {
+      "key": "version:3.8",
+      "status": "resolved",
+      "reason": "半场12月3日10:00，12月22日版更日及现行名义维护基准相符；本轮无新版更例外。"
+    },
+    {
+      "key": "map:soul-train",
+      "status": "pending",
+      "sourceUrl": "https://www.kurobbs.com/mc/map/",
+      "reason": "灵魂列车是潮汐任务开放的场景；前轮公共地图导航无该节点，本轮结构化导航读取超时；社区实机记录补证可回访，仍缺探索层级及归属。",
+      "supplementSources": [
+        "https://www.douyin.com/video/7707167783779339583",
+        "https://web-static.kurobbs.com/mcmap/country/56B91DBC9C854C7CA932D638F722ADC5/country.json"
+      ]
+    },
+    {
+      "key": "cycles:terminus-matrix:3.7:precise-window",
+      "status": "pending",
+      "sourceUrl": "https://www.taptap.cn/moment/853647253976386369?group_id=330015",
+      "reason": "3.7终焉矩阵旧轮次的精确新旧期边界仍缺，保留既有历史记录；3.8当期窗口已于12月2日另行校准。"
+    }
+  ],
+  "pending": [
+    "新联邦预约规则未见精确截止，暂用12月22日04:00名义维护起点。12月13日校时并查看预告中的后续预约活动是否已公布或开放。",
+    "当前下半12月14日开场的声弦涤荡已按官方原图准确收录，12月13日核对预计补发的独立规则及同批公告。",
+    "灵魂列车是潮汐任务开放的场景；前轮公共地图导航无该节点，本轮结构化导航读取超时；社区实机记录补证可回访，仍缺探索层级及归属。",
+    "3.7终焉矩阵旧轮次的精确新旧期边界仍缺，保留既有历史记录；3.8当期窗口已于12月2日另行校准。"
+  ],
+  "announcementReview": {
+    "checkedAt": "2026-12-03T10:09:40.220Z",
+    "games": [
+      {
+        "gameId": "wuthering-waves",
+        "coverage": "partial",
+        "checkedSources": [
+          "https://www.taptap.cn/forum/g330015?type=official",
+          "https://www.taptap.cn/app/234280/topic?type=official",
+          "https://www.taptap.cn/app/234280/topic?page=2&type=official",
+          "https://www.taptap.cn/app/234280/topic?page=3&type=official",
+          "https://www.taptap.cn/app/234280/topic?page=4&type=official",
+          "https://www.taptap.cn/app/234280/topic?page=5&type=official",
+          "https://www.taptap.cn/app/234280/topic?page=6&type=official",
+          "https://www.taptap.cn/moment/877255037158424612?group_id=330015",
+          "https://img2-tc.tapimg.com/moment/etag/tc_1796206234105_be7aff1c47d62a69.jpg/_tap_ugc.jpg",
+          "https://img2-tc.tapimg.com/moment/etag/tc_1796206234105_757aa0b20072c34f.jpg/_tap_ugc.jpg",
+          "https://www.taptap.cn/moment/868821283758934283?group_id=330015",
+          "https://www.taptap.cn/moment/869645690047825113?group_id=330015",
+          "https://www.taptap.cn/moment/877230405411930153?group_id=330015",
+          "https://www.taptap.cn/moment/877240099648045201?group_id=330015",
+          "https://www.taptap.cn/moment/874596635701673984?group_id=330015",
+          "https://www.taptap.cn/moment/872088178612242859?group_id=330015",
+          "https://newfederation.kurogames-global.com/",
+          "https://www.kurobbs.com/mc/map/",
+          "https://www.taptap.cn/moment/853647253976386369?group_id=330015",
+          "https://www.taptap.cn/moment/877270234329779173"
+        ],
+        "evidencePath": "catalog-research/cloud/wuthering-waves-3-8-second-half-20261203.json",
+        "pending": [
+          "新联邦预约规则未见精确截止，暂用12月22日04:00名义维护起点。12月13日校时并查看预告中的后续预约活动是否已公布或开放。",
+          "当前下半12月14日开场的声弦涤荡已按官方原图准确收录，12月13日核对预计补发的独立规则及同批公告。",
+          "灵魂列车是潮汐任务开放的场景；前轮公共地图导航无该节点，本轮结构化导航读取超时；社区实机记录补证可回访，仍缺探索层级及归属。",
+          "3.7终焉矩阵旧轮次的精确新旧期边界仍缺，保留既有历史记录；3.8当期窗口已于12月2日另行校准。"
+        ],
+        "eventNotices": {
+          "since": "2026-11-12T03:00:00.000Z",
+          "sources": [
+            "https://www.taptap.cn/forum/g330015?type=official",
+            "https://www.taptap.cn/app/234280/topic?type=official",
+            "https://www.taptap.cn/app/234280/topic?page=2&type=official",
+            "https://www.taptap.cn/app/234280/topic?page=3&type=official",
+            "https://www.taptap.cn/app/234280/topic?page=4&type=official",
+            "https://www.taptap.cn/app/234280/topic?page=5&type=official",
+            "https://www.taptap.cn/app/234280/topic?page=6&type=official",
+            "https://www.taptap.cn/moment/877255037158424612?group_id=330015",
+            "https://img2-tc.tapimg.com/moment/etag/tc_1796206234105_be7aff1c47d62a69.jpg/_tap_ugc.jpg",
+            "https://img2-tc.tapimg.com/moment/etag/tc_1796206234105_757aa0b20072c34f.jpg/_tap_ugc.jpg",
+            "https://www.taptap.cn/moment/868821283758934283?group_id=330015",
+            "https://www.taptap.cn/moment/869645690047825113?group_id=330015",
+            "https://www.taptap.cn/moment/877230405411930153?group_id=330015",
+            "https://www.taptap.cn/moment/877240099648045201?group_id=330015",
+            "https://www.taptap.cn/moment/874596635701673984?group_id=330015",
+            "https://www.taptap.cn/moment/872088178612242859?group_id=330015",
+            "https://newfederation.kurogames-global.com/"
+          ],
+          "status": "follow_up",
+          "reason": "两张12月2日汇总原图覆盖四项下半玩法及唤取、礼包。11月25日《回音盈域》独立规则先于11月26日开场，12月2日两篇独立规则也先于12月3日开场，据此预计12月13日有《声弦涤荡》临开公告；11月18日预约公告另明确还有后续预约活动。本轮已同步确认条目，并在12月13日同批核对新增公告及预约截止。",
+          "nextReviewKey": "3.8-second-half-notices-20261213"
+        }
+      }
+    ]
+  }
+}
