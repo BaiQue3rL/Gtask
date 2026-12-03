@@ -497,22 +497,21 @@
     },
     {
       "gameId": "zenless",
-      "key": "3.4-first-half-notices-20261203",
+      "key": "3.4-first-half-notices-20261204",
       "targets": [
         "events"
       ],
       "remoteKeys": [
         "event:3.4:before-dawn-check-in"
       ],
-      "reviewAt": "2026-12-03T18:00:00+08:00",
-      "checkedAt": "2026-12-02T10:06:49.227Z",
-      "reason": "上半已开服，前瞻披露的游戏内签到未列入首日完整更新说明；次日公告批次可查独立规则及游戏活动面板。",
+      "reviewAt": "2026-12-04T18:00:00+08:00",
+      "checkedAt": "2026-12-03T10:01:56.000Z",
+      "reason": "12月3日国服官方列表已衔接12月2日上期总览，本轮仍缺游戏内480菲林签到的可参与证据。3.4已上线且该签到需累计登录7天，在完整第二个更新后公告日再定向检查独立规则和实际活动界面，避免延至12月23日批次。",
       "sources": [
         "https://www.taptap.cn/app/234493/topic?type=official",
-        "https://www.taptap.cn/moment/876883340051874263",
-        "https://www.taptap.cn/moment/872895687367328295?group_id=330333",
-        "https://zenless.hoyoverse.com/zh-cn/news/167400",
-        "https://www.taptap.cn/moment/877105911565388181?group_id=330333"
+        "https://www.taptap.cn/moment/877105911565388181?group_id=330333",
+        "https://zzz.mihoyo.com/news/167393",
+        "https://zzz.mihoyo.com/news/167408?fromGame=1&nolandscape=1"
       ]
     },
     {

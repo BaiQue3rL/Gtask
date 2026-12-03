@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "gameId": "zenless",
+  "nodeKey": "zenless/follow-up/3.4-first-half-notices-20261203",
+  "checkedAt": "2026-12-03T10:01:56.000Z",
+  "baseMainSha": "5333f603db54ee182090a7ff5819694b85bcb067",
+  "auditComplete": false,
+  "catalogChanged": false,
+  "catalogRevision": "2026-12-02.wuthering-waves-matrix-3.8",
+  "pending": [
+    "「决战于黎明之前」480菲林签到已官宣为游戏内累计登录活动，本轮未取得已开放证据或独立起止。",
+    "拟境湮灭战适用国服重置锚点、开启间隔和开放时长继续待核。",
+    "3.4下半1月1日日期已记录，整体精确边界继续留待官方下半公告。"
+  ],
+  "sources": [
+    {
+      "url": "https://www.taptap.cn/app/234493/topic?type=official",
+      "statement": "从12月3日最新官方动态查回已核对的12月2日上期总览和更新公告。新增生日与邦布介绍未给出公共任务变更。"
+    },
+    {
+      "url": "https://www.taptap.cn/app/234493/topic?page=2&type=official",
+      "statement": "衔接更新日前后的独立规则，涵盖潜能预演及调频、城募等条目。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/876883340051874263",
+      "statement": "3.4的42天版本边界及危局强袭战首期提前更新时间仍为现行公告口径。未见拟境湮灭战的新时段。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/877105911565388181?group_id=330333",
+      "statement": "3.4首日上期总览复核。沿用首轮实际识读的总览日历原图；本轮重新打开官方图链接，未取得可独立复核的图像内容。"
+    },
+    {
+      "url": "https://img2-tc.tapimg.com/moment/etag/tc_1796171129387_365967aad4eb3dbc.jpg/_tap_ugc.jpg",
+      "statement": "首轮已识读的国服3.4上期总览原图。"
+    },
+    {
+      "url": "https://zzz.mihoyo.com/news/167393",
+      "publishedAt": "2026-11-20",
+      "statement": "游戏内累计登录7日可领480菲林；明确列出的12月2日05:59适用于网页预约和梦现追影。"
+    },
+    {
+      "url": "https://zzz.mihoyo.com/news/167408?fromGame=1&nolandscape=1",
+      "publishedAt": "2026-11-20",
+      "statement": "单列游戏内同名480菲林签到；未给出开始时间、截止或当日可参与状态。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/877109478565087988?group_id=330333",
+      "statement": "单独网页回归活动的明确截止仍为2027年1月13日05:59:59，与已发布条目吻合。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/877104194559935405?group_id=330333",
+      "statement": "独立规则为TapTap评论区抽奖，沿用社交讨论抽奖排除决定。"
+    },
+    {
+      "url": "https://www.taptap.cn/events/game-sign/rcimt6ng",
+      "statement": "TapTap活动页跳转到站内签到集卡赢1000菲林和周边，活动身份独立于游戏内480菲林签到。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/876423693687852343?group_id=330333",
+      "statement": "挽昼和知更鸟为跨段限时调频，现有公告仅确定该批频段期限。"
+    },
+    {
+      "url": "https://zenless.hoyoverse.com/zh-cn/news/167400",
+      "statement": "卡芙卡1月1日后加入调频，仍未提供整体下半的精确切换时刻。"
+    }
+  ],
+  "reusedEvidence": [
+    "catalog-research/cloud/zenless-3-4-first-half-20261202.json",
+    "catalog-research/cloud/zenless-3-4-deadly-assault-20261202.json"
+  ],
+  "decisions": [
+    {
+      "key": "event:3.4:before-dawn-check-in",
+      "target": "events",
+      "status": "pending",
+      "reason": "官方独立命名并承诺累计登录7日可得480菲林。更新后公告列表、完整更新、复用的上期原图以及独立定向检索均未确认已可参与。回归网页起止和TapTap集卡不能证明该签到已开放，继续以原稳定键追查，确认开放即按适用时间或deadlineReview收录。",
+      "sources": [
+        "https://zzz.mihoyo.com/news/167393",
+        "https://zzz.mihoyo.com/news/167408?fromGame=1&nolandscape=1",
+        "https://www.taptap.cn/app/234493/topic?type=official",
+        "https://www.taptap.cn/moment/876883340051874263",
+        "https://www.taptap.cn/moment/877105911565388181?group_id=330333",
+        "https://www.taptap.cn/events/game-sign/rcimt6ng"
+      ]
+    },
+    {
+      "key": "event:3.4:return-to-ridu",
+      "target": "events",
+      "status": "resolved",
+      "reason": "回归独立规则确认2027年1月13日05:59:59关闭，已有公开日期与之相符。",
+      "sources": [
+        "https://www.taptap.cn/moment/877109478565087988?group_id=330333"
+      ]
+    },
+    {
+      "key": "community:3.4:crossover-discussion",
+      "target": "events",
+      "status": "excluded",
+      "reason": "主要参与方式为在TapTap帖子评论区分享推荐，奖励通过社区评论抽奖发放，沿用3.4首轮收录边界。",
+      "sources": [
+        "https://www.taptap.cn/moment/877104194559935405?group_id=330333"
+      ]
+    },
+    {
+      "key": "endgame:deadly-assault",
+      "target": "cycles",
+      "status": "resolved",
+      "reason": "现行官方首期提前公告没有新更正；沿用已发布的一次性例外和经第一方档期核实的12月18日04:00接续边界。",
+      "sources": [
+        "https://www.taptap.cn/moment/876883340051874263"
+      ]
+    },
+    {
+      "key": "endgame:simulated-annihilation",
+      "target": "cycles",
+      "status": "pending",
+      "reason": "本轮3.4公告未提供新规则，延续历史待核字段。",
+      "sources": [
+        "https://www.taptap.cn/moment/876883340051874263",
+        "https://www.taptap.cn/app/234493/topic?type=official"
+      ]
+    },
+    {
+      "key": "3.4-half",
+      "status": "pending",
+      "reason": "版更仍为2027年1月13日06:00，下半暂按1月1日日期触发研究，等适用公告核实整体精确边界。",
+      "sources": [
+        "https://www.taptap.cn/moment/876883340051874263",
+        "https://zenless.hoyoverse.com/zh-cn/news/167400",
+        "https://www.taptap.cn/moment/876423693687852343?group_id=330333"
+      ]
+    }
+  ],
+  "announcementReview": {
+    "checkedAt": "2026-12-03T10:01:56.000Z",
+    "games": [
+      {
+        "gameId": "zenless",
+        "coverage": "partial",
+        "checkedSources": [
+          "https://www.taptap.cn/app/234493/topic?type=official",
+          "https://www.taptap.cn/app/234493/topic?page=2&type=official",
+          "https://www.taptap.cn/moment/876883340051874263",
+          "https://www.taptap.cn/moment/877105911565388181?group_id=330333",
+          "https://img2-tc.tapimg.com/moment/etag/tc_1796171129387_365967aad4eb3dbc.jpg/_tap_ugc.jpg",
+          "https://zzz.mihoyo.com/news/167408?fromGame=1&nolandscape=1",
+          "https://zzz.mihoyo.com/news/167393",
+          "https://www.taptap.cn/moment/877109478565087988?group_id=330333",
+          "https://www.taptap.cn/moment/877104194559935405?group_id=330333",
+          "https://www.taptap.cn/events/game-sign/rcimt6ng",
+          "https://www.taptap.cn/moment/876423693687852343?group_id=330333",
+          "https://zenless.hoyoverse.com/zh-cn/news/167400"
+        ],
+        "evidencePath": "catalog-research/cloud/zenless-3-4-first-half-notices-20261203.json",
+        "pending": [
+          "「决战于黎明之前」480菲林签到已官宣为游戏内累计登录活动，本轮未取得已开放证据或独立起止。",
+          "拟境湮灭战适用国服重置锚点、开启间隔和开放时长继续待核。",
+          "3.4下半1月1日日期已记录，整体精确边界继续留待官方下半公告。"
+        ],
+        "eventNotices": {
+          "since": "2026-12-02T03:00:00.000Z",
+          "sources": [
+            "https://www.taptap.cn/app/234493/topic?type=official",
+            "https://www.taptap.cn/app/234493/topic?page=2&type=official",
+            "https://www.taptap.cn/moment/877105911565388181?group_id=330333",
+            "https://www.taptap.cn/moment/876883340051874263",
+            "https://zzz.mihoyo.com/news/167393",
+            "https://zzz.mihoyo.com/news/167408?fromGame=1&nolandscape=1",
+            "https://www.taptap.cn/moment/877109478565087988?group_id=330333",
+            "https://www.taptap.cn/moment/877104194559935405?group_id=330333",
+            "https://www.taptap.cn/events/game-sign/rcimt6ng"
+          ],
+          "status": "follow_up",
+          "reason": "已衔接12月2日开服后的既有记录和12月3日当日官方列表，并核对可见增补和独立规则。12月3日国服官方列表已衔接12月2日上期总览，本轮仍缺游戏内480菲林签到的可参与证据。3.4已上线且该签到需累计登录7天，在完整第二个更新后公告日再定向检查独立规则和实际活动界面，避免延至12月23日批次。12月23日已知另一批上半活动保留原补查。",
+          "nextReviewKey": "3.4-first-half-notices-20261204"
+        }
+      }
+    ]
+  }
+}
