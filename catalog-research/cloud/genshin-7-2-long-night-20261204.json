@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "gameId": "genshin",
+  "nodeKeys": [
+    "genshin/7.2/first_half_end",
+    "genshin/follow-up/7.2-second-half-web-event-notices"
+  ],
+  "checkedAt": "2026-12-04T10:01:34.123Z",
+  "baseMainSha": "13c2861d5d5dfdb7a3c5d36e340d5307cdb05903",
+  "scope": "原神国服7.2下半定向补查，复核新发公告、既有活动及全模块时间调整。",
+  "sources": [
+    "https://hk4e-api.mihoyo.com/common/hk4e_cn/announcement/api/getAnnContent?game=hk4e&game_biz=hk4e_cn&lang=zh-cn&bundle_id=hk4e_cn&platform=pc&region=cn_gf01&level=60",
+    "https://www.taptap.cn/app/168332/topic?sort=created&type=official",
+    "https://www.taptap.cn/app/168332/topic?page=2&sort=created&type=official",
+    "https://www.taptap.cn/moment/872242613523056958?group_id=201765",
+    "https://img2-tc.tapimg.com/moment/etag/tc_1795011678798_7bb5d867d3878521.jpg/_tap_ugc.jpg",
+    "https://act.mihoyo.com/ys/event/ys73preview7dlgjw/index.html?game_biz=hk4e_cn",
+    "https://www.miyoushe.com/ys/article/79973498",
+    "https://www.miyoushe.com/ys/article/79983322",
+    "https://genshin.hoyoverse.com/m/en/news/detail/167624",
+    "https://www.hoyolab.com/article/47654970"
+  ],
+  "priorEvidence": [
+    "catalog-research/cloud/genshin-7-2-second-half-20261124.json",
+    "catalog-research/cloud/genshin-7-2-first-half-notices-20261122.json"
+  ],
+  "decisions": [
+    {
+      "key": "web-event:7.2:long-night",
+      "status": "resolved",
+      "publishedOn": "2026-12-04",
+      "oldValue": "仅有12月4日至15日的排期线索，国服参与规则未核实，未入库。",
+      "adoptedValue": {
+        "title": "长夜",
+        "startsAt": "2026-12-04T12:14:56+08:00",
+        "endsAt": "2026-12-15T23:59:00+08:00"
+      },
+      "sources": [
+        "https://hk4e-api.mihoyo.com/common/hk4e_cn/announcement/api/getAnnContent?game=hk4e&game_biz=hk4e_cn&lang=zh-cn&bundle_id=hk4e_cn&platform=pc&region=cn_gf01&level=60",
+        "https://act.mihoyo.com/ys/event/ys73preview7dlgjw/index.html?game_biz=hk4e_cn",
+        "https://www.miyoushe.com/ys/article/79973498",
+        "https://www.miyoushe.com/ys/article/79983322",
+        "https://genshin.hoyoverse.com/m/en/news/detail/167624"
+      ],
+      "timeBasis": "observed_start_exact_end",
+      "reason": "国服游戏内公告22070标为限时开启，指定12月4日至12月15日23:59，所链国服原神角色网页可收集七国剪影并领取原石。公告开始时间只精确到日期。米游社国服分享帖在12月4日12:14:56已给出活动发放的须弥剪影分享，因此用该证实开放的时点作清单展示起点，实际开场时分仍未公布；截止采用国服独立规则的服务器时钟。"
+    },
+    {
+      "key": "7.2:current-half-times-and-carryovers",
+      "status": "resolved",
+      "sources": [
+        "https://hk4e-api.mihoyo.com/common/hk4e_cn/announcement/api/getAnnContent?game=hk4e&game_biz=hk4e_cn&lang=zh-cn&bundle_id=hk4e_cn&platform=pc&region=cn_gf01&level=60",
+        "https://www.taptap.cn/moment/872242613523056958?group_id=201765",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1795011678798_7bb5d867d3878521.jpg/_tap_ugc.jpg",
+        "https://www.hoyolab.com/article/47654970"
+      ],
+      "reason": "国服独立规则21979与速递一致，厉影定格录11月27日10:00至12月7日03:59；第二期速递原图的地脉移涌为12月7日04:00至12月14日03:59，12月4日海外独立公告没有给出与国服速递相冲突的时间。复核其余仍有效旧活动的独立规则或既有资料，沿用同键与截止。"
+    },
+    {
+      "key": "7.2:cycle-version-map-timing",
+      "status": "resolved",
+      "sources": [
+        "https://hk4e-api.mihoyo.com/common/hk4e_cn/announcement/api/getAnnContent?game=hk4e&game_biz=hk4e_cn&lang=zh-cn&bundle_id=hk4e_cn&platform=pc&region=cn_gf01&level=60",
+        "https://ys.mihoyo.com/main/m/news/detail/167205",
+        "https://www.taptap.cn/app/168332/topic?sort=created&type=official"
+      ],
+      "reason": "国服公告22015列12月1日幻想真境剧诗与12月16日深境螺旋换期，符合已发布月度规则；公告21168列幽境危战11月11日10:00至12月15日03:59，符合42天锚点和既有参与时长。检视7.2更新、修复及当期官方公告，没有发现改版、提早换期或新开放地图改时；12月4日晚前瞻预告属于7.3介绍，未改变7.2业务边界。"
+    },
+    {
+      "key": "7.2:non-core-or-non-limited",
+      "status": "excluded",
+      "sources": [
+        "https://hk4e-api.mihoyo.com/common/hk4e_cn/announcement/api/getAnnContent?game=hk4e&game_biz=hk4e_cn&lang=zh-cn&bundle_id=hk4e_cn&platform=pc&region=cn_gf01&level=60",
+        "https://www.taptap.cn/app/168332/topic?sort=created&type=official"
+      ],
+      "reason": "奇域拾光季和游赏耀星·漫兴的参与与奖励归千星奇域。生日会、前瞻直播抽奖和社区讨论属于社区互动；游戏问卷、米游社签到及剧情阿罗夏邀请为长期或永久。"
+    }
+  ],
+  "pending": [],
+  "auditComplete": true,
+  "announcementReview": {
+    "checkedAt": "2026-12-04T10:01:34.123Z",
+    "games": [
+      {
+        "gameId": "genshin",
+        "coverage": "complete",
+        "checkedSources": [
+          "https://hk4e-api.mihoyo.com/common/hk4e_cn/announcement/api/getAnnContent?game=hk4e&game_biz=hk4e_cn&lang=zh-cn&bundle_id=hk4e_cn&platform=pc&region=cn_gf01&level=60",
+          "https://www.taptap.cn/app/168332/topic?sort=created&type=official",
+          "https://www.taptap.cn/app/168332/topic?page=2&sort=created&type=official",
+          "https://www.taptap.cn/moment/872242613523056958?group_id=201765",
+          "https://img2-tc.tapimg.com/moment/etag/tc_1795011678798_7bb5d867d3878521.jpg/_tap_ugc.jpg",
+          "https://act.mihoyo.com/ys/event/ys73preview7dlgjw/index.html?game_biz=hk4e_cn",
+          "https://www.miyoushe.com/ys/article/79973498",
+          "https://www.miyoushe.com/ys/article/79983322",
+          "https://genshin.hoyoverse.com/m/en/news/detail/167624",
+          "https://www.hoyolab.com/article/47654970"
+        ],
+        "evidencePath": "catalog-research/cloud/genshin-7-2-long-night-20261204.json",
+        "pending": [],
+        "eventNotices": {
+          "since": "2026-11-04T03:00:00.000Z",
+          "sources": [
+            "https://hk4e-api.mihoyo.com/common/hk4e_cn/announcement/api/getAnnContent?game=hk4e&game_biz=hk4e_cn&lang=zh-cn&bundle_id=hk4e_cn&platform=pc&region=cn_gf01&level=60",
+            "https://www.taptap.cn/app/168332/topic?sort=created&type=official",
+            "https://www.taptap.cn/app/168332/topic?page=2&sort=created&type=official",
+            "https://www.taptap.cn/moment/872242613523056958?group_id=201765",
+            "https://img2-tc.tapimg.com/moment/etag/tc_1795011678798_7bb5d867d3878521.jpg/_tap_ugc.jpg",
+            "https://act.mihoyo.com/ys/event/ys73preview7dlgjw/index.html?game_biz=hk4e_cn",
+            "https://www.miyoushe.com/ys/article/79973498",
+            "https://www.miyoushe.com/ys/article/79983322",
+            "https://genshin.hoyoverse.com/m/en/news/detail/167624",
+            "https://www.hoyolab.com/article/47654970"
+          ],
+          "status": "covered",
+          "nextReviewKey": null,
+          "reason": "复用11月24日对11月4日起的覆盖，逐页衔接国服官方公告、第二期速递原图与独立规则，扫描国服游戏内公告发现并核实「长夜」。第二期档期和12月4日独立公告已覆盖当前半场，没有待发布的本半场公告批次。7.3公告按下一版节点处理。"
+        }
+      }
+    ]
+  },
+  "verifiedCatalogDelta": {
+    "schemaVersion": 3,
+    "publishedAt": "2026-12-04T10:01:34.123Z",
+    "revision": "2026-12-04.genshin-7.2-long-night",
+    "games": [
+      {
+        "gameId": "genshin",
+        "upserts": [
+          {
+            "remoteKey": "web-event:7.2:long-night",
+            "category": "limited_event",
+            "title": "长夜",
+            "activityTags": [
+              "web-event",
+              "collection"
+            ],
+            "scheduleKind": "fixed_window",
+            "timeZone": "Asia/Shanghai",
+            "startsAt": "2026-12-04T12:14:56+08:00",
+            "endsAt": "2026-12-15T23:59:00+08:00",
+            "sourceUrl": "https://act.mihoyo.com/ys/event/ys73preview7dlgjw/index.html?game_biz=hk4e_cn"
+          }
+        ],
+        "archives": []
+      }
+    ]
+  },
+  "catalogSha256": "a109148bdf14f59fed863fc1eb54fae9a963ddb7bce0aae414b1b22e95771baa"
+}

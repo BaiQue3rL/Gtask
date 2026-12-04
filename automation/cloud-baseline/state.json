@@ -406,17 +406,17 @@
       "periodKey": "7.2",
       "node": "first_half_end",
       "boundaryAt": "2026-11-24T17:59:00+08:00",
-      "status": "pending",
-      "attempts": 1,
-      "updatedAt": "2026-11-24T10:00:11.144Z",
+      "status": "published",
+      "attempts": 2,
+      "updatedAt": "2026-12-04T10:01:34.123Z",
       "retryAt": null,
-      "branch": "codex/cloud-baseline/genshin-7-2-second-half-20261124",
+      "branch": "codex/cloud-baseline/genshin-7-2-long-night-20261204",
       "pullRequestUrl": null,
-      "catalogRevision": "2026-11-24.genshin-7.2-second-half",
-      "catalogSha256": "d8b6621ad48b53545d9f32175f99d7fe4f8cc43910530d00907617a5d59ea65e",
-      "evidencePath": "catalog-research/cloud/genshin-7-2-second-half-20261124.json",
-      "completedAt": null,
-      "notes": "同键恢复厉影定格录、地脉移涌，8项有效旧活动保持。「长夜」国服网页活动精确时间待12月4日定向补查。"
+      "catalogRevision": "2026-12-04.genshin-7.2-long-night",
+      "catalogSha256": "a109148bdf14f59fed863fc1eb54fae9a963ddb7bce0aae414b1b22e95771baa",
+      "evidencePath": "catalog-research/cloud/genshin-7-2-long-night-20261204.json",
+      "completedAt": "2026-12-04T10:01:34.123Z",
+      "notes": "同键恢复厉影定格录、地脉移涌，8项有效旧活动保持。「长夜」国服网页活动精确时间待12月4日定向补查。 12月4日续核：国服公告确认「长夜」已开放及精确截止，按同一稳定键收录。开始显示使用有时间戳的已开放观察，完成本半场活动公告补查。"
     },
     {
       "key": "star-rail/4.7/first_half_end",
@@ -474,25 +474,6 @@
     }
   ],
   "followUps": [
-    {
-      "gameId": "genshin",
-      "key": "7.2-second-half-web-event-notices",
-      "targets": [
-        "events"
-      ],
-      "remoteKeys": [
-        "web-event:7.2:long-night"
-      ],
-      "reviewAt": "2026-12-04T18:00:00+08:00",
-      "checkedAt": "2026-11-24T10:00:11.144Z",
-      "reason": "「长夜」网页活动据版本活动日历的交叉转录预计12月4日至15日，第二期速递未列，国服独立规则及参与起止时分待核。 按预告首日傍晚核对国服正式入口和规则，同时核对下半新增公告及两项已收录活动的单项规则。",
-      "sources": [
-        "https://www.hoyolab.com/article/47177975",
-        "https://timesaver.gg/blog/genshin-7-1-events-calendar",
-        "https://itemgame.com/zh-sg/blog/genshin-impact-7-2-hour-of-ruin-banner-mitya-zh",
-        "https://www.taptap.cn/app/168332/topic?sort=created&type=official"
-      ]
-    },
     {
       "gameId": "star-rail",
       "key": "4.7-second-half-20261210-notices",
