@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "revision": "2026-12-04.genshin-7.2-long-night",
-  "publishedAt": "2026-12-04T10:01:34.123Z",
+  "revision": "2026-12-04.zenless-3.4-music-event",
+  "publishedAt": "2026-12-04T10:05:35.474Z",
   "games": [
     {
       "gameId": "genshin",
@@ -1558,6 +1558,19 @@
           "mapNodeKind": "subregion",
           "parentRemoteKey": "map-catalog:zenless:region:e27477172b3cccb95766",
           "parentTitle": "罗斯凯利法"
+        },
+        {
+          "remoteKey": "event:3.4:finality-of-the-day-music",
+          "title": "「长日终尽」音乐活动",
+          "startsAt": "2026-12-01T12:00:00+08:00",
+          "endsAt": "2026-12-14T23:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/876778338281063947",
+          "category": "limited_event",
+          "activityTags": [
+            "web-event"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
         }
       ],
       "archives": [

@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "gameId": "zenless",
+  "nodeKey": "zenless/follow-up/3.4-first-half-notices-20261204",
+  "checkedAt": "2026-12-04T10:05:35.474Z",
+  "baseMainSha": "7f6a4fbe68119e85fae7fcb0e778483ca5bff9c9",
+  "auditComplete": false,
+  "catalogChanged": true,
+  "catalogRevision": "2026-12-04.zenless-3.4-music-event",
+  "pending": [
+    "480菲林同名签到有11月20日预热开放线索，当前是否仍可签到和独立截止待适用规则或实机面板核实。",
+    "预定12月9日开启的茶话会及同批独立活动规则留12月8日查；12月23日批次已有独立补查。",
+    "拟境湮灭战国服重置锚点、开启间隔和开放时长沿历史记录待核。",
+    "3.4下半日期为1月1日，整体精确边界待适用官方公告。"
+  ],
+  "sources": [
+    {
+      "url": "https://www.taptap.cn/app/234493/topic?type=official",
+      "statement": "回翻12月4日角色头像、迷宫玩法下篇、12月3日玩法上篇及12月2日开服、上期总览与回归官方动态。"
+    },
+    {
+      "url": "https://www.taptap.cn/app/234493/topic?page=2&type=official",
+      "statement": "续读版本首日内容及各独立活动规则，衔接12月1日公告。"
+    },
+    {
+      "url": "https://www.taptap.cn/app/234493/topic?page=3&type=official",
+      "statement": "回翻12月1日开服前规则，向前检查跨版本仍有效事项。"
+    },
+    {
+      "url": "https://zenless.hoyoverse.com/zh-cn/news/102868",
+      "statement": "官网最新、公告与活动索引交叉核对12月2日至4日发稿。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/877105911565388181?group_id=330333",
+      "publishedAt": "2026-12-02",
+      "statement": "官方宣布3.4现已上线。"
+    },
+    {
+      "url": "https://img2-tc.tapimg.com/moment/etag/tc_1796171129387_365967aad4eb3dbc.jpg/_tap_ugc.jpg",
+      "publishedAt": "2026-12-02",
+      "statement": "实际识读上期原图，包含12月9日茶话会、14日区域巡防、16日心意不可思议和23日活动；图中没有480菲林同名预热签到。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/876883340051874263",
+      "publishedAt": "2026-12-02",
+      "statement": "版本结束2027年1月13日06:00，危局强袭战首期12月2日04:00提前，式舆防卫战更新增益；未取得新换期依据。"
+    },
+    {
+      "url": "https://zenless.hoyoverse.com/zh-cn/news/167597?catchSpider=1&page=world",
+      "publishedAt": "2026-12-03",
+      "statement": "介绍迷宫诡域赛季和战斗玩法。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/877858474875160004?group_id=330333",
+      "publishedAt": "2026-12-04",
+      "statement": "详细介绍限时拍卖、新增解算拓金系统与奖励。"
+    },
+    {
+      "url": "https://img2-tc.tapimg.com/moment/etag/tc_1796350551848_1cc586583c1bf5f6.png/_tap_ugc.jpg",
+      "publishedAt": "2026-12-04",
+      "statement": "原图给出3.4更新后至2027年1月13日05:59 UTC+8，与同场次完整更新公告所给的05:59:59相容。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/876778338281063947",
+      "publishedAt": "2026-12-01",
+      "statement": "明确已开放，参与至12月14日23:59。QQ音乐、酷狗音乐做任务领限量菲林兑换码；已领奖码另有兑换日期。"
+    },
+    {
+      "url": "https://www.sina.cn/news/detail/5371296322946769.html",
+      "publishedAt": "2026-12-01",
+      "statement": "认证官方微博另行公布相同活动时段及移动端规则。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/872895687367328295?group_id=330333",
+      "publishedAt": "2026-11-20",
+      "statement": "预约和回归入口已开，同帖单列游戏内累计登录7日领480菲林。正文的12月2日05:59明示用于网页预约及梦现追影。"
+    },
+    {
+      "url": "https://zzz.mihoyo.com/news/167408?fromGame=1&nolandscape=1",
+      "publishedAt": "2026-11-20",
+      "statement": "独立列出480菲林签到福利，未列独立时间。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/872926872759962925",
+      "publishedAt": "2026-11-20",
+      "statement": "玩家前瞻转录称从11月20日起签到可获取480菲林。"
+    },
+    {
+      "url": "https://www.sina.cn/news/detail/5368338091868945.html",
+      "statement": "版本更新前的玩家报道将480菲林描述为正在进行的预热签到，但对入口称呼与官方原文不同。"
+    },
+    {
+      "url": "https://www.gghubs.com/cn/blog/day-one-route",
+      "statement": "开服攻略仅转述福利速递和奖励总数，没有可独立复核的面板时段或当前开放证据。"
+    },
+    {
+      "url": "https://www.sina.cn/news/detail/5371347913671409.html",
+      "publishedAt": "2026-12-01",
+      "statement": "版本开场前一天预发《全新放送》的独立规则，累计7天奖励为10条加密母带。"
+    }
+  ],
+  "reusedEvidence": [
+    "catalog-research/cloud/zenless-3-4-first-half-20261202.json",
+    "catalog-research/cloud/zenless-3-4-deadly-assault-20261202.json",
+    "catalog-research/cloud/zenless-3-4-first-half-notices-20261203.json"
+  ],
+  "decisions": [
+    {
+      "key": "event:3.4:finality-of-the-day-music",
+      "target": "events",
+      "status": "resolved",
+      "oldValue": null,
+      "adoptedValue": {
+        "startsAt": "2026-12-01T12:00:00+08:00",
+        "endsAt": "2026-12-14T23:59:00+08:00"
+      },
+      "timeBasis": "official_explicit",
+      "reason": "开服前一天已开放且跨版本仍有效，独立具名、限时完成外部平台任务并获得兑换码。活动窗截至12月14日23:59，兑换码使用截止1月30日23:59。",
+      "sources": [
+        "https://www.taptap.cn/moment/876778338281063947",
+        "https://www.sina.cn/news/detail/5371296322946769.html"
+      ]
+    },
+    {
+      "key": "event:3.4:before-dawn-check-in",
+      "target": "events",
+      "status": "pending",
+      "reason": "新找到的11月20日前瞻转录和更新前报道都指向预热期已开放，降低按3.4更新后新开放解释的可信度。官方正文只明确同名网页预约和梦现追影12月2日关闭，不能移植给游戏内签到；开服攻略无独立入口或时间。上期原图与最新列表未显示它仍可参与。保留原稳定键，并入下一批公告补查。",
+      "sources": [
+        "https://www.taptap.cn/moment/872895687367328295?group_id=330333",
+        "https://zzz.mihoyo.com/news/167408?fromGame=1&nolandscape=1",
+        "https://www.taptap.cn/moment/872926872759962925",
+        "https://www.sina.cn/news/detail/5368338091868945.html",
+        "https://www.gghubs.com/cn/blog/day-one-route",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1796171129387_365967aad4eb3dbc.jpg/_tap_ugc.jpg"
+      ]
+    },
+    {
+      "key": "event:3.4:auction-tycoon",
+      "target": "events",
+      "status": "resolved",
+      "reason": "玩法下篇原图确认已发布活动时段。图表分钟口径与完整更新公告的秒级关闭时间相容；解算拓金、资料调查和竞拍商店是该玩法相关系统。",
+      "sources": [
+        "https://www.taptap.cn/moment/877858474875160004?group_id=330333",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1796350551848_1cc586583c1bf5f6.png/_tap_ugc.jpg",
+        "https://www.taptap.cn/moment/876883340051874263"
+      ]
+    },
+    {
+      "key": "event:3.4:tea-party",
+      "target": "events",
+      "status": "resolved",
+      "reason": "上期原图和现有目录均为12月9日10:00开启，保留已发布窗口，独立规则进入下一批补查。",
+      "sources": [
+        "https://www.taptap.cn/moment/877105911565388181?group_id=330333",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1796171129387_365967aad4eb3dbc.jpg/_tap_ugc.jpg"
+      ]
+    },
+    {
+      "key": "endgame:deadly-assault",
+      "target": "cycles",
+      "status": "resolved",
+      "reason": "未见新的官方更正，保留已发布的12月2日04:00提前换期和12月18日04:00接续边界。",
+      "sources": [
+        "https://www.taptap.cn/app/234493/topic?type=official",
+        "https://www.taptap.cn/moment/876883340051874263"
+      ]
+    },
+    {
+      "key": "endgame:shiyu-defense",
+      "target": "cycles",
+      "status": "resolved",
+      "reason": "官方仅列机制增益变化，现有开启周期可继续使用。",
+      "sources": [
+        "https://www.taptap.cn/moment/876883340051874263",
+        "https://www.taptap.cn/app/234493/topic?type=official"
+      ]
+    },
+    {
+      "key": "endgame:simulated-annihilation",
+      "target": "cycles",
+      "status": "pending",
+      "reason": "拟境湮灭战国服重置锚点、开启间隔和开放时长沿历史记录待核。",
+      "sources": [
+        "https://www.taptap.cn/moment/876883340051874263",
+        "https://www.taptap.cn/app/234493/topic?type=official"
+      ]
+    },
+    {
+      "key": "3.4-half",
+      "status": "pending",
+      "reason": "3.4下半日期为1月1日，整体精确边界待适用官方公告。",
+      "sources": [
+        "https://www.taptap.cn/moment/876883340051874263",
+        "https://zzz.mihoyo.com/news/167408?fromGame=1&nolandscape=1",
+        "https://www.taptap.cn/moment/877105911565388181?group_id=330333"
+      ]
+    }
+  ],
+  "announcementReview": {
+    "checkedAt": "2026-12-04T10:05:35.474Z",
+    "games": [
+      {
+        "gameId": "zenless",
+        "coverage": "partial",
+        "checkedSources": [
+          "https://www.taptap.cn/app/234493/topic?type=official",
+          "https://www.taptap.cn/app/234493/topic?page=2&type=official",
+          "https://www.taptap.cn/app/234493/topic?page=3&type=official",
+          "https://zenless.hoyoverse.com/zh-cn/news/102868",
+          "https://www.taptap.cn/moment/877105911565388181?group_id=330333",
+          "https://img2-tc.tapimg.com/moment/etag/tc_1796171129387_365967aad4eb3dbc.jpg/_tap_ugc.jpg",
+          "https://www.taptap.cn/moment/876883340051874263",
+          "https://zenless.hoyoverse.com/zh-cn/news/167597?catchSpider=1&page=world",
+          "https://www.taptap.cn/moment/877858474875160004?group_id=330333",
+          "https://img2-tc.tapimg.com/moment/etag/tc_1796350551848_1cc586583c1bf5f6.png/_tap_ugc.jpg",
+          "https://www.taptap.cn/moment/876778338281063947",
+          "https://www.sina.cn/news/detail/5371296322946769.html",
+          "https://www.taptap.cn/moment/872895687367328295?group_id=330333",
+          "https://zzz.mihoyo.com/news/167408?fromGame=1&nolandscape=1",
+          "https://www.taptap.cn/moment/872926872759962925",
+          "https://www.sina.cn/news/detail/5368338091868945.html",
+          "https://www.gghubs.com/cn/blog/day-one-route",
+          "https://www.sina.cn/news/detail/5371347913671409.html"
+        ],
+        "evidencePath": "catalog-research/cloud/zenless-3-4-first-half-notices-20261204.json",
+        "pending": [
+          "480菲林同名签到有11月20日预热开放线索，当前是否仍可签到和独立截止待适用规则或实机面板核实。",
+          "预定12月9日开启的茶话会及同批独立活动规则留12月8日查；12月23日批次已有独立补查。",
+          "拟境湮灭战国服重置锚点、开启间隔和开放时长沿历史记录待核。",
+          "3.4下半日期为1月1日，整体精确边界待适用官方公告。"
+        ],
+        "eventNotices": {
+          "since": "2026-12-02T03:00:00.000Z",
+          "sources": [
+            "https://www.taptap.cn/app/234493/topic?type=official",
+            "https://www.taptap.cn/app/234493/topic?page=2&type=official",
+            "https://www.taptap.cn/app/234493/topic?page=3&type=official",
+            "https://zenless.hoyoverse.com/zh-cn/news/102868",
+            "https://www.taptap.cn/moment/877105911565388181?group_id=330333",
+            "https://img2-tc.tapimg.com/moment/etag/tc_1796171129387_365967aad4eb3dbc.jpg/_tap_ugc.jpg",
+            "https://www.taptap.cn/moment/876883340051874263",
+            "https://www.taptap.cn/moment/877858474875160004?group_id=330333",
+            "https://img2-tc.tapimg.com/moment/etag/tc_1796350551848_1cc586583c1bf5f6.png/_tap_ugc.jpg",
+            "https://www.taptap.cn/moment/872895687367328295?group_id=330333",
+            "https://www.taptap.cn/moment/876778338281063947"
+          ],
+          "status": "follow_up",
+          "nextReviewKey": "3.4-first-half-notices-20261208",
+          "reason": "核对12月4日回到12月2日既有覆盖，并向前补查开服前规则，发现跨期仍有效的音乐活动。12月9日茶话会已列在上期原图；参考全新放送在开服前一天发布独立规则，12月8日检查茶话会及同批活动公告并复核480菲林签到。12月23日原补查保留。"
+        }
+      }
+    ]
+  }
+}

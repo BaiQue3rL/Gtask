@@ -496,25 +496,6 @@
     },
     {
       "gameId": "zenless",
-      "key": "3.4-first-half-notices-20261204",
-      "targets": [
-        "events"
-      ],
-      "remoteKeys": [
-        "event:3.4:before-dawn-check-in"
-      ],
-      "reviewAt": "2026-12-04T18:00:00+08:00",
-      "checkedAt": "2026-12-03T10:01:56.000Z",
-      "reason": "12月3日国服官方列表已衔接12月2日上期总览，本轮仍缺游戏内480菲林签到的可参与证据。3.4已上线且该签到需累计登录7天，在完整第二个更新后公告日再定向检查独立规则和实际活动界面，避免延至12月23日批次。",
-      "sources": [
-        "https://www.taptap.cn/app/234493/topic?type=official",
-        "https://www.taptap.cn/moment/877105911565388181?group_id=330333",
-        "https://zzz.mihoyo.com/news/167393",
-        "https://zzz.mihoyo.com/news/167408?fromGame=1&nolandscape=1"
-      ]
-    },
-    {
-      "gameId": "zenless",
       "key": "3.4-dec23-events-20261223",
       "targets": [
         "events"
@@ -553,6 +534,29 @@
         "https://www.taptap.cn/moment/874596635701673984?group_id=330015",
         "https://www.taptap.cn/moment/872088178612242859?group_id=330015",
         "https://newfederation.kurogames-global.com/"
+      ]
+    },
+    {
+      "gameId": "zenless",
+      "key": "3.4-first-half-notices-20261208",
+      "targets": [
+        "events"
+      ],
+      "remoteKeys": [
+        "event:3.4:before-dawn-check-in",
+        "event:3.4:tea-party"
+      ],
+      "reviewAt": "2026-12-08T18:00:00+08:00",
+      "checkedAt": "2026-12-04T10:05:35.474Z",
+      "reason": "上期国服原图确定畅所欲言茶话会12月9日10:00开启；全新放送的独立规则在开服前一天预发，预计12月8日可查茶话会及同批公告。趁同批复核480菲林签到是否有独立活动面板或确切预热收口；同时保留12月23日后一批补查。",
+      "sources": [
+        "https://www.taptap.cn/app/234493/topic?type=official",
+        "https://www.taptap.cn/moment/877105911565388181?group_id=330333",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1796171129387_365967aad4eb3dbc.jpg/_tap_ugc.jpg",
+        "https://www.sina.cn/news/detail/5371347913671409.html",
+        "https://www.taptap.cn/moment/872895687367328295?group_id=330333",
+        "https://www.taptap.cn/moment/872926872759962925",
+        "https://www.sina.cn/news/detail/5368338091868945.html"
       ]
     }
   ]
