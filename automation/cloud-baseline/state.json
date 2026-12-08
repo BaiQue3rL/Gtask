@@ -538,25 +538,44 @@
     },
     {
       "gameId": "zenless",
-      "key": "3.4-first-half-notices-20261208",
+      "key": "3.4-regional-patrol-notices-20261212",
       "targets": [
         "events"
       ],
       "remoteKeys": [
-        "event:3.4:before-dawn-check-in",
-        "event:3.4:tea-party"
+        "event:3.4:regional-patrol-bounty",
+        "event:3.4:before-dawn-check-in"
       ],
-      "reviewAt": "2026-12-08T18:00:00+08:00",
-      "checkedAt": "2026-12-04T10:05:35.474Z",
-      "reason": "上期国服原图确定畅所欲言茶话会12月9日10:00开启；全新放送的独立规则在开服前一天预发，预计12月8日可查茶话会及同批公告。趁同批复核480菲林签到是否有独立活动面板或确切预热收口；同时保留12月23日后一批补查。",
+      "reviewAt": "2026-12-12T18:00:00+08:00",
+      "checkedAt": "2026-12-08T10:10:59.748Z",
+      "reason": "区域巡防12月14日04:00开放。3.3同名规则在11月4日开放前两天发布，茶话会也提前两天预发，预计12月12日可查区域巡防及同批公告。顺带复核480菲林签到是否出现开服后的可参与实证。",
       "sources": [
         "https://www.taptap.cn/app/234493/topic?type=official",
         "https://www.taptap.cn/moment/877105911565388181?group_id=330333",
         "https://img2-tc.tapimg.com/moment/etag/tc_1796171129387_365967aad4eb3dbc.jpg/_tap_ugc.jpg",
-        "https://www.sina.cn/news/detail/5371347913671409.html",
-        "https://www.taptap.cn/moment/872895687367328295?group_id=330333",
-        "https://www.taptap.cn/moment/872926872759962925",
-        "https://www.sina.cn/news/detail/5368338091868945.html"
+        "https://zzz.mihoyo.com/news/167166",
+        "https://zenless.hoyoverse.com/zh-cn/news/167653",
+        "https://zzz.mihoyo.com/news/167393"
+      ]
+    },
+    {
+      "gameId": "zenless",
+      "key": "3.4-heartfelt-messages-notices-20261214",
+      "targets": [
+        "events"
+      ],
+      "remoteKeys": [
+        "event:3.4:heartfelt-messages"
+      ],
+      "reviewAt": "2026-12-14T18:00:00+08:00",
+      "checkedAt": "2026-12-08T10:10:59.748Z",
+      "reason": "心意不可思议12月16日10:00开放。参考同一半场茶话会提前两天发布独立活动说明，在12月14日扫查心意不可思议及同批新公告。",
+      "sources": [
+        "https://www.taptap.cn/app/234493/topic?type=official",
+        "https://www.taptap.cn/moment/877105911565388181?group_id=330333",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1796171129387_365967aad4eb3dbc.jpg/_tap_ugc.jpg",
+        "https://zenless.hoyoverse.com/zh-cn/news/167653",
+        "https://www.taptap.cn/moment/878947537971580602"
       ]
     }
   ]

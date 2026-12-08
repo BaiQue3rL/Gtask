@@ -1,0 +1,367 @@
+{
+  "schemaVersion": 1,
+  "gameId": "zenless",
+  "nodeKey": "zenless/follow-up/3.4-first-half-notices-20261208",
+  "checkedAt": "2026-12-08T10:10:59.748Z",
+  "baseMainSha": "27442788ea7f4985f8608d4ba4586316e616db8a",
+  "auditComplete": false,
+  "catalogChanged": false,
+  "catalogRevision": "2026-12-04.zenless-3.4-music-event",
+  "pending": [
+    "480菲林同名签到的公开材料更支持预热期已开放。缺少开服后的实际签到面板、适用规则或独立结束时刻，保留原键线索并随下一批公告复核。",
+    "12月14日区域巡防、12月16日心意不可思议与12月23日三项活动都已有可靠玩法概要和时段。预发的独立说明及同批新公告按三个批次查。",
+    "拟境湮灭战国服重置锚点、开启间隔和开放时长仍缺证据，沿用历史 pending。",
+    "整体下半以1月1日为已核日期，精确切换时刻待适用国服下半公告。"
+  ],
+  "sources": [
+    {
+      "url": "https://www.taptap.cn/app/234493/topic?type=official",
+      "statement": "从12月8日官方动态经茶话会、12月5日和12月4日消息回查至12月2日。"
+    },
+    {
+      "url": "https://www.taptap.cn/app/234493/topic?page=2&type=official",
+      "statement": "继续核对12月2日上期总览、回归活动、联动讨论和版本公告，衔接到已覆盖区间。"
+    },
+    {
+      "url": "https://www.miyoushe.com/zzz/home/26",
+      "statement": "交叉核对国服米游社官方资讯，找到联动讨论、12月5日优化与骑士初临更正。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/877105911565388181?group_id=330333",
+      "publishedAt": "2026-12-02",
+      "statement": "12月2日官方发布3.4上期内容与限时活动总览。"
+    },
+    {
+      "url": "https://img2-tc.tapimg.com/moment/etag/tc_1796171129387_365967aad4eb3dbc.jpg/_tap_ugc.jpg",
+      "publishedAt": "2026-12-02",
+      "statement": "复核上期活动原图的茶话会、心意不可思议、区域巡防、12月23日三项活动及现行签到，时段与现有清单相符。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/876883340051874263",
+      "publishedAt": "2026-12-02",
+      "statement": "版本于1月13日06:00结束，3.4首期危局强袭战于12月2日04:00提前。式舆防卫战只有机制增益变化。"
+    },
+    {
+      "url": "https://zenless.hoyoverse.com/zh-cn/news/167653",
+      "publishedAt": "2026-12-07",
+      "statement": "茶话会国服时段为12月9日10:00至1月4日03:59。五个茶会委托逐步解锁，参与条件与总览一致。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/878947537971580602",
+      "publishedAt": "2026-12-07",
+      "statement": "国服官方TapTap独立说明与官网和总览图同窗。"
+    },
+    {
+      "url": "https://www.miyoushe.com/zzz/article/79947635",
+      "publishedAt": "2026-12-05",
+      "statement": "12月5日更新了拍卖大亨任务、兑换项目和盲盒概率，未变更活动参与窗口。"
+    },
+    {
+      "url": "https://www.miyoushe.com/zzz/article/79935596",
+      "publishedAt": "2026-12-02",
+      "statement": "骑士初临修改部分羁绊命名与描述，无档期变更。"
+    },
+    {
+      "url": "https://zenless.hoyoverse.com/zh-cn/news/167597?catchSpider=1&page=world",
+      "publishedAt": "2026-12-03",
+      "statement": "迷宫诡域版本更新介绍描述赛季及战斗内容，没有适用的拟境湮灭战周期新规则。"
+    },
+    {
+      "url": "https://www.miyoushe.com/zzz/article/79907506",
+      "statement": "联动主题社区讨论延续至1月4日23:59，奖励包括站内评论装扮和抽取菲林，玩法为米游社发帖或评论。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/877104194559935405?group_id=330333",
+      "statement": "同题TapTap社区版为评论抽奖，已有12月3日裁决。"
+    },
+    {
+      "url": "https://zzz.mihoyo.com/news/167393",
+      "publishedAt": "2026-11-20",
+      "statement": "确认官方命名和七日累计奖励。12月2日05:59明示适用网页预约及梦现追影，网页整体1月13日05:59含回归段。"
+    },
+    {
+      "url": "https://zzz.mihoyo.com/news/167408?category=280",
+      "publishedAt": "2026-11-20",
+      "statement": "确认签到福利为480菲林，未单列游戏内时段。"
+    },
+    {
+      "url": "https://act.mihoyo.com/zzz/event/e20261120reserve-auy9i1/index.html",
+      "statement": "官网所指国服活动入口为预约及回归网页，公开抓取结果未给出独立游戏内签到规则。"
+    },
+    {
+      "url": "https://www.sina.cn/news/detail/5367624634732466.html",
+      "publishedAt": "2026-11-21",
+      "statement": "11月21日的前瞻转述明确称预热签到已经开启，支持预热开放。"
+    },
+    {
+      "url": "https://www.sina.cn/news/detail/5373397921694017.html",
+      "publishedAt": "2026-12-07",
+      "statement": "12月7日民间周任务列表建议继续签到，未提供当天可操作的游戏内面板、入口或时段。"
+    },
+    {
+      "url": "https://www.easck.net/handbook/2026/12-07/1224283.shtml",
+      "publishedAt": "2026-12-07",
+      "statement": "12月7日民间卡池指南只复述福利数量，没有开服后可操作证据。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/877109478565087988?group_id=330333",
+      "statement": "独立回归网页已在清单，活动整体止于1月13日。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/876778338281063947",
+      "publishedAt": "2026-12-01",
+      "statement": "仍在开放的音乐活动参与截止12月14日23:59，未见官方更正。"
+    },
+    {
+      "url": "https://zzz.mihoyo.com/news/167166",
+      "publishedAt": "2026-11-02",
+      "statement": "3.3同名区域巡防规则于11月2日预发，活动于11月4日04:00开启。"
+    },
+    {
+      "url": "https://www.sina.cn/news/detail/5371347913671409.html",
+      "publishedAt": "2026-12-01",
+      "statement": "全新放送国服独立规则于版本开启前一日发布。"
+    }
+  ],
+  "reusedEvidence": [
+    "catalog-research/cloud/zenless-3-4-first-half-20261202.json",
+    "catalog-research/cloud/zenless-3-4-deadly-assault-20261202.json",
+    "catalog-research/cloud/zenless-3-4-first-half-notices-20261203.json",
+    "catalog-research/cloud/zenless-3-4-first-half-notices-20261204.json"
+  ],
+  "decisions": [
+    {
+      "key": "event:3.4:tea-party",
+      "target": "events",
+      "status": "resolved",
+      "reason": "原图、12月7日独立规则与当前清单均为12月9日10:00至1月4日03:59。已有任务类标签，五个委托属同一活动。",
+      "sources": [
+        "https://zenless.hoyoverse.com/zh-cn/news/167653",
+        "https://www.taptap.cn/moment/878947537971580602",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1796171129387_365967aad4eb3dbc.jpg/_tap_ugc.jpg"
+      ]
+    },
+    {
+      "key": "event:3.4:before-dawn-check-in",
+      "target": "events",
+      "status": "pending",
+      "reason": "11月21日的同时期资料支持预热期已开放。两份12月7日资料提到福利，但未给出当日可操作证据。12月2日网页预约的结束不构成游戏内签到结束，开服公告和上期原图也未列该签到。暂缓沿用原键，等待开服后面板或独立国服规则。",
+      "sources": [
+        "https://zzz.mihoyo.com/news/167393",
+        "https://zzz.mihoyo.com/news/167408?category=280",
+        "https://act.mihoyo.com/zzz/event/e20261120reserve-auy9i1/index.html",
+        "https://www.sina.cn/news/detail/5367624634732466.html",
+        "https://www.sina.cn/news/detail/5373397921694017.html",
+        "https://www.easck.net/handbook/2026/12-07/1224283.shtml",
+        "https://www.taptap.cn/moment/876883340051874263",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1796171129387_365967aad4eb3dbc.jpg/_tap_ugc.jpg"
+      ]
+    },
+    {
+      "key": "community:3.4:crossover-discussion",
+      "target": "events",
+      "status": "excluded",
+      "reason": "沿用12月3日社区讨论抽奖裁决。米游社同题独立规则补发评论装扮，参与仍为社区发帖或评论。",
+      "sources": [
+        "https://www.taptap.cn/moment/877104194559935405?group_id=330333",
+        "https://www.miyoushe.com/zzz/article/79907506"
+      ]
+    },
+    {
+      "key": "event:3.4:auction-tycoon",
+      "target": "events",
+      "status": "resolved",
+      "reason": "12月5日补丁新增玩法内周常及兑换，未改变已发布的参与窗口。",
+      "sources": [
+        "https://www.miyoushe.com/zzz/article/79947635",
+        "https://www.taptap.cn/moment/876883340051874263"
+      ]
+    },
+    {
+      "key": "event:3.4:opening-act-enter-the-knight",
+      "target": "events",
+      "status": "resolved",
+      "reason": "官方修正羁绊命名和引导，已发布参与窗口仍适用。",
+      "sources": [
+        "https://www.miyoushe.com/zzz/article/79935596",
+        "https://www.miyoushe.com/zzz/article/79947635",
+        "https://www.taptap.cn/moment/876883340051874263"
+      ]
+    },
+    {
+      "key": "event:3.4:finality-of-the-day-music",
+      "target": "events",
+      "status": "resolved",
+      "reason": "跨版本音乐活动保留至12月14日23:59。",
+      "sources": [
+        "https://www.taptap.cn/moment/876778338281063947",
+        "https://www.taptap.cn/app/234493/topic?type=official"
+      ]
+    },
+    {
+      "key": "event:3.4:return-to-ridu",
+      "target": "events",
+      "status": "resolved",
+      "reason": "沿用已发布的回归网页参与期和稳定键。",
+      "sources": [
+        "https://www.taptap.cn/moment/877109478565087988?group_id=330333",
+        "https://www.taptap.cn/app/234493/topic?page=2&type=official"
+      ]
+    },
+    {
+      "key": "event:3.4:regional-patrol-bounty",
+      "target": "events",
+      "status": "resolved",
+      "reason": "活动总览和公告继续支持12月14日04:00至12月19日03:59，后续核查独立说明和同期发稿。",
+      "sources": [
+        "https://img2-tc.tapimg.com/moment/etag/tc_1796171129387_365967aad4eb3dbc.jpg/_tap_ugc.jpg",
+        "https://www.taptap.cn/moment/876883340051874263",
+        "https://zzz.mihoyo.com/news/167166"
+      ]
+    },
+    {
+      "key": "event:3.4:heartfelt-messages",
+      "target": "events",
+      "status": "resolved",
+      "reason": "活动总览和公告继续支持12月16日10:00至1月4日03:59，后续核查独立说明和同期发稿。",
+      "sources": [
+        "https://img2-tc.tapimg.com/moment/etag/tc_1796171129387_365967aad4eb3dbc.jpg/_tap_ugc.jpg",
+        "https://www.taptap.cn/moment/876883340051874263"
+      ]
+    },
+    {
+      "key": "event:3.4:starbound-appointment",
+      "target": "events",
+      "status": "resolved",
+      "reason": "活动总览和公告继续支持12月23日10:00至1月12日03:59，沿用该批已有的独立公告补查。",
+      "sources": [
+        "https://img2-tc.tapimg.com/moment/etag/tc_1796171129387_365967aad4eb3dbc.jpg/_tap_ugc.jpg",
+        "https://www.taptap.cn/moment/876883340051874263"
+      ]
+    },
+    {
+      "key": "event:3.4:boopons-from-above",
+      "target": "events",
+      "status": "resolved",
+      "reason": "活动总览和公告继续支持12月23日10:00至1月12日03:59，沿用该批已有的独立公告补查。",
+      "sources": [
+        "https://img2-tc.tapimg.com/moment/etag/tc_1796171129387_365967aad4eb3dbc.jpg/_tap_ugc.jpg",
+        "https://www.taptap.cn/moment/876883340051874263"
+      ]
+    },
+    {
+      "key": "event:3.4:full-volume-operation",
+      "target": "events",
+      "status": "resolved",
+      "reason": "活动总览和公告继续支持12月23日10:00至1月12日03:59，沿用该批已有的独立公告补查。",
+      "sources": [
+        "https://img2-tc.tapimg.com/moment/etag/tc_1796171129387_365967aad4eb3dbc.jpg/_tap_ugc.jpg",
+        "https://www.taptap.cn/moment/876883340051874263"
+      ]
+    },
+    {
+      "key": "endgame:deadly-assault",
+      "target": "cycles",
+      "status": "resolved",
+      "reason": "保留3.4首期12月2日04:00提前换期和12月18日04:00接续边界，未发现适用的新更正。",
+      "sources": [
+        "https://www.taptap.cn/moment/876883340051874263",
+        "https://www.taptap.cn/app/234493/topic?type=official",
+        "https://www.miyoushe.com/zzz/article/79947635"
+      ]
+    },
+    {
+      "key": "endgame:shiyu-defense",
+      "target": "cycles",
+      "status": "resolved",
+      "reason": "公告所述为机制增益变化，保留已发布周期规则。",
+      "sources": [
+        "https://www.taptap.cn/moment/876883340051874263",
+        "https://www.taptap.cn/app/234493/topic?type=official",
+        "https://www.miyoushe.com/zzz/article/79947635"
+      ]
+    },
+    {
+      "key": "endgame:simulated-annihilation",
+      "target": "cycles",
+      "status": "pending",
+      "reason": "继续沿用历史待核记录，未发现适用国服的重置锚点、开启间隔与开放时长。",
+      "sources": [
+        "https://zenless.hoyoverse.com/zh-cn/news/167597?catchSpider=1&page=world",
+        "https://www.taptap.cn/moment/876883340051874263",
+        "https://www.taptap.cn/app/234493/topic?type=official",
+        "https://www.miyoushe.com/zzz/article/79947635"
+      ]
+    },
+    {
+      "key": "3.4-half",
+      "target": "version",
+      "status": "pending",
+      "reason": "1月1日日期仍适用，精确整体切换时刻待下半公告。",
+      "sources": [
+        "https://zzz.mihoyo.com/news/167408?category=280",
+        "https://www.taptap.cn/moment/877105911565388181?group_id=330333"
+      ]
+    }
+  ],
+  "announcementReview": {
+    "checkedAt": "2026-12-08T10:10:59.748Z",
+    "games": [
+      {
+        "gameId": "zenless",
+        "coverage": "partial",
+        "checkedSources": [
+          "https://www.taptap.cn/app/234493/topic?type=official",
+          "https://www.taptap.cn/app/234493/topic?page=2&type=official",
+          "https://www.miyoushe.com/zzz/home/26",
+          "https://www.taptap.cn/moment/877105911565388181?group_id=330333",
+          "https://img2-tc.tapimg.com/moment/etag/tc_1796171129387_365967aad4eb3dbc.jpg/_tap_ugc.jpg",
+          "https://www.taptap.cn/moment/876883340051874263",
+          "https://zenless.hoyoverse.com/zh-cn/news/167653",
+          "https://www.taptap.cn/moment/878947537971580602",
+          "https://www.miyoushe.com/zzz/article/79947635",
+          "https://www.miyoushe.com/zzz/article/79935596",
+          "https://zenless.hoyoverse.com/zh-cn/news/167597?catchSpider=1&page=world",
+          "https://www.miyoushe.com/zzz/article/79907506",
+          "https://www.taptap.cn/moment/877104194559935405?group_id=330333",
+          "https://zzz.mihoyo.com/news/167393",
+          "https://zzz.mihoyo.com/news/167408?category=280",
+          "https://act.mihoyo.com/zzz/event/e20261120reserve-auy9i1/index.html",
+          "https://www.sina.cn/news/detail/5367624634732466.html",
+          "https://www.sina.cn/news/detail/5373397921694017.html",
+          "https://www.easck.net/handbook/2026/12-07/1224283.shtml",
+          "https://www.taptap.cn/moment/877109478565087988?group_id=330333",
+          "https://www.taptap.cn/moment/876778338281063947",
+          "https://zzz.mihoyo.com/news/167166",
+          "https://www.sina.cn/news/detail/5371347913671409.html"
+        ],
+        "evidencePath": "catalog-research/cloud/zenless-3-4-first-half-notices-20261208.json",
+        "pending": [
+          "480菲林同名签到的公开材料更支持预热期已开放。缺少开服后的实际签到面板、适用规则或独立结束时刻，保留原键线索并随下一批公告复核。",
+          "12月14日区域巡防、12月16日心意不可思议与12月23日三项活动都已有可靠玩法概要和时段。预发的独立说明及同批新公告按三个批次查。",
+          "拟境湮灭战国服重置锚点、开启间隔和开放时长仍缺证据，沿用历史 pending。",
+          "整体下半以1月1日为已核日期，精确切换时刻待适用国服下半公告。"
+        ],
+        "eventNotices": {
+          "since": "2026-12-02T03:00:00.000Z",
+          "sources": [
+            "https://www.taptap.cn/app/234493/topic?type=official",
+            "https://www.taptap.cn/app/234493/topic?page=2&type=official",
+            "https://www.miyoushe.com/zzz/home/26",
+            "https://www.taptap.cn/moment/877105911565388181?group_id=330333",
+            "https://img2-tc.tapimg.com/moment/etag/tc_1796171129387_365967aad4eb3dbc.jpg/_tap_ugc.jpg",
+            "https://www.taptap.cn/moment/876883340051874263",
+            "https://www.taptap.cn/moment/878947537971580602",
+            "https://zenless.hoyoverse.com/zh-cn/news/167653",
+            "https://www.miyoushe.com/zzz/article/79947635",
+            "https://www.miyoushe.com/zzz/article/79907506",
+            "https://www.taptap.cn/moment/877109478565087988?group_id=330333"
+          ],
+          "status": "follow_up",
+          "nextReviewKey": "3.4-regional-patrol-notices-20261212",
+          "reason": "从12月8日回翻至12月2日已覆盖内容，茶话会独立公告已补核，未发现需要修改公共清单的当期活动或时间。12月14日和16日的活动预计各有近期公告，按历史预发提前量给出下一批补查，保留12月23日批次。"
+        }
+      }
+    ]
+  }
+}
