@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "gameId": "star-rail",
+  "nodeKeys": [
+    "star-rail/follow-up/4.7-second-half-20261210-notices",
+    "star-rail/4.7/first_half_end"
+  ],
+  "baseMainSha": "a96d1caea46649d30a2921fbc35ee7364027d301",
+  "checkedAt": "2026-12-10T10:07:58.021Z",
+  "auditComplete": true,
+  "unresolvedDecisionCount": 0,
+  "catalogChanged": false,
+  "catalogRevision": "2026-12-04.zenless-3.4-music-event",
+  "catalogSha256": "0b0226ec804c40a7f255152f8ad52317e819c8d11234fd910232d2099f4aaee1",
+  "sources": [
+    {
+      "url": "https://www.taptap.cn/app/224267/topic?type=official",
+      "official": true,
+      "facts": "由12月10日独立双倍公告查至12月1日下半跃迁，再核到11月22日位面分裂及11月14日动态；12月7日新增内容为4.8前瞻及后续版本预告。"
+    },
+    {
+      "url": "https://www.taptap.cn/app/224267/topic?page=2&type=official",
+      "official": true,
+      "facts": "接续核至11月12日已收录音乐H5与11月11日版更，覆盖本轮区间起点。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/879407819340648122?group_id=311675",
+      "official": true,
+      "facts": "国服官方独立公告确认12月11日04:00至12月23日03:59，侵蚀隧洞双倍奖励。",
+      "publicationDate": "2026-12-10"
+    },
+    {
+      "url": "https://wiki.bittopup.com/zh-CN/starrail/news/47743977",
+      "official": false,
+      "facts": "独立规则的简体中文转载：解锁漂泊之径•侵蚀隧洞后可参加，消耗开拓力及双倍次数，活动内次数不重置；区间与国服官方公告相同。",
+      "publicationDate": "2026-12-10"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/867813797929160485?group_id=311675",
+      "official": true,
+      "facts": "复核官方速览的活动、福利与其他版块原图。",
+      "publicationDate": "2026-11-07"
+    },
+    {
+      "url": "https://img2-tc.tapimg.com/moment/etag/FtWjf9zOTufJKZ29nkj_w8bqo5Ln_20261106165759.jpg/_tap_ugc.jpg",
+      "official": true,
+      "facts": "速览第11张原图列位面分裂和异器盈界，后者为12月11日04:00至12月23日03:59。第14张为商店上新。",
+      "publicationDate": "2026-11-07"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/869248465039788964?group_id=311675",
+      "official": true,
+      "facts": "4.7官方截止12月23日06:00；末日幻影11月16日、虚构叙事11月30日、混沌回忆12月14日均04:00依次换期，异相仲裁随版本更新。公布的地图及版本内活动无新改时。",
+      "publicationDate": "2026-11-10"
+    },
+    {
+      "url": "https://www.miyoushe.com/sr/article/79216272",
+      "official": true,
+      "facts": "开场福利的适用规则截止12月23日05:59。",
+      "publicationDate": "2026-10-30"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/879042699179591486?group_id=311675",
+      "official": true,
+      "facts": "12月11日19:30为4.8前瞻，配套抽奖为社交平台转发与截图回复。",
+      "publicationDate": "2026-12-07"
+    },
+    {
+      "url": "https://wiki.bittopup.com/zh-CN/starrail/news",
+      "official": false,
+      "facts": "交叉核对近期公告。12月4日反馈为PlayStation商店及无名勋礼显示故障修复，无活动或周期档期调整。"
+    },
+    {
+      "url": "https://t.me/s/hsrcn",
+      "official": false,
+      "facts": "从国服公告转载流交叉查近期公告。新增iOS充值异常通知与周边上新均无清单时段调整。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/876526551615668403",
+      "official": true,
+      "facts": "12月1日下半跃迁公告确认12月2日12:00起至12月22日15:00，跃迁及附属试用已按适用范围裁决。",
+      "publicationDate": "2026-12-01"
+    }
+  ],
+  "decisions": [
+    {
+      "key": "event:4.7:realm-of-the-strange",
+      "status": "resolved",
+      "previousValue": {
+        "remoteKey": "event:4.7:realm-of-the-strange",
+        "title": "异器盈界",
+        "startsAt": "2026-12-11T04:00:00+08:00",
+        "endsAt": "2026-12-23T03:59:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/867813797929160485?group_id=311675",
+        "category": "limited_event",
+        "activityTags": [
+          "double-drop"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai"
+      },
+      "adoptedValue": {
+        "remoteKey": "event:4.7:realm-of-the-strange",
+        "title": "异器盈界",
+        "startsAt": "2026-12-11T04:00:00+08:00",
+        "endsAt": "2026-12-23T03:59:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/867813797929160485?group_id=311675",
+        "category": "limited_event",
+        "activityTags": [
+          "double-drop"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai"
+      },
+      "timeBasis": "official_exact_minute",
+      "sources": [
+        "https://www.taptap.cn/moment/879407819340648122?group_id=311675",
+        "https://wiki.bittopup.com/zh-CN/starrail/news/47743977",
+        "https://www.taptap.cn/moment/867813797929160485?group_id=311675",
+        "https://img2-tc.tapimg.com/moment/etag/FtWjf9zOTufJKZ29nkj_w8bqo5Ln_20261106165759.jpg/_tap_ugc.jpg"
+      ],
+      "correctionReason": "12月2日研究回执引用的速览第14张为商店上新；双倍活动在第11张。此次已按正确原图和新独立公告核对。",
+      "reason": "12月10日的国服官方公告确认沿用现有稳定键及分钟级起止，完整规则补齐，关闭待查。"
+    },
+    {
+      "key": "events:4.7:current-and-cross-half",
+      "status": "resolved",
+      "sources": [
+        "https://www.taptap.cn/app/224267/topic?type=official",
+        "https://www.taptap.cn/app/224267/topic?page=2&type=official",
+        "https://www.taptap.cn/moment/869248465039788964?group_id=311675",
+        "https://www.miyoushe.com/sr/article/79216272",
+        "https://www.taptap.cn/moment/879407819340648122?group_id=311675"
+      ],
+      "reason": "三个玩法活动沿用12月23日03:59，六项版本福利沿用05:59。位面分裂于12月7日03:59结束；相关历史条目保留。公告没有新增符合收录条件的4.7下半活动。"
+    },
+    {
+      "key": "events:4.7:excluded",
+      "status": "excluded",
+      "sources": [
+        "https://www.taptap.cn/moment/879042699179591486?group_id=311675",
+        "https://wiki.bittopup.com/zh-CN/starrail/news",
+        "https://t.me/s/hsrcn",
+        "https://www.taptap.cn/moment/876526551615668403"
+      ],
+      "reason": "前瞻转发抽奖仅抽部分社交平台参与者，周边上新属于购物，跃迁及试用属于卡池，故障通告只涉及商店/勋礼显示及iOS充值。4.8前瞻及5.0角色栏目留对应版本。"
+    },
+    {
+      "key": "cycles:4.7:version-change",
+      "status": "resolved",
+      "sources": [
+        "https://www.taptap.cn/moment/869248465039788964?group_id=311675",
+        "https://www.taptap.cn/app/224267/topic?type=official",
+        "https://wiki.bittopup.com/zh-CN/starrail/news"
+      ],
+      "reason": "最新增发公告没有提前换期或例外；11月16日末日幻影、11月30日虚构叙事及12月14日混沌回忆的规则锚点一致，异相仲裁继续随版本。"
+    },
+    {
+      "key": "star-rail/4.7",
+      "status": "resolved",
+      "sources": [
+        "https://www.taptap.cn/moment/869248465039788964?group_id=311675",
+        "https://www.taptap.cn/moment/876526551615668403"
+      ],
+      "reason": "4.7截止12月23日06:00已由4.7官方更新说明明确，清除旧的4.7截止时间待确认说明。4.8独立维护公告属于下一版节点。地图方面沿用已发布的点星船、瞬息欢愉，本轮公告无新开放或改时。"
+    }
+  ],
+  "pending": [],
+  "announcementReview": {
+    "checkedAt": "2026-12-10T10:07:58.021Z",
+    "games": [
+      {
+        "gameId": "star-rail",
+        "coverage": "complete",
+        "checkedSources": [
+          "https://www.taptap.cn/app/224267/topic?type=official",
+          "https://www.taptap.cn/app/224267/topic?page=2&type=official",
+          "https://www.taptap.cn/moment/879407819340648122?group_id=311675",
+          "https://wiki.bittopup.com/zh-CN/starrail/news/47743977",
+          "https://www.taptap.cn/moment/867813797929160485?group_id=311675",
+          "https://img2-tc.tapimg.com/moment/etag/FtWjf9zOTufJKZ29nkj_w8bqo5Ln_20261106165759.jpg/_tap_ugc.jpg",
+          "https://www.taptap.cn/moment/869248465039788964?group_id=311675",
+          "https://www.miyoushe.com/sr/article/79216272",
+          "https://www.taptap.cn/moment/879042699179591486?group_id=311675",
+          "https://wiki.bittopup.com/zh-CN/starrail/news",
+          "https://t.me/s/hsrcn",
+          "https://www.taptap.cn/moment/876526551615668403"
+        ],
+        "evidencePath": "catalog-research/cloud/star-rail-4-7-second-half-notices-20261210.json",
+        "pending": [],
+        "eventNotices": {
+          "since": "2026-11-11T03:00:00.000Z",
+          "sources": [
+            "https://www.taptap.cn/app/224267/topic?type=official",
+            "https://www.taptap.cn/app/224267/topic?page=2&type=official",
+            "https://www.taptap.cn/moment/879407819340648122?group_id=311675",
+            "https://wiki.bittopup.com/zh-CN/starrail/news/47743977",
+            "https://www.taptap.cn/moment/867813797929160485?group_id=311675",
+            "https://img2-tc.tapimg.com/moment/etag/FtWjf9zOTufJKZ29nkj_w8bqo5Ln_20261106165759.jpg/_tap_ugc.jpg",
+            "https://wiki.bittopup.com/zh-CN/starrail/news",
+            "https://t.me/s/hsrcn"
+          ],
+          "status": "covered",
+          "nextReviewKey": null,
+          "reason": "从12月10日国服新帖翻至11月11日版更，并衔接12月2日已覆盖的原始公告。4.7下半速览中最后一项的独立规则已经发布，现有线索未指向本半场还有下一批活动公告；12月11日前瞻指向4.8。"
+        }
+      }
+    ]
+  }
+}

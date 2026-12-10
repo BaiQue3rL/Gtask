@@ -241,17 +241,6 @@
   ],
   "scheduleGaps": [
     {
-      "gameId": "star-rail",
-      "periodKey": "4.7",
-      "reason": "4.7开始采用11月11日06:00+预计5小时名义维护基准；下半以官方一期返场截止12月2日11:59为稳定first_half_end边界。12月23日06:00为已发布42天周期和11月11日停服锚点推算的nominal_maintenance，未取得4.8独立精确维护公告；不得称为官方精确公告。",
-      "checkedSources": [
-        "https://www.taptap.cn/moment/868821967740865688?group_id=311675",
-        "https://www.taptap.cn/moment/868905398936014841?group_id=311675",
-        "https://hsr.hoyoverse.com/zh-cn/news/166468"
-      ],
-      "checkedAt": "2026-11-10T22:03:26.891Z"
-    },
-    {
       "gameId": "zenless",
       "periodKey": "3.4",
       "reason": "官方前瞻给出1月1日的后段调频日期，但本轮未取得国服官方适用于整体下半的精确切换时刻。",
@@ -424,17 +413,17 @@
       "periodKey": "4.7",
       "node": "first_half_end",
       "boundaryAt": "2026-12-02T11:59:00+08:00",
-      "status": "pending",
-      "attempts": 1,
-      "updatedAt": "2026-12-02T10:06:32.352Z",
+      "status": "published",
+      "attempts": 2,
+      "updatedAt": "2026-12-10T10:07:58.021Z",
       "retryAt": null,
       "branch": "codex/cloud-baseline/star-rail-4-7-second-half-20261202",
-      "pullRequestUrl": null,
+      "pullRequestUrl": "https://github.com/BaiQue3rL/Gtask/pull/63",
       "catalogRevision": "2026-12-02.star-rail-4.7-second-half",
       "catalogSha256": "3542e86542dba1fc511d2a3ea72b3a843ceafd16210115d0adb303d94ec57cc6",
-      "evidencePath": "catalog-research/cloud/star-rail-4-7-second-half-20261202.json",
-      "completedAt": null,
-      "notes": "同键恢复异器盈界，吸收本次已确认下半差异。独立规则及同期增补通告见关联补查。"
+      "evidencePath": "catalog-research/cloud/star-rail-4-7-second-half-notices-20261210.json",
+      "completedAt": "2026-12-10T10:07:58.021Z",
+      "notes": "同键恢复异器盈界，吸收本次已确认下半差异。独立规则及同期增补通告见关联补查。 12月10日补齐异器盈界独立规则及同期国服公告，起止与PR #63公布一致，本轮无清单修订。"
     },
     {
       "key": "zenless/3.3/version_end",
@@ -474,26 +463,6 @@
     }
   ],
   "followUps": [
-    {
-      "gameId": "star-rail",
-      "key": "4.7-second-half-20261210-notices",
-      "targets": [
-        "events"
-      ],
-      "remoteKeys": [
-        "event:4.7:realm-of-the-strange"
-      ],
-      "reviewAt": "2026-12-10T18:00:00+08:00",
-      "checkedAt": "2026-12-02T10:06:32.352Z",
-      "reason": "异器盈界按速览预计12月11日04:00开启。官方同类独立规则通常在前1–2天刊发；检查同一稳定活动的详细规则、官方更正及同期新发4.7下半活动公告。",
-      "sources": [
-        "https://www.taptap.cn/app/224267/topic?type=official",
-        "https://www.taptap.cn/moment/867813797929160485?group_id=311675",
-        "https://img2-tc.tapimg.com/moment/etag/Ftk76jMYt3LRbXXtbX9noqykA4JI_20261106165807.jpg/_tap_ugc.jpg",
-        "https://www.taptap.cn/moment/872859636460424409?group_id=311675",
-        "https://www.taptap.cn/moment/849349895214075347"
-      ]
-    },
     {
       "gameId": "zenless",
       "key": "3.4-dec23-events-20261223",
