@@ -2,14 +2,13 @@
   "schemaVersion": 1,
   "gameId": "zenless",
   "nodeKey": "zenless/follow-up/3.4-regional-patrol-notices-20261212",
-  "checkedAt": "2026-12-12T10:03:31.669Z",
+  "checkedAt": "2026-12-12T10:05:24.621Z",
   "baseMainSha": "d93e67daee6eaf9430472637cf6488769ead671b",
   "auditComplete": false,
   "catalogChanged": false,
   "catalogRevision": "2026-12-04.zenless-3.4-music-event",
   "pending": [
     "「决战于黎明之前」480菲林签到仍缺3.4开服后可参加的证据，沿用原稳定键线索，不推算独立截止。",
-    "米游社索引显示优化说明更新至12月11日，最新正文未能读取。随下一批活动补查复核该公告中的档期条款。",
     "12月16日和12月23日的活动时段已有上期总览与游戏更新公告，保留各自的独立规则和同批公告补查。",
     "拟境湮灭战国服重置锚点、间隔和开放时长仍沿用历史待核记录。",
     "整体下半日期为1月1日，精确切换时刻待国服下半公告。"
@@ -87,7 +86,7 @@
     },
     {
       "url": "https://www.miyoushe.com/zzz/article/79947635",
-      "statement": "正文章节的当前版本没有读到，其他可读版本不足以核对12月11日新增条文。"
+      "statement": "12月11日修复席德招式并优化泰语礼盒名称；12月10日修复敌人侵蚀壁垒；12月9日修复戏梦不知归处、骑士初临和拍卖大亨任务进度或文本、拟境湮灭战敌人招式和迷宫关卡表现。无活动窗口、周期边界、版更或地图开放时刻调整。"
     },
     {
       "url": "https://www.taptap.cn/moment/877109478565087988",
@@ -108,6 +107,10 @@
       "url": "https://zenless.hoyoverse.com/zh-cn/news/167597?catchSpider=1&page=world",
       "statement": "版本玩法介绍未提供拟境湮灭战国服周期三项必要字段。",
       "publishedAt": "2026-12-03"
+    },
+    {
+      "url": "https://bbs-api.mihoyo.com/post/wapi/getPostFull?post_id=79947635",
+      "statement": "从米游社公开文章接口读到12月11日版优化说明全文，核对12月9日至11日条目。"
     }
   ],
   "reusedEvidence": [
@@ -227,10 +230,11 @@
       "key": "endgame:simulated-annihilation",
       "target": "cycles",
       "status": "pending",
-      "reason": "拟境湮灭战国服重置锚点、间隔和开放时长仍沿用历史待核记录。",
+      "reason": "拟境湮灭战国服重置锚点、间隔和开放时长仍沿用历史待核记录。 12月9日修复敌人招式异常，未更新周期。",
       "sources": [
         "https://zenless.hoyoverse.com/zh-cn/news/167597?catchSpider=1&page=world",
-        "https://zzz.mihoyo.com/news/167568"
+        "https://zzz.mihoyo.com/news/167568",
+        "https://www.miyoushe.com/zzz/article/79947635"
       ]
     },
     {
@@ -243,10 +247,40 @@
         "https://www.taptap.cn/moment/877105911565388181?group_id=330333",
         "https://zzz.mihoyo.com/news/167568"
       ]
+    },
+    {
+      "key": "event:3.4:lost-in-a-theatrical-dream",
+      "target": "events",
+      "status": "resolved",
+      "reason": "12月9日修复活动委托推进、称号文字与排名显示，公开规则仍适用。",
+      "sources": [
+        "https://www.miyoushe.com/zzz/article/79947635",
+        "https://bbs-api.mihoyo.com/post/wapi/getPostFull?post_id=79947635"
+      ]
+    },
+    {
+      "key": "event:3.4:opening-act-enter-the-knight",
+      "target": "events",
+      "status": "resolved",
+      "reason": "12月9日更新修复进入地点、羁绊和技能显示，参与时段仍适用。",
+      "sources": [
+        "https://www.miyoushe.com/zzz/article/79947635",
+        "https://bbs-api.mihoyo.com/post/wapi/getPostFull?post_id=79947635"
+      ]
+    },
+    {
+      "key": "event:3.4:auction-tycoon",
+      "target": "events",
+      "status": "resolved",
+      "reason": "12月9日更新修复限时奖励任务文字，未改实际完成条件或参与时段。",
+      "sources": [
+        "https://www.miyoushe.com/zzz/article/79947635",
+        "https://bbs-api.mihoyo.com/post/wapi/getPostFull?post_id=79947635"
+      ]
     }
   ],
   "announcementReview": {
-    "checkedAt": "2026-12-12T10:03:31.669Z",
+    "checkedAt": "2026-12-12T10:05:24.621Z",
     "games": [
       {
         "gameId": "zenless",
@@ -271,12 +305,12 @@
           "https://www.taptap.cn/moment/877109478565087988",
           "https://www.taptap.cn/moment/876778338281063947",
           "https://zenless.hoyoverse.com/zh-cn/news/167653",
-          "https://zenless.hoyoverse.com/zh-cn/news/167597?catchSpider=1&page=world"
+          "https://zenless.hoyoverse.com/zh-cn/news/167597?catchSpider=1&page=world",
+          "https://bbs-api.mihoyo.com/post/wapi/getPostFull?post_id=79947635"
         ],
         "evidencePath": "catalog-research/cloud/zenless-3-4-regional-patrol-notices-20261212.json",
         "pending": [
           "「决战于黎明之前」480菲林签到仍缺3.4开服后可参加的证据，沿用原稳定键线索，不推算独立截止。",
-          "米游社索引显示优化说明更新至12月11日，最新正文未能读取。随下一批活动补查复核该公告中的档期条款。",
           "12月16日和12月23日的活动时段已有上期总览与游戏更新公告，保留各自的独立规则和同批公告补查。",
           "拟境湮灭战国服重置锚点、间隔和开放时长仍沿用历史待核记录。",
           "整体下半日期为1月1日，精确切换时刻待国服下半公告。"
@@ -293,11 +327,13 @@
             "https://zzz.mihoyo.com/news/167568",
             "https://www.taptap.cn/moment/880399225332958301",
             "https://www.miyoushe.com/zzz/article/80173379",
-            "https://www.miyoushe.com/wd/home/58"
+            "https://www.miyoushe.com/wd/home/58",
+            "https://www.miyoushe.com/zzz/article/79947635",
+            "https://bbs-api.mihoyo.com/post/wapi/getPostFull?post_id=79947635"
           ],
           "status": "follow_up",
           "nextReviewKey": "3.4-heartfelt-messages-notices-20261214",
-          "reason": "回翻国服公告至12月2日已覆盖区间，区域巡防独立规则已核。12月14日补查12月16日活动及同期公告，带入签到和优化公告正文线索，原12月23日批次仍有效。"
+          "reason": "回翻国服公告至12月2日已覆盖区间，区域巡防独立规则及12月11日优化公告已核。保留12月14日的心意不可思议、同期公告及签到线索补查，原12月23日批次仍有效。"
         }
       }
     ]
