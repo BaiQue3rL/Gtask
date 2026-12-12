@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
@@ -24,6 +24,18 @@ afterEach(() => {
 })
 
 describe('createDailyBackup', () => {
+  it('opens the original database after an interrupted legacy restore instead of creating an empty file', async () => {
+    temporaryDirectory = mkdtempSync(join(tmpdir(), 'gtask-interrupted-'))
+    const path = join(temporaryDirectory, 'tasks.sqlite')
+    const original = new AppDatabase(path)
+    const item = original.createChecklistItem({ gameId: 'genshin', category: 'custom', title: '保留事项' })
+    original.close()
+    renameSync(path, path + '.restore.rollback')
+    await createPreMigrationBackup(path, temporaryDirectory, CURRENT_SCHEMA_VERSION)
+    database = new AppDatabase(path)
+    expect(database.getChecklistItem(item.id).title).toBe('保留事项')
+  })
+
   it('每天只创建一份可重新打开的 SQLite 一致性备份', async () => {
     temporaryDirectory = mkdtempSync(join(tmpdir(), 'gtask-backup-test-'))
     const databasePath = join(temporaryDirectory, 'source.sqlite')

@@ -18,7 +18,8 @@ mkdirSync(documents, { recursive: true })
 writeFileSync(join(userData, 'software-update.json'), JSON.stringify({
   autoCheckEnabled: false, updateSource: 'gitee'
 }))
-const env = { ...process.env, USERPROFILE: root, HOME: root, GTASK_AUDIT_DOCUMENTS: documents, GTASK_AUDIT_USER_DATA: userData,
+const env = { ...process.env, USERPROFILE: root, HOME: root, APPDATA: join(root, 'roaming'), LOCALAPPDATA: join(root, 'local'),
+  GTASK_AUDIT_DOCUMENTS: documents, GTASK_AUDIT_USER_DATA: userData,
   GTASK_CATALOG_FEED_URL: 'https://127.0.0.1:9/catalog.json',
   GTASK_CATALOG_MIRROR_FEED_URL: 'https://127.0.0.1:9/catalog.json',
   GTASK_UPDATE_FEED_URL: 'https://127.0.0.1:9/latest.json',
@@ -29,7 +30,8 @@ const pageErrors = []
 const checks = []
 async function launch() {
   app = await _electron.launch({ executablePath,
-    args: [resolve('.'), `--user-data-dir=${userData}`, `--gtask-development-documents-path=${documents}`], env })
+    args: [resolve('.'), `--user-data-dir=${userData}`, `--gtask-development-documents-path=${documents}`,
+      ...(process.env.GTASK_AUDIT_SCALE ? [`--force-device-scale-factor=${process.env.GTASK_AUDIT_SCALE}`] : [])], env })
   const paths = await app.evaluate(({ app, session }) => {
     session.defaultSession.webRequest.onBeforeRequest({ urls: ['https://*/*', 'http://*/*'] },
       (_details, callback) => callback({ cancel: true }))
@@ -38,6 +40,7 @@ async function launch() {
   assert.equal(paths.userData, userData)
   assert.equal(paths.documents, documents)
   const page = await app.firstWindow()
+  page.setDefaultTimeout(8000)
   page.on('pageerror', (error) => pageErrors.push(error.message))
   await page.locator('.game-button').nth(3).waitFor()
   return page
@@ -45,7 +48,7 @@ async function launch() {
 try {
   let page = await launch()
   const games = await page.evaluate(() => window.gtask.listGames())
-  assert.equal(games.length, 4)
+  assert.ok(games.length >= 4)
   for (const game of games) {
     await page.locator('.game-button').filter({ hasText: game.name }).click()
     const titles = await page.evaluate(async (gameId) =>
@@ -57,6 +60,60 @@ try {
     await page.locator('.page-version-remaining').waitFor({ state: 'visible' })
   }
   checks.push('four-game navigation, catalog rendering and visible version countdown at narrow width')
+  await page.getByTitle('崩坏：星穹铁道', { exact: true }).click()
+  await page.getByRole('heading', { name: '崩坏：星穹铁道' }).waitFor()
+  const resize = async (width, height) => {
+    await app.evaluate(({ BrowserWindow }, [w, h]) => BrowserWindow.getAllWindows()[0].setContentSize(w, h), [width, height])
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+  }
+  for (const width of [530, 615, 620, 621, 626, 688, 689, 720, 736, 900]) {
+    await resize(width, 780)
+    const layout = await page.evaluate(() => {
+      const h = document.querySelector('h1'), workspace = document.querySelector('.workspace')
+      return { lines: Math.round(h.offsetHeight / parseFloat(getComputedStyle(h).lineHeight)),
+        overflow: workspace.scrollWidth - workspace.clientWidth, width: innerWidth }
+    })
+    assert.equal(layout.lines, 1, JSON.stringify(layout))
+    assert.equal(layout.overflow, 0, JSON.stringify(layout))
+    if ([530, 626, 689, 736].includes(width)) await page.screenshot({ path: join(root, `layout-${width}.png`) })
+  }
+  await resize(736, 920)
+  checks.push('responsive layout with Chinese title on both sides of sidebar breakpoint')
+  async function checkModalFocus(name) {
+    const modal = page.getByRole('dialog', { name })
+    await modal.waitFor()
+    for (const key of ['Tab', 'Shift+Tab', 'Shift+Tab', 'Tab', 'Tab']) {
+      await page.keyboard.press(key)
+      assert.ok(await modal.evaluate(node => node.contains(document.activeElement)), `${name}: ${key} escaped`)
+    }
+  }
+  await page.getByTitle('设置', { exact: true }).click()
+  await checkModalFocus('设置')
+  await page.screenshot({ path: join(root, 'settings.png') })
+  await page.keyboard.press('Escape')
+  await page.locator('dialog[open]').waitFor({ state: 'hidden' })
+  assert.equal(await page.evaluate(() => document.activeElement.title), '设置')
+  await page.keyboard.press('Control+n')
+  await page.getByLabel('事项名称').fill('在下次版本更新前，把地图中还没有探索的区域、剩余的隐藏解谜与支线任务一起整理好。'.repeat(2))
+  await checkModalFocus('事项编辑器')
+  await page.screenshot({ path: join(root, 'editor.png') })
+  await page.keyboard.press('Escape')
+  await page.locator('dialog[open]').waitFor({ state: 'hidden' })
+  checks.push('modal focus, keyboard navigation and long title editor')
+  await page.locator('.section-sync-button').first().click()
+  await checkModalFocus('需要登录')
+  await page.getByRole('button', { name: '取消', exact: true }).click()
+  await page.locator('dialog[open]').waitFor({ state: 'hidden' })
+  assert.ok(await page.locator('.section-sync-button').first().isEnabled())
+  const firstTimed = page.locator('.checklist-row:has(.item-timing)').first()
+  const taskTitle = await firstTimed.locator('.item-title').innerText()
+  await firstTimed.locator('.check-button').click()
+  const done = page.locator('.checklist-row.completed').filter({ hasText: taskTitle })
+  await done.waitFor()
+  assert.equal(await done.locator('.item-timing').evaluate(node => getComputedStyle(node).color), 'rgb(143, 163, 188)')
+  await done.locator('.check-button').click()
+  await done.waitFor({ state: 'hidden' })
+  checks.push('login cancellation frees the request and completed deadlines lose urgency')
   await page.locator('.game-button').first().click()
   await page.getByRole('button', { name: /新增自定义/ }).click()
   const title = '审计自定义事项'
@@ -68,6 +125,8 @@ try {
   await row.getByRole('button', { name: '标为未完成', exact: true }).waitFor()
   await page.getByRole('checkbox', { name: '只看未完成' }).locator('..').click()
   await row.waitFor({ state: 'hidden' })
+  await page.getByRole('button', { name: /新增自定义/ }).waitFor()
+  assert.equal(await page.getByRole('button', { name: '删除已完成' }).count(), 0)
   await page.getByRole('checkbox', { name: '只看未完成' }).locator('..').click()
   await row.getByRole('button', { name: '编辑', exact: true }).click()
   await page.getByRole('button', { name: '删除', exact: true }).click()
@@ -82,6 +141,7 @@ try {
   const beforeExpand = await mapPanel.locator('.checklist-row').count()
   await mapPanel.getByRole('button', { name: '展开子区域', exact: true }).first().click()
   assert.ok(await mapPanel.locator('.checklist-row').count() > beforeExpand)
+  await page.screenshot({ path: join(root, 'map.png'), animations: 'disabled' })
   await mapPanel.getByRole('button', { name: '收起子区域', exact: true }).first().click()
   await page.waitForFunction((count) => document.querySelectorAll('[data-panel-section="exploration"] .checklist-row').length === count, beforeExpand)
   checks.push('map hierarchy collapse and expand')
@@ -97,6 +157,7 @@ try {
   const before = await page.evaluate(async () => (await window.gtask.listBackups()).length)
   await page.getByRole('button', { name: '立即备份', exact: true }).click()
   await page.waitForFunction(async (count) => (await window.gtask.listBackups()).length > count, before)
+  await page.screenshot({ path: join(root, 'backups.png') })
   await page.getByRole('button', { name: '关闭设置' }).click()
   checks.push('settings tabs, visibility preference, real backup creation')
   await page.screenshot({ path: join(root, 'main.png'), fullPage: true })

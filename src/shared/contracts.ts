@@ -590,7 +590,6 @@ export interface GtaskApi {
   ) => Promise<CredentialStatus>
   cancelKuroCommunityLogin: (sessionId: string) => Promise<boolean>
   clearCredential: (provider: CredentialProvider) => Promise<boolean>
-  onSyncCompleted: (callback: (result: SyncResult) => void) => () => void
   onSyncProgress: (callback: (progress: SyncProgressUpdate) => void) => () => void
   onChecklistChanged: (callback: () => void) => () => void
 }

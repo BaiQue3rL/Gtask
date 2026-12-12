@@ -71,7 +71,11 @@ export function resolvePublishedCycle(
   const currentException = exceptions.find((record) => Date.parse(record.endsAt) > now &&
     (record.periodKey === item.periodKey || Date.parse(record.nominalStartsAt) === Date.parse(item.startsAt ?? '')))
   if (currentException) return { ...currentException, definition, calibration: true }
-  if (item.endsAt && Date.parse(item.endsAt) > now) return null
+  // Historical seeds can predict a still-open but obsolete interval before
+  // the bundled publication is read. Only re-evaluate machine predictions.
+  const oldEnd = Date.parse(item.endsAt ?? '')
+  const unexpired = oldEnd > now
+  if (unexpired && (!rule || !item.periodKey?.startsWith(`predicted:${gameId}:${definition.modeKey}:`))) return null
   let window = predictCycleWindow(definition, reference, undefined, versionWindow)
   if (!window || Date.parse(window.endsAt) <= now) return null
   const nextRule = rules.find((record) => Date.parse(record.effectiveFrom) > now && Date.parse(record.effectiveFrom) <= Date.parse(window!.startsAt))
@@ -86,8 +90,13 @@ export function resolvePublishedCycle(
     Date.parse(record.nominalStartsAt) === Date.parse(window.startsAt) ||
     (Date.parse(record.nominalStartsAt) <= now && Date.parse(record.startsAt) <= now)
   ))
-  return exception ? { ...exception, definition, calibration: false }
-    : { ...window, definition, periodKey: `predicted:${gameId}:${definition.modeKey}:${window.startsAt}`, sourceUrl: rule?.sourceUrl ?? null, calibration: false }
+  const resolved = exception ?? { ...window, periodKey: `predicted:${gameId}:${definition.modeKey}:${window.startsAt}`, sourceUrl: rule?.sourceUrl ?? null }
+  const start = Date.parse(item.startsAt ?? '')
+  // A clock rollback must not rewind a later period. A changed anchor
+  // within the same live interval corrects the dates without clearing it.
+  if (unexpired && Date.parse(resolved.endsAt) <= start) return null
+  const calibration = unexpired && Date.parse(resolved.startsAt) < oldEnd
+  return { ...resolved, definition, calibration }
 }
 
 export const PUBLIC_TIME_SCHEMA_SQL = `

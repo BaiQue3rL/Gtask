@@ -54,10 +54,12 @@ export class CredentialBackedAdapter implements SyncAdapter {
       currentCredential.value !== credential.value) {
       throw new SyncCancelledError('登录信息已变化，旧账号同步结果已丢弃')
     }
-    return {
-      ...output,
-      accountScope: createPersonalAccountScope(this.provider, gameId, credential)
-    }
+    const account = createPersonalAccountScope(this.provider, gameId, credential)
+    const role = adapter.personalRole
+    if (!role) return { ...output, accountScope: account }
+    const digest = createHash('sha256').update(`${account}|${role.digest}`).digest('hex')
+    return { ...output, accountScope: `${this.provider}:${digest}`,
+      previousAccountScope: role.onlyRole ? account : undefined }
   }
 }
 

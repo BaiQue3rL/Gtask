@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, reactive, ref, shallowRef, watch } from 'vue'
 import ChecklistRows from './ChecklistRows.vue'
+import ChecklistEntry from './ChecklistEntry.vue'
+import ModalLayer from './ModalLayer.vue'
+import { createPersonalRequests } from './personal-requests'
 import { nextChecklistClockUpdate } from './checklist-clock'
 import type {
   AppInfo,
@@ -22,8 +25,6 @@ import type {
   RemoteCatalogCheckResult,
   SoftwareUpdateCheckResult,
   SoftwareUpdateSettings,
-  SyncProgressUpdate,
-  SyncTarget,
   SyncTargetState,
   SyncSettings
 } from '../../shared/contracts'
@@ -35,7 +36,6 @@ import {
 } from './game-navigation'
 import { kuroRoleKey } from './kuro-role-key'
 import { compareChecklistItems } from './checklist-sort'
-import { checklistDeadlineTone } from './checklist-deadline'
 import {
   DEFAULT_PANEL_ORDER,
   movePanelSection,
@@ -53,15 +53,9 @@ import {
   buildMapTreeRows,
   collectMapBranchKeys,
   filterIncompleteMapTreeRows,
-  isChecklistRowComplete,
   type ChecklistTreeRow
 } from './map-tree'
-import {
-  applyPersonalProgressUpdate,
-  isTerminalPersonalProgress,
-  personalProgressKey
-} from './personal-sync-progress'
-import { credentialProviderForSyncResult } from './sync-credential-notice'
+import { personalCredentialProvider as credentialProviderForGame } from './sync-credential-notice'
 import { isChecklistItemComplete } from './checklist-completion'
 import { claimStartupAutoSync } from './startup-auto-sync'
 import {
@@ -137,7 +131,7 @@ const collapsedMapKeys = ref(new Set<string>())
 const collapsedMapKeysByGame = new Map<GameId, Set<string>>()
 const knownMapBranchKeysByGame = new Map<GameId, Set<string>>()
 const checklistScrollByGame = new Map<GameId, ChecklistScrollSnapshot>()
-const activeSyncRequests = ref(new Set<string>())
+const requests = createPersonalRequests()
 const syncSettings = ref<SyncSettings | null>(null)
 const syncSettingsByGame = ref<Partial<Record<GameId, SyncSettings>>>({})
 const syncTargetStates = ref<SyncTargetState[]>([])
@@ -166,7 +160,6 @@ const credentialStatuses = ref<CredentialStatus[]>([])
 const backups = ref<BackupSummary[]>([])
 const backingUp = ref(false)
 const restoringBackup = ref<string | null>(null)
-const personalSyncProgressByKey = ref<Record<string, SyncProgressUpdate>>({})
 const editingItem = ref<ChecklistItem | null>(null)
 const renderingModeState = ref<RenderingModeState | null>(null)
 const renderingModeSelection = ref<RenderingMode>('compatibility')
@@ -277,15 +270,6 @@ onMounted(async () => {
   }
 })
 
-const removeSyncListener = window.gtask.onSyncCompleted((result) => {
-  if (result.gameId !== selectedGameId.value) return
-  void Promise.all([
-    loadItems(),
-    loadGameVersionSummaries(),
-    loadSyncSettings(),
-    loadSyncTargetStates()
-  ])
-})
 const removeChecklistListener = window.gtask.onChecklistChanged(() => {
   void Promise.all([
     loadItems(),
@@ -295,26 +279,7 @@ const removeChecklistListener = window.gtask.onChecklistChanged(() => {
     loadSyncTargetStates()
   ])
 })
-const removeSyncProgressListener = window.gtask.onSyncProgress((progress) => {
-  if (progress.source === 'personal_data') {
-    if (progress.target === 'all' || progress.target === 'tasks') return
-    personalSyncProgressByKey.value = applyPersonalProgressUpdate(
-      personalSyncProgressByKey.value,
-      progress
-    )
-    if (isTerminalPersonalProgress(progress)) {
-      if (progress.gameId === selectedGameId.value) {
-        void Promise.all([
-          loadItems(),
-          loadSyncSettings(),
-          loadSyncTargetStates()
-        ])
-      }
-      return
-    }
-    return
-  }
-})
+const removeSyncProgressListener = window.gtask.onSyncProgress(requests.update)
 const nextClockRenderAt = computed(() => nextChecklistClockUpdate([
   ...items.value.flatMap((item) => [item.startsAt, item.endsAt]),
   ...gameVersionSummaries.value.map((game) => game.endsAt),
@@ -328,7 +293,6 @@ onUnmounted(() => {
   window.removeEventListener('keydown', handleGlobalKeydown)
   window.removeEventListener('wheel', handlePanelDragWheel, true)
   window.removeEventListener('blur', endPanelDrag)
-  removeSyncListener()
   removeChecklistListener()
   removeSyncProgressListener()
   window.clearInterval(clockTimer)
@@ -336,27 +300,11 @@ onUnmounted(() => {
 })
 
 function handleGlobalKeydown(event: KeyboardEvent): void {
-  if (event.key !== 'Escape') return
-  if (confirmationDialog.value) {
-    closeConfirmationDialog()
-    return
+  if (event.ctrlKey && !event.altKey && event.key.toLowerCase() === 'n' &&
+      !loading.value && !restoringGameView.value && !document.querySelector('dialog[open]')) {
+    event.preventDefault()
+    openCreate('custom')
   }
-  if (miyousheLoginOpen.value) {
-    void closeMiyousheLogin()
-    return
-  }
-  if (kuroCredentialOpen.value) {
-    void closeKuroCommunityLogin()
-    return
-  }
-  if (loginRequiredOpen.value) {
-    loginRequiredOpen.value = false
-    pendingPersonalSyncIntent.value = null
-    return
-  }
-  editorOpen.value = false
-  recycleBinOpen.value = false
-  settingsOpen.value = false
 }
 
 function openConfirmationDialog(dialog: ConfirmationDialogState): void {
@@ -647,10 +595,6 @@ async function saveAutoSyncPreference(gameId: GameId, enabled: boolean): Promise
   }
 }
 
-function credentialProviderForGame(gameId: GameId): CredentialProvider {
-  return gameId === 'wuthering-waves' ? 'kuro-community' : 'miyoushe'
-}
-
 async function ensurePersonalSyncCredential(
   gameId: GameId,
   target: PersonalSyncTarget | 'all',
@@ -684,11 +628,14 @@ async function runPersonalSyncBatch(
       }
       return false
     }
+    let succeeded = true
     for (let index = 0; index < supportedTargets.length; index += 1) {
       if (index > 0) await waitForPersonalSyncCooldown()
-      if (!await runPersonalSync(supportedTargets[index], gameId, true)) return false
+      const result = await runPersonalSync(supportedTargets[index], gameId, true, interactive)
+      if (result === 'verification_required' || result === 'cancelled') return false
+      if (result === 'error') succeeded = false
     }
-    return true
+    return succeeded
   } catch (error) {
     if (interactive && selectedGameId.value === gameId) showError(error)
     return false
@@ -753,7 +700,7 @@ function syncStateLabel(state: SyncTargetState | undefined): string {
   if (state.status === 'stale') return '部分同步'
   if (state.status === 'error') return '同步失败'
   if (state.status === 'verification_required') return '需要验证'
-  return '同步中'
+  return '同步中断'
 }
 
 function syncStateClass(state: SyncTargetState | undefined): string {
@@ -910,6 +857,7 @@ async function pollMiyousheLogin(): Promise<void> {
       stopMiyousheLoginPolling()
     }
   } catch (error) {
+    if (miyousheLoginState.value?.sessionId !== state.sessionId) return
     stopMiyousheLoginPolling()
     showError(error)
   } finally {
@@ -932,6 +880,7 @@ async function closeMiyousheLogin(): Promise<void> {
     }
   }
   if (shouldResumeSync) await resumePendingPersonalSync()
+  else pendingPersonalSyncIntent.value = null
 }
 
 function stopMiyousheLoginPolling(): void {
@@ -1151,45 +1100,8 @@ function formatUpdateCheckTime(value: string | null): string {
   return `上次检查 ${new Date(value).toLocaleString('zh-CN', { hour12: false })}`
 }
 
-function syncRequestKey(
-  gameId: GameId,
-  source: SyncProgressUpdate['source'],
-  target: SyncTarget
-): string {
-  return `${gameId}:${source}:${target}`
-}
-
-function setSyncRequestActive(
-  gameId: GameId,
-  source: SyncProgressUpdate['source'],
-  target: SyncTarget,
-  active: boolean
-): void {
-  const next = new Set(activeSyncRequests.value)
-  const key = syncRequestKey(gameId, source, target)
-  if (active) next.add(key)
-  else next.delete(key)
-  activeSyncRequests.value = next
-}
-
-function isSyncRequestActive(
-  source: SyncProgressUpdate['source'],
-  target: SyncTarget,
-  gameId = selectedGameId.value
-): boolean {
-  return activeSyncRequests.value.has(syncRequestKey(gameId, source, target))
-}
-
-function hasActivePersonalSyncForTarget(
-  target: PersonalSyncTarget,
-  gameId = selectedGameId.value
-): boolean {
-  const progress = personalSyncProgressByKey.value[
-    personalProgressKey(gameId, target)
-  ]
-  return isSyncRequestActive('personal_data', target, gameId) || Boolean(
-    progress && ['waiting', 'running', 'verification_required'].includes(progress.status)
-  )
+function hasActivePersonalSyncForTarget(target: PersonalSyncTarget): boolean {
+  return requests.busy(selectedGameId.value, target)
 }
 
 const hasActivePersonalSync = computed(() =>
@@ -1207,40 +1119,24 @@ const visiblePanels = computed(() => showIncompleteOnly.value
 async function runPersonalSync(
   target: PersonalSyncTarget,
   gameId = selectedGameId.value,
-  credentialChecked = false
-): Promise<boolean> {
-  if (hasActivePersonalSyncForTarget(target, gameId)) return false
-  if (!credentialChecked && !await ensurePersonalSyncCredential(gameId, target)) return false
-  setSyncRequestActive(gameId, 'personal_data', target, true)
-  const progressKey = personalProgressKey(gameId, target)
-  const nextProgress = { ...personalSyncProgressByKey.value }
-  delete nextProgress[progressKey]
-  personalSyncProgressByKey.value = nextProgress
-  try {
-    const result = await window.gtask.syncPersonalData(gameId, target, {
+  credentialChecked = false,
+  interactive = true
+) {
+  const status = await requests.run(gameId, target, async () => {
+    if (!credentialChecked && !await ensurePersonalSyncCredential(gameId, target, interactive)) return null
+    return window.gtask.syncPersonalData(gameId, target, {
       outputLocale: document.documentElement.lang || 'zh-CN',
       userTimeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
     })
-    if (selectedGameId.value === gameId) {
-      const credentialProvider = credentialProviderForSyncResult(result)
-      await Promise.all([loadItems(), loadSyncSettings(), loadSyncTargetStates()])
-      if (credentialProvider) {
-        pendingPersonalSyncIntent.value = { gameId, target }
-        loginRequiredOpen.value = true
-      }
-    }
-    return result.status !== 'error' && result.status !== 'cancelled' &&
-      !credentialProviderForSyncResult(result)
-  } catch {
-    return false
-  } finally {
-    setSyncRequestActive(gameId, 'personal_data', target, false)
-    if (selectedGameId.value === gameId) {
-      const remainingProgress = { ...personalSyncProgressByKey.value }
-      delete remainingProgress[progressKey]
-      personalSyncProgressByKey.value = remainingProgress
+  })
+  if (selectedGameId.value === gameId && status !== 'cancelled') {
+    await Promise.all([loadItems(), loadSyncSettings(), loadSyncTargetStates()])
+    if (interactive && status === 'verification_required' && selectedGameId.value === gameId) {
+      pendingPersonalSyncIntent.value = { gameId, target }
+      loginRequiredOpen.value = true
     }
   }
+  return status
 }
 
 function itemsFor(categories: ChecklistCategory[]): ChecklistItem[] {
@@ -1252,46 +1148,32 @@ function itemsFor(categories: ChecklistCategory[]): ChecklistItem[] {
 }
 
 function buildPanelItems(panel: ChecklistPanel): ChecklistTreeRow[] {
-  const visible = itemsFor(panel.categories)
   if (panel.section !== 'exploration') {
-    return visible.map((item) => ({
+    return itemsFor(panel.categories).map((item) => ({
       item,
       depth: 0,
       hasChildren: false,
       displayProgressPercent: item.progressPercent
     }))
   }
-  const rows = buildMapTreeRows(
-    items.value.filter((item) => item.category === 'exploration'),
-    collapsedMapKeys.value,
-    items.value.filter((item) => item.category === 'exploration'),
-    clockNow.value
-  )
+  const maps = items.value.filter(item => item.category === 'exploration')
+  const rows = buildMapTreeRows(maps, collapsedMapKeys.value, maps, clockNow.value)
   return showIncompleteOnly.value ? filterIncompleteMapTreeRows(rows) : rows
 }
 
 const panelRows = computed(() => new Map(panels.map((panel) => [panel.section, buildPanelItems(panel)])))
 function panelItems(panel: ChecklistPanel): ChecklistTreeRow[] { return panelRows.value.get(panel.section) ?? [] }
 
+const updatingMap = ref(false)
 function toggleMapBranch(item: ChecklistItem): void {
+  updatingMap.value = true
+  void nextTick(() => { updatingMap.value = false })
   const key = item.remoteKey ?? item.id
   const next = new Set(collapsedMapKeys.value)
   if (next.has(key)) next.delete(key)
   else next.add(key)
   collapsedMapKeys.value = next
   collapsedMapKeysByGame.set(selectedGameId.value, new Set(next))
-}
-
-function activateChecklistItem(
-  item: ChecklistItem,
-  section: ChecklistSection,
-  hasChildren: boolean
-): void {
-  if (section === 'exploration' && hasChildren) {
-    toggleMapBranch(item)
-    return
-  }
-  if (section === 'custom') openEdit(item)
 }
 
 function openCreate(category: ChecklistCategory): void {
@@ -1310,6 +1192,12 @@ function openEdit(item: ChecklistItem): void {
   editorOpen.value = true
 }
 
+function submitTitle(event: KeyboardEvent): void {
+  if (event.isComposing) return
+  event.preventDefault()
+  void saveItem()
+}
+
 async function saveItem(): Promise<void> {
   if (!form.title.trim() || saving.value) return
   saving.value = true
@@ -1317,7 +1205,7 @@ async function saveItem(): Promise<void> {
   try {
     const common: Omit<CreateChecklistItemInput, 'gameId'> = {
       category: 'custom',
-      title: form.title,
+      title: form.title.replace(/[\r\n]+/g, ' ').trim(),
       activityTags: [],
       progressPercent: null,
       parentTitle: null,
@@ -1450,17 +1338,6 @@ function emptyRecycleBin(): void {
   })
 }
 
-function countdown(value: string, prefix = '剩余'): string {
-  const diff = new Date(value).getTime() - clockNow.value
-  if (diff <= 0) return '已到期'
-  const days = Math.floor(diff / 86_400_000)
-  const hours = Math.floor((diff % 86_400_000) / 3_600_000)
-  const minutes = Math.max(0, Math.floor((diff % 3_600_000) / 60_000))
-  if (days > 0) return `${prefix} ${days} 天 ${hours} 小时`
-  if (hours > 0) return `${prefix} ${hours} 小时 ${minutes} 分钟`
-  return `${prefix} ${minutes} 分钟`
-}
-
 function versionRemainingForGame(gameId: GameId): string | null {
   return formatGameVersionRemaining(gameVersionEndsAt(gameId), clockNow.value)
 }
@@ -1475,18 +1352,6 @@ function gameVersionEndsAt(gameId: GameId): string | null {
 
 function versionDeadlineToneForGame(gameId: GameId): ReturnType<typeof gameVersionDeadlineTone> {
   return gameVersionDeadlineTone(gameVersionEndsAt(gameId), clockNow.value)
-}
-
-function isExpired(value: string): boolean {
-  return new Date(value).getTime() <= clockNow.value
-}
-
-function deadlineTone(value: string): ReturnType<typeof checklistDeadlineTone> {
-  return checklistDeadlineTone(value, clockNow.value)
-}
-
-function isUpcoming(value: string): boolean {
-  return new Date(value).getTime() > clockNow.value
 }
 
 function formatLocalTime(value: string): string {
@@ -1611,7 +1476,7 @@ function showError(error: unknown): void {
           tag="section"
           class="content-grid"
           :class="{
-            'motion-suppressed': draggingPanelSection !== null || globalSyncBusy
+            'motion-suppressed': draggingPanelSection !== null || globalSyncBusy || updatingMap
           }"
           :key="selectedGameId"
         >
@@ -1656,13 +1521,13 @@ function showError(error: unknown): void {
                   <span
                     v-if="panel.syncTarget && personalSyncTargets.includes(panel.syncTarget)"
                     class="section-sync-indicator"
-                    :class="syncStateClass(syncTargetState(panel.syncTarget))"
+                    :class="hasActivePersonalSyncForTarget(panel.syncTarget) ? 'idle' : syncStateClass(syncTargetState(panel.syncTarget))"
                     :title="syncStateTimestamp(syncTargetState(panel.syncTarget))
                       ? `同步时间：${new Date(syncStateTimestamp(syncTargetState(panel.syncTarget))!).toLocaleString()}`
                       : '未同步'"
                   >
-                    {{ syncStateLabel(syncTargetState(panel.syncTarget)) }}
-                    <time v-if="syncStateTimestamp(syncTargetState(panel.syncTarget))">
+                    {{ hasActivePersonalSyncForTarget(panel.syncTarget) ? '正在读取进度' : syncStateLabel(syncTargetState(panel.syncTarget)) }}
+                    <time v-if="!hasActivePersonalSyncForTarget(panel.syncTarget) && syncStateTimestamp(syncTargetState(panel.syncTarget))">
                       {{ formatSyncTimestamp(syncStateTimestamp(syncTargetState(panel.syncTarget))!) }}
                     </time>
                   </span>
@@ -1679,11 +1544,14 @@ function showError(error: unknown): void {
                       @click="runPersonalSync(panel.syncTarget)"
                     >
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.34 5.66"/><path d="M20 5v6h-6"/></svg>
-                      <span>同步进度</span>
+                      <span v-if="hasActivePersonalSyncForTarget(panel.syncTarget)">{{ requests.label(selectedGameId, panel.syncTarget) }}</span>
+                      <span v-else-if="requests.error(selectedGameId, panel.syncTarget)">重试</span>
+                      <span v-else-if="syncTargetState(panel.syncTarget)?.status === 'verification_required'">重新验证</span>
+                      <span v-else>同步进度</span>
                     </button>
                   </div>
                   <button
-                    v-if="panel.allowClear === true"
+                    v-if="panel.allowClear && !showIncompleteOnly"
                     class="clear-completed-button"
                     type="button"
                     :disabled="!items.some((item) => panel.categories.includes(item.category) && item.completed && item.source === 'manual')"
@@ -1691,93 +1559,44 @@ function showError(error: unknown): void {
                   >删除已完成</button>
                 </div>
               </div>
+              <p v-if="panel.syncTarget && requests.error(selectedGameId, panel.syncTarget)" class="sync-error" role="alert">
+                {{ requests.error(selectedGameId, panel.syncTarget) }}
+              </p>
               <div class="item-list panel-item-columns">
                 <ChecklistRows :rows="panelItems(panel)" :scroll-container="workspaceElement" v-slot="{ row }"
                   :class="{ 'motion-suppressed': globalSyncBusy }">
-                  <div
-                    class="checklist-row"
-                    :class="{
-                      completed: isChecklistRowComplete(row),
-                      'map-tree-row': panel.section === 'exploration',
-                      'map-summary-row': Boolean(row.mapSummary),
-                      'has-item-menu': panel.section === 'custom'
-                    }"
-                    :style="panel.section === 'exploration' ? { '--tree-depth': row.depth } : undefined"
-                  >
-                  <button
-                    v-if="panel.section === 'exploration' && row.hasChildren"
-                    class="map-tree-toggle"
-                    type="button"
-                    :aria-label="collapsedMapKeys.has(row.item.remoteKey ?? row.item.id) ? '展开子区域' : '收起子区域'"
-                    @click="toggleMapBranch(row.item)"
-                  >{{ collapsedMapKeys.has(row.item.remoteKey ?? row.item.id) ? '›' : '⌄' }}</button>
-                  <span v-else-if="panel.section === 'exploration'" class="map-tree-spacer"></span>
-                  <button
-                    v-if="!row.mapSummary"
-                    class="check-button"
-                    type="button"
-                    :aria-label="isChecklistRowComplete(row) ? '标为未完成' : '标为完成'"
-                    @click="toggleCompleted(row.item, isChecklistRowComplete(row))"
-                  >
-                    {{ isChecklistRowComplete(row) ? '✓' : '' }}
-                  </button>
-                  <span v-else class="map-summary-status" :aria-label="isChecklistRowComplete(row) ? '子区域全部完成' : '子区域尚未全部完成'">{{ isChecklistRowComplete(row) ? '✓' : '·' }}</span>
-                  <button
-                    class="item-main"
-                    type="button"
-                    :title="panel.section === 'exploration' && row.hasChildren
-                      ? (collapsedMapKeys.has(row.item.remoteKey ?? row.item.id) ? '展开子区域' : '收起子区域')
-                      : row.item.title"
-                    @click="activateChecklistItem(row.item, panel.section, row.hasChildren)"
-                  >
-                    <span class="item-identity">
-                      <span class="item-title">{{ row.item.title }}</span>
-                      <span
-                        v-for="tag in row.item.activityTags"
-                        :key="tag"
-                        class="activity-tag"
-                      >{{ tag }}</span>
-                      <span v-if="row.mapSummary" class="item-map-summary"
-                        :title="`已完成区域 / 已收录且已开放区域${row.mapSummary.unknown ? `；${row.mapSummary.unknown} 项进度待确认` : ''}${row.item.reportedProgressPercent != null ? `；官方总探索度 ${row.item.reportedProgressPercent}%` : ''}`"
-                      >{{ row.mapSummary.completed }}/{{ row.mapSummary.total }}</span>
-                      <span v-else-if="row.item.category === 'exploration' && row.displayProgressPercent !== null" class="item-progress">
-                        {{ row.displayProgressPercent }}%
-                      </span>
-                      <span v-else-if="row.item.category === 'exploration' && !isChecklistRowComplete(row)" class="item-map-reference">进度待确认</span>
-                    </span>
-                    <span v-if="row.item.startsAt && isUpcoming(row.item.startsAt)" class="item-timing deadline upcoming">{{ countdown(row.item.startsAt, '距离开始') }}</span>
-                    <span
-                      v-else-if="row.item.endsAt"
-                      class="item-timing deadline"
-                      :class="isExpired(row.item.endsAt) ? 'expired' : deadlineTone(row.item.endsAt)"
-                    >{{ countdown(row.item.endsAt) }}</span>
-                    <span v-else-if="row.item.category === 'limited_event'" class="item-timing">截止时间待确认</span>
-                  </button>
-                    <button v-if="panel.section === 'custom'" class="more-button" type="button" aria-label="编辑" @click="openEdit(row.item)">⋮</button>
-                  </div>
+                  <ChecklistEntry :row="row" :section="panel.section" :now="clockNow"
+                    :collapsed="collapsedMapKeys.has(row.item.remoteKey ?? row.item.id)"
+                    @toggle="toggleCompleted" @branch="toggleMapBranch" @edit="openEdit" />
                 </ChecklistRows>
                 <p v-if="panelItems(panel).length === 0" class="empty-text">暂无事项</p>
               </div>
-              <button v-if="panel.allowCreate === true" class="add-button" type="button" @click="openCreate(panel.defaultCategory)">
+              <button v-if="panel.allowCreate === true" class="add-button" type="button" title="新增自定义事项 (Ctrl+N)" aria-keyshortcuts="Control+N" @click="openCreate(panel.defaultCategory)">
                 <span class="add-button-label"><span class="add-button-icon" aria-hidden="true">＋</span>新增{{ panel.createLabel ?? panel.title }}</span>
               </button>
           </article>
-          <p v-if="visiblePanels.length === 0" key="filtered-empty" class="filtered-empty-state">
-            没有未完成的事项
-          </p>
+          <div v-if="showIncompleteOnly && !visiblePanels.some(panel => panel.allowCreate)" key="filtered-create" class="filtered-actions">
+            <p v-if="visiblePanels.length === 0" class="filtered-empty-state">没有未完成的事项</p>
+            <button type="button" class="add-button" aria-keyshortcuts="Control+N" title="新增自定义事项 (Ctrl+N)" @click="openCreate('custom')">
+              <span class="add-button-label"><span class="add-button-icon" aria-hidden="true">＋</span>新增自定义事项</span>
+            </button>
+          </div>
         </TransitionGroup>
       </div>
 
     </section>
 
-    <div v-if="editorOpen" class="modal-backdrop" @click.self="editorOpen = false">
-      <form class="editor-modal" role="dialog" aria-modal="true" aria-label="事项编辑器" @submit.prevent="saveItem">
+    <ModalLayer v-if="editorOpen" v-model:error="errorMessage" aria-label="事项编辑器" @dismiss="editorOpen = false">
+      <form class="editor-modal" @submit.prevent="saveItem">
         <div class="modal-header">
           <div><p class="eyebrow">{{ selectedGame?.name }}</p><h2>{{ editingItem ? '编辑事项' : '新增事项' }}</h2></div>
           <button class="close-button" type="button" aria-label="关闭事项编辑器" @click="editorOpen = false">×</button>
         </div>
 
-        <label>事项名称<input v-model="form.title" maxlength="100" autofocus /></label>
+        <label>事项名称
+          <textarea v-model="form.title" maxlength="100" rows="2" autofocus
+            @keydown.enter.exact="submitTitle" />
+        </label>
 
         <div class="modal-actions">
           <button v-if="editingItem?.source === 'manual'" class="danger-button" type="button" @click="archiveItem(editingItem)">删除</button>
@@ -1787,10 +1606,10 @@ function showError(error: unknown): void {
           </div>
         </div>
       </form>
-    </div>
+    </ModalLayer>
 
-    <div v-if="recycleBinOpen" class="modal-backdrop" @click.self="recycleBinOpen = false">
-      <section class="editor-modal recycle-modal" role="dialog" aria-modal="true" aria-label="回收站">
+    <ModalLayer v-if="recycleBinOpen" v-model:error="errorMessage" aria-label="回收站" @dismiss="recycleBinOpen = false">
+      <section class="editor-modal recycle-modal">
         <div class="modal-header">
           <div><p class="eyebrow">{{ selectedGame?.name }}</p><h2>回收站</h2></div>
           <div class="recycle-header-actions">
@@ -1813,15 +1632,11 @@ function showError(error: unknown): void {
           <p v-if="archivedItems.length === 0" class="empty-text">回收站为空</p>
         </div>
       </section>
-    </div>
+    </ModalLayer>
 
-    <div v-if="settingsOpen" class="modal-backdrop" @click.self="closeSettings">
+    <ModalLayer v-if="settingsOpen" v-model:error="errorMessage" aria-label="设置" @dismiss="closeSettings">
       <section
-        class="editor-modal recycle-modal settings-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-label="设置"
-      >
+        class="editor-modal recycle-modal settings-modal">
         <div class="modal-header">
           <h2>设置</h2>
           <button class="close-button" type="button" aria-label="关闭设置" @click="closeSettings">×</button>
@@ -1969,7 +1784,7 @@ function showError(error: unknown): void {
                 <p class="settings-help">每日备份保留最近 30 份。</p>
                 <div class="backup-list">
                   <div v-for="backup in backups" :key="backup.fileName" class="backup-row">
-                    <div><strong>{{ backup.fileName }}</strong><span>{{ formatLocalTime(backup.updatedAt) }}</span></div>
+                    <div><strong :title="backup.fileName">{{ backup.fileName }}</strong><span>{{ formatLocalTime(backup.updatedAt) }}</span></div>
                     <small>{{ backup.kind === 'daily' ? '每日' : backup.kind === 'manual' ? '手动' : backup.kind === 'pre_restore' ? '恢复前' : '升级前' }} · {{ formatFileSize(backup.sizeBytes) }}</small>
                     <button class="secondary-button" type="button" :disabled="Boolean(restoringBackup)" :aria-label="`恢复备份 ${backup.fileName}`" @click="restoreBackup(backup)">{{ restoringBackup === backup.fileName ? '恢复中…' : '恢复' }}</button>
                   </div>
@@ -2008,9 +1823,9 @@ function showError(error: unknown): void {
           </div>
         </div>
       </section>
-    </div>
-    <div v-if="loginRequiredOpen" class="modal-backdrop login-backdrop" @click.self="loginRequiredOpen = false">
-      <section class="prompt-modal login-required-modal" role="dialog" aria-modal="true" aria-labelledby="login-required-title">
+    </ModalLayer>
+    <ModalLayer v-if="loginRequiredOpen" v-model:error="errorMessage" aria-label="需要登录" @dismiss="loginRequiredOpen = false; pendingPersonalSyncIntent = null">
+      <section class="prompt-modal login-required-modal">
         <div class="modal-header">
           <h2 id="login-required-title">需要登录</h2>
           <button class="close-button" type="button" aria-label="取消登录" @click="loginRequiredOpen = false; pendingPersonalSyncIntent = null">×</button>
@@ -2021,9 +1836,9 @@ function showError(error: unknown): void {
           <button class="primary-button" type="button" @click="beginPendingPersonalLogin">登录</button>
         </div>
       </section>
-    </div>
-    <div v-if="miyousheLoginOpen" class="modal-backdrop login-backdrop" @click.self="closeMiyousheLogin">
-      <section class="editor-modal login-modal" role="dialog" aria-modal="true" aria-label="米游社扫码登录">
+    </ModalLayer>
+    <ModalLayer v-if="miyousheLoginOpen" v-model:error="errorMessage" aria-label="米游社扫码登录" @dismiss="closeMiyousheLogin">
+      <section class="editor-modal login-modal">
         <div class="modal-header">
           <h2>米游社扫码登录</h2>
           <button class="close-button" type="button" aria-label="关闭米游社登录" @click="closeMiyousheLogin">×</button>
@@ -2053,9 +1868,9 @@ function showError(error: unknown): void {
           </button>
         </div>
       </section>
-    </div>
-    <div v-if="kuroCredentialOpen" class="modal-backdrop login-backdrop" @click.self="closeKuroCommunityLogin">
-      <section class="editor-modal kuro-credential-modal" role="dialog" aria-modal="true" aria-label="登录库街区">
+    </ModalLayer>
+    <ModalLayer v-if="kuroCredentialOpen" v-model:error="errorMessage" aria-label="登录库街区" @dismiss="closeKuroCommunityLogin">
+      <section class="editor-modal kuro-credential-modal">
         <div class="modal-header">
           <h2>登录库街区</h2>
           <button
@@ -2136,19 +1951,10 @@ function showError(error: unknown): void {
           >取消</button>
         </div>
       </section>
-    </div>
-    <div
-      v-if="confirmationDialog"
-      class="modal-backdrop confirmation-backdrop"
-      @click.self="closeConfirmationDialog"
-    >
+    </ModalLayer>
+    <ModalLayer v-if="confirmationDialog" v-model:error="errorMessage" role="alertdialog" aria-labelledby="confirmation-title" aria-describedby="confirmation-message confirmation-detail" @dismiss="closeConfirmationDialog">
       <section
-        class="prompt-modal confirmation-modal"
-        role="alertdialog"
-        aria-modal="true"
-        aria-labelledby="confirmation-title"
-        aria-describedby="confirmation-message confirmation-detail"
-      >
+        class="prompt-modal confirmation-modal">
         <div class="confirmation-header">
           <div class="confirmation-heading">
             <span class="confirmation-icon" aria-hidden="true">
@@ -2185,7 +1991,7 @@ function showError(error: unknown): void {
           >{{ confirmationBusy ? '处理中…' : confirmationDialog.confirmLabel }}</button>
         </div>
       </section>
-    </div>
+    </ModalLayer>
     <div
       v-if="draggingPanel && panelDragPreviewStyle"
       class="panel-drag-preview"

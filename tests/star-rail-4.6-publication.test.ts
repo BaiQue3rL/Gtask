@@ -29,6 +29,43 @@ function previousDatabase() {
 
 afterEach(() => vi.useRealTimers())
 describe('Star Rail 4.6 exceptional public schedule publication', () => {
+  it('does not carry a check across a reset learned from a late publication', () => {
+    vi.useFakeTimers()
+    vi.setSystemTime('2026-12-12T12:00:00+08:00')
+    const db = new AppDatabase(':memory:')
+    try {
+      const memory = db.listChecklistItems('star-rail').find(row => row.modeKey === 'memory-of-chaos')!
+      db.setChecklistCompletion(memory.id, true)
+      vi.setSystemTime('2026-12-15T12:00:00+08:00')
+      db.applyRemoteCatalogFeed(parseRemoteCatalogFeed(publication))
+      expect(db.getChecklistItem(memory.id)).toMatchObject({
+        completed: false, manualCompletionLocked: false, startsAt: instant('2026-12-14T04:00:00+08:00')
+      })
+    } finally { db.close() }
+  })
+
+  it('agrees on all four anchors for fresh installs and upgrades and preserves current checks', () => {
+    vi.useFakeTimers()
+    vi.setSystemTime('2026-12-12T12:00:00+08:00')
+    const db = new AppDatabase(':memory:')
+    try {
+      const memory = db.listChecklistItems('star-rail').find(row => row.modeKey === 'memory-of-chaos')!
+      db.setChecklistCompletion(memory.id, true)
+      db.applyRemoteCatalogFeed(parseRemoteCatalogFeed(publication))
+      const cycles = db.listChecklistItems('star-rail', { category: 'endgame' })
+      expect(Object.fromEntries(cycles.map(item => [item.modeKey, instant(item.endsAt!)]))).toEqual({
+        'memory-of-chaos': instant('2026-12-14T04:00:00+08:00'),
+        'anomaly-arbitration': instant('2026-12-23T06:00:00+08:00'),
+        'apocalyptic-shadow': instant('2026-12-28T04:00:00+08:00'),
+        'pure-fiction': instant('2027-01-11T04:00:00+08:00')
+      })
+      expect(db.getChecklistItem(memory.id)).toMatchObject({ completed: true, manualCompletionLocked: true })
+      expect(db.maintainChecklistTimeState()).toBe(0)
+      db.maintainChecklistTimeState(new Date('2026-12-14T04:00:00+08:00'))
+      expect(db.getChecklistItem(memory.id)).toMatchObject({ completed: false, manualCompletionLocked: false })
+    } finally { db.close() }
+  })
+
   it('resets expired modes, preserves an active completed period, and keeps one stable row per mode', () => {
     const db = previousDatabase()
     try {

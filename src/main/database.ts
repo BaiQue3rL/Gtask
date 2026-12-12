@@ -2,6 +2,8 @@ import { mkdirSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { createHash, randomUUID } from 'node:crypto'
 import { backup, DatabaseSync } from 'node:sqlite'
+import { PERSONAL_PROGRESS_SQL, activatePersonalAccount, importActiveProgress,
+  prepareObservationWriter, recordPersonalAttempt, restoreMapObservation } from './personal-progress'
 import type {
   ChecklistCategory,
   ChecklistItem,
@@ -45,7 +47,8 @@ import {
   type ActivityTagDimension
 } from './activity-tags'
 import { completePublicCycleCatalog, findCycleMode } from './sync/cycle-catalog'
-import { PUBLIC_TIME_SCHEMA_SQL, deadlineReviewSchema, resolvePublishedCycle, type DeadlineReview, type PublishedSchedule } from './published-schedules'
+import { rollPublishedCycles } from './cycle-rollover'
+import { PUBLIC_TIME_SCHEMA_SQL, deadlineReviewSchema, type DeadlineReview, type PublishedSchedule } from './published-schedules'
 import { getBundledMapCatalog, getBundledMapCatalogVerifiedAt } from './sync/map-catalog'
 import {
   BUNDLED_BASELINE_VERIFIED_AT,
@@ -318,6 +321,7 @@ export class AppDatabase {
     try {
       this.database.exec('PRAGMA busy_timeout = 10000; PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;')
       this.migrate()
+      this.database.exec(PERSONAL_PROGRESS_SQL)
       this.loadRuntimeActivityTags()
       this.seedGames()
       this.ensureVersionWindowStorage()
@@ -333,10 +337,8 @@ export class AppDatabase {
       this.normalizeLegacyActivityTags()
       this.normalizeSyncedProgressSafety()
       this.normalizePublicMapProgressConsistency()
-      this.rolloverDueCycleItems()
-      this.rolloverExpiredVersionWindows()
-      this.pruneExpiredSystemItems()
-      this.markStaleSyncStates()
+      this.maintainChecklistTimeState()
+      importActiveProgress(this.database)
       for (const game of DEFAULT_GAMES) {
         for (const target of ['events', 'cycles', 'exploration'] as const) {
           this.prunePersonalSnapshotHistory(game.id, target)
@@ -477,6 +479,10 @@ export class AppDatabase {
     reference = new Date()
   ): { periodKey: string | null; startsAt: string; endsAt: string } | null {
     this.rolloverExpiredVersionWindows(reference)
+    return this.readGameVersionWindow(gameId, reference)
+  }
+
+  private readGameVersionWindow(gameId: GameId, reference: Date) {
     const rows = this.database.prepare(`
       SELECT period_key AS periodKey, starts_at AS startsAt, ends_at AS endsAt
       FROM game_version_windows
@@ -621,15 +627,27 @@ export class AppDatabase {
     return this.getSyncSettings(gameId)
   }
 
-  getSyncTargetStates(gameId: GameId): SyncTargetState[] {
+  recordPersonalTargetAttempt(gameId: GameId, target: PersonalSyncTarget, status: SyncStatus): void {
+    const reference = new Date()
+    this.runTransaction(() => {
+      recordPersonalAttempt(this.database, gameId, target, status, reference.toISOString())
+      this.recordSyncTargetAttempt(gameId, target, status, reference)
+    })
+  }
+
+  getSyncTargetStates(gameId: GameId, personalOnly = false): SyncTargetState[] {
     const rows = this.database.prepare(`
-      SELECT target, last_success_at AS lastSuccessAt,
-        last_attempt_at AS lastAttemptAt, status,
-        catalog_coverage AS catalogCoverage,
-        catalog_source AS catalogSource
-      FROM sync_target_states
-      WHERE game_id = ?
-    `).all(gameId) as Array<Omit<SyncTargetState, 'gameId'>>
+      SELECT t.target,
+        CASE WHEN ? OR s.id IS NOT NULL THEN s.activated_at ELSE t.last_success_at END AS lastSuccessAt,
+        CASE WHEN ? OR s.id IS NOT NULL THEN COALESCE(a.attempted_at, s.activated_at) ELSE t.last_attempt_at END AS lastAttemptAt,
+        CASE WHEN ? OR s.id IS NOT NULL THEN COALESCE(a.status, CASE WHEN s.id IS NULL THEN 'idle' ELSE 'success' END)
+          ELSE t.status END AS status,
+        t.catalog_coverage AS catalogCoverage, t.catalog_source AS catalogSource
+      FROM sync_target_states t
+      LEFT JOIN personal_sync_snapshots s ON s.id = t.active_snapshot_id AND s.account_scope = t.active_account_scope
+      LEFT JOIN personal_attempts a ON a.game_id = t.game_id AND a.target = t.target
+      WHERE t.game_id = ?
+    `).all(Number(personalOnly), Number(personalOnly), Number(personalOnly), gameId) as Array<Omit<SyncTargetState, 'gameId'>>
     const states = new Map(rows.map((row) => [row.target, row]))
     return (['all', 'tasks', 'events', 'cycles', 'exploration'] as const).map((target) => ({
       gameId,
@@ -753,6 +771,7 @@ export class AppDatabase {
       ON CONFLICT(game_id, target) DO UPDATE SET
         last_attempt_at = excluded.last_attempt_at,
         status = excluded.status
+      WHERE sync_target_states.active_account_scope IS NULL
     `).run(gameId, target, timestamp, status)
   }
 
@@ -776,6 +795,7 @@ export class AppDatabase {
         last_success_at = excluded.last_success_at,
         last_attempt_at = excluded.last_attempt_at,
         status = 'success'
+      WHERE sync_target_states.active_account_scope IS NULL
     `)
     for (const resolvedTarget of targets) {
       statement.run(gameId, resolvedTarget, timestamp, timestamp)
@@ -831,6 +851,7 @@ export class AppDatabase {
       ON CONFLICT(game_id, target) DO UPDATE SET
         last_attempt_at = excluded.last_attempt_at,
         status = excluded.status
+      WHERE sync_target_states.active_account_scope IS NULL
     `)
     for (const job of latestJobs) {
       const current = readCurrent.get(job.gameId, job.target) as {
@@ -1441,7 +1462,12 @@ export class AppDatabase {
     return this.getAiScheduleJob(jobId)
   }
 
-  applyAiScheduleJob(
+  applyAiScheduleJob(...args: Parameters<AppDatabase['commitAiScheduleJob']>) {
+    // Acquire the write lock before reading ownership, candidates and coverage.
+    return this.runTransaction(() => this.commitAiScheduleJob(...args))
+  }
+
+  private commitAiScheduleJob(
     jobId: string,
     agentId: string,
     items: CodexScheduleItem[],
@@ -1511,21 +1537,19 @@ export class AppDatabase {
         throw new Error('个人接口档期观察没有支持本次提交的时间字段')
       }
     }
-    const liveCandidates = new Map(items.length > 0
-      ? this.listChecklistItems(job.gameId, { source: 'public_schedule' }).map((item) => [item.id, item]) : [])
-    items = items.map(({ matchItemId, sourceObservationId: _sourceObservationId, ...item }) => {
-      if (!matchItemId) return item
-      const matched = liveCandidates.get(matchItemId)
-      if (!matched || matched.source === 'manual') {
-        throw new Error('Codex 指定的公开资料匹配项不存在或不允许由同步覆盖')
-      }
-      if (!matched.remoteKey) throw new Error('Codex 指定的公开资料匹配项缺少稳定远端标识')
-      return {
-        ...item,
-        remoteKey: matched.remoteKey
-      }
-    })
     const matchCandidatesById = new Map(job.matchCandidates.map((item) => [item.itemId, item]))
+    const byKey = this.database.prepare(`SELECT category FROM checklist_items
+      WHERE game_id = ? AND source = 'public_schedule' AND remote_key = ?`)
+    items = items.map(({ matchItemId, sourceObservationId: _sourceObservationId, ...item }) => {
+      const matched = matchItemId ? matchCandidatesById.get(matchItemId) : null
+      if (matchItemId && (!matched?.remoteKey || matched.category !== item.category)) {
+        throw new Error('Codex 指定的公开资料匹配项不存在或不属于当前版块')
+      }
+      const remoteKey = matched?.remoteKey ?? item.remoteKey.trim()
+      const existing = byKey.get(job.gameId, remoteKey)
+      if (existing && existing.category !== item.category) throw new Error('公开资料的稳定标识已属于其他版块')
+      return { ...item, remoteKey }
+    })
     const archiveIds = new Set<string>()
     for (const decision of archiveItems) {
       if (!decision.reason.trim()) throw new Error('Codex 删除决定必须包含原因')
@@ -1582,6 +1606,10 @@ export class AppDatabase {
     )
     if (contradictoryTarget) {
       throw new Error(`版块“${contradictoryTarget}”不能同时标记为无变化并提交增删改`)
+    }
+    if (job.target === 'all' && [...mutationTargets, ...uniqueVerifiedEmptyTargets, ...uniqueVerifiedUnchangedTargets]
+      .some(target => !job.remainingTargets.includes(target))) {
+      throw new Error('本次提交包含已经核验完毕的版块')
     }
     if (
       activeTarget === 'tasks' &&
@@ -1702,67 +1730,66 @@ export class AppDatabase {
       ? allSectionTargets.filter((target) => !coveredAcrossJob.has(target))
       : missingTargets
     const now = reference.toISOString()
-    const { merge, archived } = this.runTransaction(() => {
-      if (versionWindow) this.upsertVersionWindow(job.gameId, versionWindow, now)
-      for (const coveredTarget of coveredTargets) {
-        if (coveredTarget !== 'tasks') {
-          this.activateChecklistSourceInTransaction(
-            job.gameId,
-            coveredTarget,
-            'public_schedule'
-          )
-        }
-      }
-      const result = this.mergeSyncedItems(
-        job.gameId,
-        'public_schedule',
-        items,
-        now,
-        false,
-        {
-          codexReviewed: true,
-          identityPolicy: 'remote-key-only'
-        }
-      )
-      const updateTags = this.database.prepare(`
-        UPDATE checklist_items
-        SET activity_tags_json = ?,
-            source_url = COALESCE(source_url, ?),
-            last_synced_at = ?,
-            updated_at = ?
-        WHERE id = ? AND game_id = ?
-          AND category = 'limited_event'
-          AND archived = 0
-      `)
-      for (const update of activityTagUpdates) {
-        const result = updateTags.run(
-          JSON.stringify(normalizeActivityTags(update.activityTags)),
-          update.sourceUrl,
-          now,
-          now,
-          update.itemId,
-          job.gameId
+    if (versionWindow) this.upsertVersionWindow(job.gameId, versionWindow, now)
+    for (const coveredTarget of coveredTargets) {
+      if (coveredTarget !== 'tasks') {
+        this.activateChecklistSourceInTransaction(
+          job.gameId,
+          coveredTarget,
+          'public_schedule'
         )
-        if (result.changes !== 1) throw new Error(`活动“${update.title}”已不存在，无法补全标签`)
-        const candidate = matchCandidatesById.get(update.itemId)
-        if (candidate?.remoteKey) this.recordPublicCatalogItemState(job.gameId, candidate.remoteKey, now)
       }
-      const removeSyncedItem = this.database.prepare(`
-        UPDATE checklist_items SET archived = 1, updated_at = ?
-        WHERE id = ? AND game_id = ? AND archived = 0 AND source = 'public_schedule'
-      `)
-      let archived = 0
-      for (const decision of archiveItems) {
-        const result = removeSyncedItem.run(now, decision.itemId, job.gameId)
-        if (result.changes !== 1) throw new Error('待删除的同步事项已不存在或不允许删除')
-        const candidate = matchCandidatesById.get(decision.itemId)
-        if (candidate?.remoteKey) this.recordPublicCatalogItemState(job.gameId, candidate.remoteKey, now, true)
-        archived += 1
+    }
+    const merge = this.mergeSyncedItems(
+      job.gameId,
+      'public_schedule',
+      items,
+      now,
+      false,
+      {
+        codexReviewed: true,
+        identityPolicy: 'remote-key-only'
       }
+    )
+    const updateTags = this.database.prepare(`
+      UPDATE checklist_items
+      SET activity_tags_json = ?,
+          source_url = COALESCE(source_url, ?),
+          last_synced_at = CASE WHEN source_snapshot_id IS NULL THEN ? ELSE last_synced_at END,
+          updated_at = ?
+      WHERE id = ? AND game_id = ?
+        AND category = 'limited_event'
+        AND archived = 0
+    `)
+    for (const update of activityTagUpdates) {
+      const result = updateTags.run(
+        JSON.stringify(normalizeActivityTags(update.activityTags)),
+        update.sourceUrl,
+        now,
+        now,
+        update.itemId,
+        job.gameId
+      )
+      if (result.changes !== 1) throw new Error(`活动“${update.title}”已不存在，无法补全标签`)
+      const candidate = matchCandidatesById.get(update.itemId)
+      if (candidate?.remoteKey) this.recordPublicCatalogItemState(job.gameId, candidate.remoteKey, now)
+    }
+    const removeSyncedItem = this.database.prepare(`
+      UPDATE checklist_items SET archived = 1, updated_at = ?
+      WHERE id = ? AND game_id = ? AND archived = 0 AND source = 'public_schedule'
+    `)
+    let archived = 0
+    for (const decision of archiveItems) {
+      const result = removeSyncedItem.run(now, decision.itemId, job.gameId)
+      if (result.changes !== 1) throw new Error('待删除的同步事项已不存在或不允许删除')
+      const candidate = matchCandidatesById.get(decision.itemId)
+      if (candidate?.remoteKey) this.recordPublicCatalogItemState(job.gameId, candidate.remoteKey, now, true)
+      archived += 1
+    }
+    if (mutationTargets.has('exploration')) {
       this.recalculatePublicMapRegionProgress(job.gameId, reference)
       this.assertActiveMapReferences(job.gameId)
-      return { merge: result, archived }
-    })
+    }
     const unresolvedActivityCount = (activeTarget === 'events' || activeTarget === 'all')
       ? this.listActivityTagEnrichmentTargets(job.gameId, now).length
       : 0
@@ -1800,7 +1827,7 @@ export class AppDatabase {
       const retryMessage = `已安全保存当前结果；继续检索${effectiveMissingTargets.map(
         (target) => targetNames[target]
       ).join('、')}`
-      this.database.prepare(`
+      const saved = this.database.prepare(`
         UPDATE ai_schedule_jobs
         SET evidence_json = ?, message = ?, progress_phase = 'retrying',
             progress_current = 0, progress_total = ?,
@@ -1818,6 +1845,7 @@ export class AppDatabase {
         jobId,
         agentId
       )
+      if (saved.changes !== 1) throw new Error('任务归属已变化，未保存本次提交')
       this.recordSyncOutcome(job.gameId, 'stale', retryMessage, false)
       return {
         job: this.getAiScheduleJob(jobId),
@@ -1826,7 +1854,7 @@ export class AppDatabase {
         remainingTargets: effectiveMissingTargets
       }
     }
-    this.database.prepare(`
+    const completed = this.database.prepare(`
       UPDATE ai_schedule_jobs
       SET status = 'completed', completed_at = ?, evidence_json = ?, message = ?,
           progress_phase = 'completed',
@@ -1844,6 +1872,7 @@ export class AppDatabase {
       jobId,
       agentId
     )
+    if (completed.changes !== 1) throw new Error('任务归属已变化，未保存本次提交')
     const partialPublicResult = (job.target === 'all' && effectiveMissingTargets.length > 0) ||
       pendingDecisions.length > 0
     const finalStatus = partialPublicResult ? 'stale' : 'success'
@@ -2601,6 +2630,9 @@ export class AppDatabase {
         input.id
       )
 
+    if (current.category === 'exploration' && requestedCompleted === false) {
+      restoreMapObservation(this.database, input.id)
+    }
     if (current.category === 'exploration' || category === 'exploration') {
       this.recalculatePublicMapRegionProgress(current.gameId)
     }
@@ -2829,9 +2861,11 @@ export class AppDatabase {
       userTimeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
     },
     manageTransaction = true,
-    observations?: ScheduleObservationInput[]
+    observations?: ScheduleObservationInput[],
+    previousAccountScope?: string
   ): PersonalSnapshotResult {
     assertAccountScope(accountScope)
+    if (previousAccountScope) assertAccountScope(previousAccountScope)
     if (!adapterVersion.trim() || adapterVersion.length > 100) {
       throw new Error('个人数据适配器版本格式不正确')
     }
@@ -2859,6 +2893,7 @@ export class AppDatabase {
       identities.add(identity)
     }
     const replace = (): PersonalSnapshotResult => {
+      activatePersonalAccount(this.database, gameId, accountScope, previousAccountScope)
       const now = reference.toISOString()
       const snapshotId = randomUUID()
       const result: PersonalSnapshotResult = {
@@ -2931,6 +2966,7 @@ export class AppDatabase {
         WHERE id = ? AND source = 'public_schedule' AND archived = 0
       `)
 
+      const saveObservation = prepareObservationWriter(this.database)
       for (const { item, baseline } of matched) {
         const identity = item.sourceIdentity!
         let completed = baseline.completed
@@ -2968,6 +3004,10 @@ export class AppDatabase {
         else if (completed) result.progress.complete += 1
         else result.progress.incomplete += 1
 
+        if (hasProgressEvidence) {
+          saveObservation(baseline.id, accountScope, baseline.periodKey, snapshotId,
+            completed, progressPercent, completed ? baseline.completedAt ?? now : null)
+        }
         const completionProtected = hasProgressEvidence && !completed &&
           baseline.manualCompletionLocked
         if (completionProtected) {
@@ -3015,17 +3055,16 @@ export class AppDatabase {
       this.database.prepare(`
         INSERT INTO sync_target_states(
           game_id, target, last_success_at, last_attempt_at, status,
-          catalog_coverage, catalog_source, active_account_scope, active_snapshot_id
-        ) VALUES (?, ?, ?, ?, 'success', 'complete', 'public_schedule', ?, ?)
+          active_account_scope, active_snapshot_id
+        ) VALUES (?, ?, ?, ?, 'success', ?, ?)
         ON CONFLICT(game_id, target) DO UPDATE SET
           last_success_at = excluded.last_success_at,
           last_attempt_at = excluded.last_attempt_at,
           status = 'success',
-          catalog_coverage = 'complete',
-          catalog_source = 'public_schedule',
           active_account_scope = excluded.active_account_scope,
           active_snapshot_id = excluded.active_snapshot_id
       `).run(gameId, target, now, now, accountScope, snapshotId)
+      recordPersonalAttempt(this.database, gameId, target, 'success', now)
       if (target === 'exploration') {
         // Personal providers may report a first-level percentage using a
         // different denominator from Gtask's complete canonical child list.
@@ -3067,6 +3106,7 @@ export class AppDatabase {
         )
         AND id NOT IN (SELECT source_snapshot_id FROM checklist_items WHERE source_snapshot_id IS NOT NULL)
         AND id NOT IN (SELECT active_snapshot_id FROM sync_target_states WHERE active_snapshot_id IS NOT NULL)
+        AND id NOT IN (SELECT snapshot_id FROM personal_progress)
     `).run(gameId, target, gameId, target, PERSONAL_SNAPSHOT_HISTORY_LIMIT)
   }
 
@@ -3191,7 +3231,7 @@ export class AppDatabase {
       }
       result.expiredRemoved = this.pruneExpiredSystemItemsInTransaction(reference)
       this.rolloverExpiredVersionWindows(reference)
-      this.rolloverDueCycleItems(reference, false)
+      this.rollCycleRows(reference)
       this.database.prepare(`
         INSERT INTO remote_catalog_receipt(id, revision, published_at, content_hash)
         VALUES (1, ?, ?, ?)
@@ -3276,11 +3316,8 @@ export class AppDatabase {
         active_account_scope, active_snapshot_id
       ) VALUES (?, ?, 'idle', ?, ?, NULL, NULL)
       ON CONFLICT(game_id, target) DO UPDATE SET
-        status = 'idle',
         catalog_coverage = excluded.catalog_coverage,
-        catalog_source = excluded.catalog_source,
-        active_account_scope = NULL,
-        active_snapshot_id = NULL
+        catalog_source = excluded.catalog_source
     `).run(gameId, target, hasPublic ? 'partial' : 'empty', source)
   }
 
@@ -3362,6 +3399,7 @@ export class AppDatabase {
             this.database.prepare(`UPDATE checklist_items SET completed = 0, completed_at = NULL,
               manual_completion_locked = 0, source_snapshot_id = NULL WHERE id = ?`).run(previous.id)
             this.database.prepare('DELETE FROM source_bindings WHERE item_id = ?').run(previous.id)
+            this.database.prepare('DELETE FROM personal_progress WHERE item_id = ?').run(previous.id)
           }
         }
         this.restorePublicCycleCompletionFromHistory(gameId, [item], syncedAt)
@@ -3473,6 +3511,10 @@ export class AppDatabase {
           continue
         }
 
+        if (current.category === 'endgame' && current.periodKey !== periodKey) {
+          this.database.prepare('UPDATE personal_progress SET period_key = ? WHERE item_id = ? AND period_key IS ?')
+            .run(periodKey, current.id, current.periodKey)
+        }
         this.database
           .prepare(`
             UPDATE checklist_items SET
@@ -3497,7 +3539,7 @@ export class AppDatabase {
               source_url = ?,
               manual_completion_locked = ?,
               completed_at = ?,
-              last_synced_at = ?,
+              last_synced_at = CASE WHEN source_snapshot_id IS NULL THEN ? ELSE last_synced_at END,
               updated_at = ?
             WHERE id = ? AND archived = 0
           `)
@@ -3767,107 +3809,27 @@ export class AppDatabase {
     return removed
   }
 
-  rolloverDueCycleItems(reference = new Date(), manageTransaction = true): number {
-    const now = reference.toISOString()
-    const rows = this.database.prepare(`
-      SELECT id, game_id AS gameId, category, title,
-        activity_tags_json AS activityTagsJson, completed,
-        progress_percent AS progressPercent, parent_title AS parentTitle,
-        map_node_kind AS mapNodeKind, parent_remote_key AS parentRemoteKey,
-        starts_at AS startsAt, ends_at AS endsAt, reset_rule AS resetRule,
-        period_key AS periodKey, schedule_kind AS scheduleKind,
-        reset_weekday AS resetWeekday, timezone AS timeZone,
-        mode_key AS modeKey, recurrence_rule AS recurrenceRule,
-        source, remote_key AS remoteKey, source_url AS sourceUrl,
-        manual_completion_locked AS manualCompletionLocked,
-        last_synced_at AS lastSyncedAt, completed_at AS completedAt,
-        created_at AS createdAt, updated_at AS updatedAt
-      FROM checklist_items
-      WHERE category = 'endgame' AND archived = 0
-        AND source = 'public_schedule'
-        AND mode_key IS NOT NULL AND remote_key IS NOT NULL
-        AND ends_at IS NOT NULL
-    `).all() as Array<Omit<ChecklistItem, 'activityTags' | 'completed' | 'manualCompletionLocked'> & {
-      activityTagsJson: string
-      completed: number
-      manualCompletionLocked: number
-    }>
-    if (rows.length === 0) return 0
-    let changes = 0
-    const roll = (): void => {
-      const insertHistory = this.database.prepare(`
-        INSERT INTO cycle_period_history(
-          id, game_id, item_id, source, remote_key, mode_key, title,
-          completed, manual_completion_locked, starts_at, ends_at,
-          period_key, completed_at, archived_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-      `)
-      const updateItem = this.database.prepare(`
-        UPDATE checklist_items
-        SET title = ?, completed = 0, progress_percent = NULL,
-            starts_at = ?, ends_at = ?, reset_rule = NULL,
-            period_key = ?, schedule_kind = 'remote_schedule', mode_key = ?,
-            remote_key = ?, source_url = NULL, manual_completion_locked = 0,
-            completed_at = NULL, last_synced_at = NULL, updated_at = ?
-        WHERE id = ? AND category = 'endgame' AND archived = 0
-          AND ends_at IS NOT NULL AND julianday(ends_at) <= julianday(?)
-      `)
-      const clearBindings = this.database.prepare('DELETE FROM source_bindings WHERE item_id = ?')
-      for (const row of rows) {
-        const item: ChecklistItem = {
-          ...row,
-          activityTags: JSON.parse(row.activityTagsJson) as string[],
-          completed: Boolean(row.completed),
-          manualCompletionLocked: Boolean(row.manualCompletionLocked)
-        }
-        const next = resolvePublishedCycle(
-          row.gameId,
-          item,
-          this.listPublishedSchedules(row.gameId),
-          reference,
-          this.getRelevantGameVersionWindow(row.gameId, reference)
-        )
-        if (!next || (next.periodKey === row.periodKey && Date.parse(next.startsAt) === Date.parse(row.startsAt!) && Date.parse(next.endsAt) === Date.parse(row.endsAt!))) continue
-        const samePeriod = next.calibration || next.periodKey === row.periodKey
-        if (samePeriod) {
-          changes += Number(this.database.prepare(`UPDATE checklist_items SET starts_at = ?, ends_at = ?,
-            period_key = ?, source_url = ?, updated_at = ? WHERE id = ?`)
-            .run(next.startsAt, next.endsAt, next.periodKey, next.sourceUrl, now, row.id).changes)
-          continue
-        }
-        insertHistory.run(
-          randomUUID(),
-          row.gameId,
-          row.id,
-          row.source,
-          row.remoteKey,
-          row.modeKey,
-          row.title,
-          row.completed,
-          row.manualCompletionLocked,
-          row.startsAt,
-          row.endsAt,
-          row.periodKey,
-          row.completedAt,
-          now
-        )
-        clearBindings.run(row.id)
-        changes += Number(updateItem.run(
-          next.definition.title,
-          next.startsAt,
-          next.endsAt,
-          next.periodKey,
-          next.definition.modeKey,
-          next.definition.remoteKey,
-          now,
-          row.id,
-          now
-        ).changes)
-      }
-    }
-    if (manageTransaction) this.runTransaction(roll)
-    else roll()
-    return changes
+  maintainChecklistTimeState(reference = new Date()): number {
+    return this.runTransaction(() =>
+      this.rolloverExpiredVersionWindows(reference) +
+      this.rollCycleRows(reference) +
+      this.pruneExpiredSystemItemsInTransaction(reference) +
+      this.markStaleSyncStates(reference)
+    )
+  }
+
+  rolloverDueCycleItems(reference = new Date()): number {
+    return this.runTransaction(() => {
+      this.rolloverExpiredVersionWindows(reference)
+      return this.rollCycleRows(reference)
+    })
+  }
+
+  private rollCycleRows(reference: Date): number {
+    return rollPublishedCycles(this.database, reference, gameId => ({
+      records: this.listPublishedSchedules(gameId),
+      window: this.readGameVersionWindow(gameId, reference)
+    }))
   }
 
   private restorePublicCycleCompletionFromHistory(

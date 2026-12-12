@@ -132,6 +132,13 @@ export async function createPreMigrationBackup(
   targetVersion: number,
   reference = new Date()
 ): Promise<string | null> {
+  // Older builds moved the live file away before installing its replacement.
+  // Recover the original before SQLite can create a new empty database.
+  const interrupted = `${databasePath}.restore.rollback`
+  if (!existsSync(databasePath) && existsSync(interrupted)) {
+    verifyRestorableDatabase(interrupted)
+    renameSync(interrupted, databasePath)
+  }
   if (!existsSync(databasePath)) return null
   const source = new DatabaseSync(databasePath)
   try {
@@ -237,11 +244,9 @@ export async function restoreBackup(
 
   const resolvedDatabasePath = resolve(databasePath)
   const temporaryDatabasePath = `${resolvedDatabasePath}.restore.tmp`
-  const rollbackDatabasePath = `${resolvedDatabasePath}.restore.rollback`
   rmSync(temporaryDatabasePath, { force: true })
   rmSync(`${temporaryDatabasePath}-wal`, { force: true })
   rmSync(`${temporaryDatabasePath}-shm`, { force: true })
-  rmSync(rollbackDatabasePath, { force: true })
   copyFileSync(sourcePath, temporaryDatabasePath)
 
   try {
@@ -253,28 +258,19 @@ export async function restoreBackup(
     throw error
   }
 
-  const safetyBackupPath = await createPreRestoreBackup(database, resolvedDirectory, reference)
-  database.close()
-
-  let originalMoved = false
   try {
-    if (existsSync(resolvedDatabasePath)) {
-      renameSync(resolvedDatabasePath, rollbackDatabasePath)
-      originalMoved = true
+    const safetyBackupPath = await createPreRestoreBackup(database, resolvedDirectory, reference)
+    database.close()
+    if (existsSync(`${resolvedDatabasePath}-wal`) || existsSync(`${resolvedDatabasePath}-shm`)) {
+      throw new Error('数据库仍在使用，请关闭其他 Gtask 进程后重试')
     }
-    rmSync(`${resolvedDatabasePath}-wal`, { force: true })
-    rmSync(`${resolvedDatabasePath}-shm`, { force: true })
+    // Same-directory replacement leaves the original in place on failure.
     renameSync(temporaryDatabasePath, resolvedDatabasePath)
-    rmSync(rollbackDatabasePath, { force: true })
     return safetyBackupPath
   } catch (error) {
     rmSync(temporaryDatabasePath, { force: true })
     rmSync(`${temporaryDatabasePath}-wal`, { force: true })
     rmSync(`${temporaryDatabasePath}-shm`, { force: true })
-    if (originalMoved && existsSync(rollbackDatabasePath)) {
-      rmSync(resolvedDatabasePath, { force: true })
-      renameSync(rollbackDatabasePath, resolvedDatabasePath)
-    }
     throw error
   }
 }

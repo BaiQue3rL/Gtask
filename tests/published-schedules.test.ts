@@ -17,6 +17,18 @@ const cycle = { remoteKey: 'endgame:audit', modeKey: 'audit', title: '合成周�
 
 afterEach(() => vi.useRealTimers())
 describe('published timing and missing deadline exceptions', () => {
+  it('reports a version change once even when none of the cycles roll', () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(instant(2))
+    const db = new AppDatabase(':memory:', { seedBundledBaselines: false })
+    try {
+      db.applyRemoteCatalogFeed(publication(2, { upserts: [cycle], scheduleUpdates: [rule],
+        versionWindow: { startsAt: instant(1), endsAt: instant(3), periodKey: 'v1', timeZone: 'UTC', confidence: 1, sourceUrl } }))
+      expect(db.maintainChecklistTimeState(new Date(instant(3)))).toBe(1)
+      expect(db.maintainChecklistTimeState(new Date(instant(3)))).toBe(0)
+    } finally { db.close() }
+  })
+
   it('queues a future exception without touching the current completion; calibrates one period and keeps subsequent gaps anchored', () => {
     vi.useFakeTimers(); vi.setSystemTime(instant(2))
     const db = new AppDatabase(':memory:', { seedBundledBaselines: false })
