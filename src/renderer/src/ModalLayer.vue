@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 
-const error = defineModel<string>('error', { required: true })
+const error = defineModel<string>('error', { default: '' })
 defineEmits<{ dismiss: [] }>()
 const layer = ref<HTMLDialogElement>()
 

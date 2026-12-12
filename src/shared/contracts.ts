@@ -402,6 +402,7 @@ export interface GameSummary {
 export interface GameVersionSummary {
   gameId: GameId
   endsAt: string | null
+  nextStartsAt?: string
 }
 
 export interface AppInfo {

@@ -2,6 +2,7 @@ import { reactive } from 'vue'
 import type { GameId, PersonalSyncTarget, SyncProgressUpdate, SyncResult } from '../../shared/contracts'
 import { applyPersonalProgressUpdate, personalProgressKey } from './personal-sync-progress'
 import { credentialProviderForSyncResult } from './sync-credential-notice'
+import { userError } from './user-error'
 
 type RequestResult = 'success' | 'error' | 'cancelled' | 'verification_required'
 
@@ -34,8 +35,7 @@ export function createPersonalRequests() {
       }
       return 'success'
     } catch (error) {
-      const message = error instanceof Error ? error.message.replace(/^Error invoking remote method .*?: (Error: )?/, '') : ''
-      errors.set(key, message || '同步失败，请稍后重试')
+      errors.set(key, userError(error, '同步失败，请稍后重试'))
       return 'error'
     } finally {
       active.delete(key)

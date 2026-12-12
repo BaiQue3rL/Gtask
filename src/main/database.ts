@@ -253,52 +253,23 @@ function eventTitlesEquivalent(left: string, right: string): boolean {
   return normalizedLeft.includes(normalizedRight) || normalizedRight.includes(normalizedLeft)
 }
 
-function itemTimeWindowOverlapsPayload(
-  item: ChecklistItem,
-  payload: Record<string, unknown>
-): boolean {
-  const observedStartsAt = typeof payload.observedStartsAt === 'string'
-    ? Date.parse(payload.observedStartsAt)
-    : Number.NaN
-  const observedEndsAt = typeof payload.observedEndsAt === 'string'
-    ? Date.parse(payload.observedEndsAt)
-    : Number.NaN
-  const itemStartsAt = item.startsAt ? Date.parse(item.startsAt) : Number.NaN
-  const itemEndsAt = item.endsAt ? Date.parse(item.endsAt) : Number.NaN
-  if ([observedStartsAt, observedEndsAt, itemStartsAt, itemEndsAt].some(Number.isNaN)) {
-    return false
-  }
-  return observedStartsAt < itemEndsAt && itemStartsAt < observedEndsAt
-}
-
-function personalCycleMatchesBaselineWindow(
+function personalProgressMatchesWindow(
   item: NormalizedSyncItem,
   baseline: ChecklistItem,
   reference: Date
 ): boolean {
-  if (item.category !== 'endgame') return true
+  if (item.category !== 'endgame' && item.category !== 'limited_event') return true
   const observedStart = item.startsAt ? Date.parse(item.startsAt) : Number.NaN
   const observedEnd = item.endsAt ? Date.parse(item.endsAt) : Number.NaN
   const baselineStart = baseline.startsAt ? Date.parse(baseline.startsAt) : Number.NaN
   const baselineEnd = baseline.endsAt ? Date.parse(baseline.endsAt) : Number.NaN
 
-  // An undated cached response cannot complete a period that has not opened.
-  if (!Number.isNaN(baselineStart) && baselineStart > reference.getTime()) return false
-
-  // Official and predicted period keys use different namespaces, so compare
-  // their absolute windows. Partial providers may omit one or both boundaries;
-  // reject only when the available timestamps prove the periods are disjoint.
-  if (!Number.isNaN(observedEnd) && observedEnd <= reference.getTime() &&
-    !Number.isNaN(baselineEnd) && baselineEnd > reference.getTime()) {
-    return false
-  }
-  if (!Number.isNaN(observedEnd) && !Number.isNaN(baselineStart) && observedEnd <= baselineStart) {
-    return false
-  }
-  if (!Number.isNaN(observedStart) && !Number.isNaN(baselineEnd) && observedStart >= baselineEnd) {
-    return false
-  }
-  return true
+  // Even a previously bound id may be reused for a later edition. Missing
+  // endpoints are unknown, but either pair alone can prove non-overlap.
+  if (observedEnd <= baselineStart || observedStart >= baselineEnd) return false
+  if (item.category === 'limited_event') return true
+  const now = reference.getTime()
+  return !(baselineStart > now || (observedEnd <= now && baselineEnd > now))
 }
 
 function normalizeSourceTitle(value: string): string {
@@ -457,20 +428,16 @@ export class AppDatabase {
     `).all() as Array<{ gameId: GameId; startsAt: string; endsAt: string }>
 
     return this.listGames().map((game) => {
-      const currentWindow = rows
-        .filter((row) => {
-          if (row.gameId !== game.id) return false
-          const startsAt = Date.parse(row.startsAt)
-          const endsAt = Date.parse(row.endsAt)
-          return Number.isFinite(startsAt) && Number.isFinite(endsAt) &&
-            startsAt <= referenceTime && referenceTime < endsAt
-        })
-        .sort((left, right) => Date.parse(right.startsAt) - Date.parse(left.startsAt))[0]
-
-      return {
-        gameId: game.id,
-        endsAt: currentWindow?.endsAt ?? null
+      // game_id is the primary key. During a published maintenance gap
+      // the renderer needs the start boundary to wake the hidden countdown.
+      const row = rows.find(candidate => candidate.gameId === game.id)
+      if (row && Date.parse(row.endsAt) > referenceTime && Date.parse(row.startsAt) < Date.parse(row.endsAt)) {
+        if (Date.parse(row.startsAt) > referenceTime) {
+          return { gameId: game.id, endsAt: null, nextStartsAt: row.startsAt }
+        }
+        return { gameId: game.id, endsAt: row.endsAt }
       }
+      return { gameId: game.id, endsAt: null }
     })
   }
 
@@ -501,18 +468,24 @@ export class AppDatabase {
 
   rolloverExpiredVersionWindows(reference = new Date()): number {
     let changed = 0
+    const now = reference.getTime()
     for (const game of DEFAULT_GAMES) {
       const records = this.listPublishedSchedules(game.id)
       const current = this.database.prepare(`SELECT starts_at AS startsAt, ends_at AS endsAt, confidence
         FROM game_version_windows WHERE game_id = ?`).get(game.id) as { startsAt: string; endsAt: string; confidence: number } | undefined
-      const exception = records.find((record) => record.kind === 'version_window' && Date.parse(record.endsAt) > reference.getTime() && (
-        (Date.parse(record.startsAt) <= reference.getTime()) ||
-        (current && Date.parse(current.endsAt) <= reference.getTime() && Date.parse(record.nominalStartsAt) === Date.parse(current.endsAt)) ||
-        (current && Date.parse(record.nominalStartsAt) === Date.parse(current.startsAt))
-      ))
-      if (exception?.kind === 'version_window') {
-        const before = this.database.prepare('SELECT starts_at, ends_at FROM game_version_windows WHERE game_id = ?').get(game.id)
-        if (before?.starts_at !== exception.startsAt || before?.ends_at !== exception.endsAt) {
+      const windows = records.filter(record => record.kind === 'version_window')
+      const start = Date.parse(current?.startsAt ?? '')
+      const end = Date.parse(current?.endsAt ?? '')
+      // If the app missed an entire exception, resume the cadence at its
+      // actual end, just as if the app had been running throughout it.
+      const exception = windows.find(record => Date.parse(record.startsAt) <= now && now < Date.parse(record.endsAt))
+        ?? windows.find(record => Date.parse(record.startsAt) > now && (
+          Date.parse(record.nominalStartsAt) === start || (end <= now && Date.parse(record.nominalStartsAt) === end)))
+        ?? windows.filter(record => Date.parse(record.endsAt) <= now && (
+          Date.parse(record.nominalStartsAt) === start || Date.parse(record.nominalStartsAt) >= end))
+          .sort((a, b) => Date.parse(b.endsAt) - Date.parse(a.endsAt))[0]
+      if (exception) {
+        if (current?.startsAt !== exception.startsAt || current?.endsAt !== exception.endsAt) {
           this.upsertVersionWindow(game.id, exception, reference.toISOString())
           changed++
         }
@@ -1538,16 +1511,12 @@ export class AppDatabase {
       }
     }
     const matchCandidatesById = new Map(job.matchCandidates.map((item) => [item.itemId, item]))
-    const byKey = this.database.prepare(`SELECT category FROM checklist_items
-      WHERE game_id = ? AND source = 'public_schedule' AND remote_key = ?`)
     items = items.map(({ matchItemId, sourceObservationId: _sourceObservationId, ...item }) => {
       const matched = matchItemId ? matchCandidatesById.get(matchItemId) : null
       if (matchItemId && (!matched?.remoteKey || matched.category !== item.category)) {
         throw new Error('Codex 指定的公开资料匹配项不存在或不属于当前版块')
       }
       const remoteKey = matched?.remoteKey ?? item.remoteKey.trim()
-      const existing = byKey.get(job.gameId, remoteKey)
-      if (existing && existing.category !== item.category) throw new Error('公开资料的稳定标识已属于其他版块')
       return { ...item, remoteKey }
     })
     const archiveIds = new Set<string>()
@@ -2788,6 +2757,7 @@ export class AppDatabase {
   private findBaselineItemForPersonalProgress(
     gameId: GameId,
     item: NormalizedSyncItem,
+    reference = new Date(),
     context = this.createPersonalMatchContext(gameId)
   ): ChecklistItem | null {
     const identity = item.sourceIdentity
@@ -2829,13 +2799,7 @@ export class AppDatabase {
     if (item.category === 'limited_event') {
       const matches = context.items.filter((candidate) => candidate.category === item.category &&
         eventTitlesEquivalent(candidate.title, item.title) &&
-        (
-          !item.startsAt || !item.endsAt || !candidate.startsAt || !candidate.endsAt ||
-          itemTimeWindowOverlapsPayload(candidate, {
-            observedStartsAt: item.startsAt,
-            observedEndsAt: item.endsAt
-          })
-        )
+        personalProgressMatchesWindow(item, candidate, reference)
       )
       return matches.length === 1 ? matches[0] : null
     }
@@ -2904,9 +2868,9 @@ export class AppDatabase {
       const matchedBaselineIds = new Set<string>()
       const matchContext = this.createPersonalMatchContext(gameId)
       for (const item of items) {
-        const baseline = this.findBaselineItemForPersonalProgress(gameId, item, matchContext)
+        const baseline = this.findBaselineItemForPersonalProgress(gameId, item, reference, matchContext)
         if (!baseline?.remoteKey || baseline.category !== item.category ||
-          !personalCycleMatchesBaselineWindow(item, baseline, reference)) {
+          !personalProgressMatchesWindow(item, baseline, reference)) {
           result.preserved += 1
           result.progress.unmatched += 1
           continue
@@ -3402,7 +3366,9 @@ export class AppDatabase {
             this.database.prepare('DELETE FROM personal_progress WHERE item_id = ?').run(previous.id)
           }
         }
-        this.restorePublicCycleCompletionFromHistory(gameId, [item], syncedAt)
+        if (identity && item.category === 'endgame') {
+          this.restorePublicCycleCompletionFromHistory(identity.id, item, syncedAt)
+        }
         this.recordPublicCatalogItemState(gameId, remoteKey,
           fillsMissingCycle && catalogState ? catalogState.verifiedAt : syncedAt)
         if (item.category === 'limited_event' && item.deadlineReview) {
@@ -3595,9 +3561,9 @@ export class AppDatabase {
       }
       seenModes.add(item.modeKey)
       const definition = findCycleMode(gameId, item)
-      if (definition && item.remoteKey !== definition.remoteKey) {
+      if (definition && (item.remoteKey !== definition.remoteKey || item.modeKey !== definition.modeKey)) {
         throw new Error(
-          `周期挑战“${definition.title}”必须使用稳定标识 ${definition.remoteKey}，不能按期次新建卡片`
+          `周期挑战“${definition.title}”必须使用稳定标识 ${definition.remoteKey} 和模式 ${definition.modeKey}，不能按期次新建卡片`
         )
       }
     }
@@ -3610,8 +3576,8 @@ export class AppDatabase {
     identityPolicy: 'heuristic' | 'remote-key-only'
   ): { id: string; archived: number; source: ChecklistSource } | undefined {
     if (identityPolicy === 'remote-key-only') {
-      return this.database.prepare(`
-        SELECT id, archived, source
+      const existing = this.database.prepare(`
+        SELECT id, archived, source, category, mode_key AS modeKey
         FROM checklist_items
         WHERE game_id = ?
           AND source = 'public_schedule'
@@ -3622,7 +3588,14 @@ export class AppDatabase {
         id: string
         archived: number
         source: ChecklistSource
+        category: ChecklistCategory
+        modeKey: string | null
       } | undefined
+      if (existing && existing.category !== item.category) throw new Error('公开资料的稳定标识已属于其他版块')
+      if (existing?.modeKey && item.category === 'endgame' && existing.modeKey !== item.modeKey) {
+        throw new Error('周期挑战的稳定标识已属于其他模式')
+      }
+      return existing
     }
 
     if (item.category === 'exploration') {
@@ -3833,63 +3806,31 @@ export class AppDatabase {
   }
 
   private restorePublicCycleCompletionFromHistory(
-    gameId: GameId,
-    items: NormalizedSyncItem[],
+    itemId: string,
+    item: NormalizedSyncItem,
     reference: string
   ): void {
-    const candidates = items.filter((item) =>
-      item.category === 'endgame' && item.modeKey && item.startsAt && item.endsAt
-    )
-    if (candidates.length === 0) return
-    const findHistory = this.database.prepare(`
-      SELECT id, completed, manual_completion_locked AS manualCompletionLocked,
-        completed_at AS completedAt
+    if (!item.modeKey || !item.startsAt || !item.endsAt) return
+    // A corrected end may reopen the same period. History has no account
+    // owner, so it can only prove a local manual check. An overlap alone
+    // cannot identify a period when the next one opened early.
+    const history = this.database.prepare(`
+      SELECT id, completed_at AS completedAt
       FROM cycle_period_history
-      WHERE game_id = ? AND source = 'public_schedule' AND mode_key = ?
-        AND restored_at IS NULL
-        AND (
-          period_key = ? OR (
-            starts_at IS NOT NULL AND ends_at IS NOT NULL
-            AND julianday(starts_at) < julianday(?)
-            AND julianday(ends_at) > julianday(?)
-          )
-        )
+      WHERE item_id = ? AND source = 'public_schedule' AND mode_key = ?
+        AND restored_at IS NULL AND completed = 1 AND manual_completion_locked = 1
+        AND (period_key = ? OR julianday(starts_at) = julianday(?))
       ORDER BY archived_at DESC
       LIMIT 1
-    `)
-    const restore = this.database.prepare(`
+    `).get(itemId, item.modeKey, item.periodKey ?? null, item.startsAt) as
+      { id: string; completedAt: string | null } | undefined
+    if (!history) return
+    this.database.prepare(`
       UPDATE checklist_items
-      SET completed = ?, manual_completion_locked = ?, completed_at = ?, updated_at = ?
-      WHERE game_id = ? AND source = 'public_schedule' AND mode_key = ?
-        AND category = 'endgame' AND archived = 0
-    `)
-    const markRestored = this.database.prepare(
-      'UPDATE cycle_period_history SET restored_at = ? WHERE id = ?'
-    )
-    for (const item of candidates) {
-      const history = findHistory.get(
-        gameId,
-        item.modeKey!,
-        item.periodKey ?? null,
-        item.endsAt!,
-        item.startsAt!
-      ) as {
-        id: string
-        completed: number
-        manualCompletionLocked: number
-        completedAt: string | null
-      } | undefined
-      if (!history) continue
-      restore.run(
-        history.completed,
-        history.manualCompletionLocked,
-        history.completedAt,
-        reference,
-        gameId,
-        item.modeKey!
-      )
-      markRestored.run(reference, history.id)
-    }
+      SET completed = 1, manual_completion_locked = 1, completed_at = ?, updated_at = ?
+      WHERE id = ? AND archived = 0 AND completed = 0
+    `).run(history.completedAt, reference, itemId)
+    this.database.prepare('UPDATE cycle_period_history SET restored_at = ? WHERE id = ?').run(reference, history.id)
   }
 
   private validateVersionWindow(
@@ -4809,6 +4750,12 @@ export class AppDatabase {
         AND checklist.source_snapshot_id IS NOT NULL
         AND checklist.starts_at IS NOT NULL
         AND checklist.ends_at IS NOT NULL
+        -- Repair legacy projections only. A later, unmatched observation
+        -- cannot disprove a validated snapshot for this exact period.
+        AND NOT EXISTS (
+          SELECT 1 FROM personal_progress p WHERE p.item_id = checklist.id
+            AND p.period_key IS checklist.period_key AND p.snapshot_id = checklist.source_snapshot_id
+        )
         AND EXISTS (
           SELECT 1
           FROM schedule_observations observation

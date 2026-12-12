@@ -652,7 +652,6 @@ button.item-main { cursor: pointer; }
   background: var(--color-neutral-background-3);
 }
 .editor-modal input:not(.toggle-switch-input):hover { border-color: var(--color-info-muted); }
-.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .modal-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 24px; }
 .modal-actions-right, .recycle-header-actions, .credential-actions, .data-location-actions, .software-update-actions, .login-actions { display: flex; align-items: center; gap: 8px; }
 .modal-actions-right { margin-left: auto; }
@@ -831,9 +830,13 @@ button.item-main { cursor: pointer; }
 .qr-login-result.expired { border-color: var(--color-warning); color: var(--color-warning); }
 .kuro-credential-modal { width: min(560px, 100%); }
 .kuro-credential-form { display: grid; gap: 12px; }
-.kuro-credential-form label { display: grid; gap: 6px; color: var(--color-neutral-foreground-3); font-size: 12px; }
-.kuro-credential-form > button { justify-self: start; }
-.credential-import-message { margin: 0; color: var(--color-success); font-size: 12px; }
+.kuro-credential-form label { min-width: 0; margin: 0; }
+.kuro-credential-form input { font-size: 15px; }
+.kuro-credential-form input::placeholder { color: var(--color-neutral-foreground-4); }
+.credential-import-message, .login-error { margin: 0; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.credential-import-message { color: var(--color-neutral-foreground-3); }
+.login-error { color: var(--color-danger); }
+.login-back { margin-right: auto; }
 .login-actions { justify-content: flex-end; margin-top: 22px; }
 
 @media (max-width: 900px) {

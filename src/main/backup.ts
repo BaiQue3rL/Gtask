@@ -1,5 +1,4 @@
 import {
-  copyFileSync,
   existsSync,
   mkdirSync,
   readdirSync,
@@ -23,30 +22,31 @@ function localDateKey(reference: Date): string {
   return `${year}-${month}-${day}`
 }
 
-function verifyBackupIntegrity(databasePath: string): void {
+function openBackup(databasePath: string) {
   const walPath = `${databasePath}-wal`
   const shmPath = `${databasePath}-shm`
   const walExisted = existsSync(walPath)
   const shmExisted = existsSync(shmPath)
-  const backupDatabase = new DatabaseSync(databasePath, { readOnly: true })
-  try {
-    const row = backupDatabase.prepare('PRAGMA quick_check').get() as Record<string, unknown>
-    if (Object.values(row)[0] !== 'ok') throw new Error('SQLite 备份完整性检查失败')
-  } finally {
-    backupDatabase.close()
-    if (!walExisted) rmSync(walPath, { force: true })
-    if (!shmExisted) rmSync(shmPath, { force: true })
+  const database = new DatabaseSync(databasePath, { readOnly: true })
+  return {
+    database,
+    close() {
+      database.close()
+      // A read-only connection can leave empty SQLite sidecars. Never
+      // discard a pre-existing journal or one another connection has filled.
+      if (walExisted || shmExisted || (existsSync(walPath) && statSync(walPath).size > 0)) return
+      rmSync(walPath, { force: true })
+      rmSync(shmPath, { force: true })
+    }
   }
 }
 
-function verifyRestorableDatabase(databasePath: string): void {
-  verifyBackupIntegrity(databasePath)
-  const walPath = `${databasePath}-wal`
-  const shmPath = `${databasePath}-shm`
-  const walExisted = existsSync(walPath)
-  const shmExisted = existsSync(shmPath)
-  const candidate = new DatabaseSync(databasePath, { readOnly: true })
+function verifyBackupIntegrity(databasePath: string, forRestore = false): void {
+  const { database: candidate, close } = openBackup(databasePath)
   try {
+    const row = candidate.prepare('PRAGMA quick_check').get() as Record<string, unknown>
+    if (Object.values(row)[0] !== 'ok') throw new Error('备份文件不完整，请选择其他备份')
+    if (!forRestore) return
     const requiredTables = ['schema_migrations', 'games', 'checklist_items', 'sync_states']
     const rows = candidate
       .prepare("SELECT name FROM sqlite_master WHERE type = 'table'")
@@ -65,10 +65,11 @@ function verifyRestorableDatabase(databasePath: string): void {
     if (version > CURRENT_SCHEMA_VERSION) {
       throw new Error(`所选备份来自更高版本（v${version}），当前应用无法恢复`)
     }
+    if (candidate.prepare('PRAGMA foreign_key_check').get()) {
+      throw new Error('备份中的数据关联不完整，请选择其他备份')
+    }
   } finally {
-    candidate.close()
-    if (!walExisted) rmSync(walPath, { force: true })
-    if (!shmExisted) rmSync(shmPath, { force: true })
+    close()
   }
 }
 
@@ -136,7 +137,7 @@ export async function createPreMigrationBackup(
   // Recover the original before SQLite can create a new empty database.
   const interrupted = `${databasePath}.restore.rollback`
   if (!existsSync(databasePath) && existsSync(interrupted)) {
-    verifyRestorableDatabase(interrupted)
+    verifyBackupIntegrity(interrupted, true)
     renameSync(interrupted, databasePath)
   }
   if (!existsSync(databasePath)) return null
@@ -240,25 +241,21 @@ export async function restoreBackup(
   if (dirname(sourcePath) !== resolvedDirectory || !existsSync(sourcePath)) {
     throw new Error('找不到指定的备份文件')
   }
-  verifyRestorableDatabase(sourcePath)
-
   const resolvedDatabasePath = resolve(databasePath)
   const temporaryDatabasePath = `${resolvedDatabasePath}.restore.tmp`
   rmSync(temporaryDatabasePath, { force: true })
   rmSync(`${temporaryDatabasePath}-wal`, { force: true })
   rmSync(`${temporaryDatabasePath}-shm`, { force: true })
-  copyFileSync(sourcePath, temporaryDatabasePath)
-
   try {
-    verifyRestorableDatabase(temporaryDatabasePath)
-  } catch (error) {
-    rmSync(temporaryDatabasePath, { force: true })
-    rmSync(`${temporaryDatabasePath}-wal`, { force: true })
-    rmSync(`${temporaryDatabasePath}-shm`, { force: true })
-    throw error
-  }
+    // Stage the same committed view that SQLite reads, including WAL pages.
+    const source = openBackup(sourcePath)
+    try {
+      await backup(source.database, temporaryDatabasePath)
+    } finally {
+      source.close()
+    }
+    verifyBackupIntegrity(temporaryDatabasePath, true)
 
-  try {
     const safetyBackupPath = await createPreRestoreBackup(database, resolvedDirectory, reference)
     database.close()
     if (existsSync(`${resolvedDatabasePath}-wal`) || existsSync(`${resolvedDatabasePath}-shm`)) {

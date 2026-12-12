@@ -1,3 +1,6 @@
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import type { DatabaseSync } from 'node:sqlite'
 import { AppDatabase } from '../src/main/database'
@@ -26,6 +29,46 @@ describe('personal observations and public transactions', () => {
     db.registerAiScheduleAgent('reviewer', '测试', now)
   })
   afterEach(() => db.close())
+
+  it('cannot reuse a bound activity id to overwrite progress from a disjoint window', () => {
+    db.mergeSyncedItems('genshin', 'public_schedule', [event], now.toISOString())
+    const observation = { ...event, remoteKey: 'provider:1', completed: true,
+      sourceIdentity: { provider: 'test', endpoint: 'events', externalId: '1' } }
+    const scope = 'test:' + 'a'.repeat(64)
+    db.replacePersonalSnapshot('genshin', 'events', scope, [observation], 'test', now)
+    for (const window of [{ startsAt: event.endsAt, endsAt: null }, { startsAt: null, endsAt: event.startsAt }]) {
+      const receipt = db.replacePersonalSnapshot('genshin', 'events', scope,
+        [{ ...observation, ...window, completed: false }], 'test', later)
+      expect(receipt.progress.unmatched).toBe(1)
+      expect(db.listChecklistItems('genshin', { category: 'limited_event' })[0]).toMatchObject({
+        completed: true, startsAt: event.startsAt, endsAt: event.endsAt
+      })
+    }
+  })
+
+  it('keeps verified cycle progress across restart after a provider returns an old period', () => {
+    const root = mkdtempSync(join(tmpdir(), 'gtask-cycle-proof-'))
+    const path = join(root, 'test.sqlite')
+    const options = { seedBundledBaselines: false }
+    let local = new AppDatabase(path, options)
+    try {
+      const cycle = { category: 'endgame', remoteKey: 'endgame:test', title: '本期挑战', modeKey: 'test',
+        periodKey: 'current', startsAt: event.startsAt, endsAt: event.endsAt } as const
+      local.mergeSyncedItems('genshin', 'public_schedule', [cycle], now.toISOString())
+      const sourceIdentity = { provider: 'miyoushe', endpoint: 'cycles', externalId: '1' } as const
+      const scope = 'test:' + 'b'.repeat(64)
+      local.replacePersonalSnapshot('genshin', 'cycles', scope, [{ ...cycle, sourceIdentity, completed: true }], 'test', now)
+      const stale = { ...cycle, startsAt: '2026-12-01T00:00:00Z', endsAt: event.startsAt, periodKey: 'previous' }
+      const result = local.replacePersonalSnapshot('genshin', 'cycles', scope,
+        [{ ...stale, sourceIdentity, completed: false }], 'test', later, context, true,
+        [{ ...stale, target: 'cycles', provider: 'miyoushe', endpoint: 'cycles' }])
+      expect(result.progress.unmatched).toBe(1)
+      expect(local.listChecklistItems('genshin')[0].completed).toBe(true)
+      local.close()
+      local = new AppDatabase(path, options)
+      expect(local.listChecklistItems('genshin')[0].completed).toBe(true)
+    } finally { local.close(); rmSync(root, { recursive: true, force: true }) }
+  })
 
   it('restores per-account observations and ignores omissions within the same account', () => {
     sync('a', 100)

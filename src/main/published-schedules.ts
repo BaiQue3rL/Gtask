@@ -68,30 +68,47 @@ export function resolvePublishedCycle(
     record.kind === 'cycle_window' && record.remoteKey === item.remoteKey
   )
   // An exception for the current identity can correct its boundary without a reset.
-  const currentException = exceptions.find((record) => Date.parse(record.endsAt) > now &&
-    (record.periodKey === item.periodKey || Date.parse(record.nominalStartsAt) === Date.parse(item.startsAt ?? '')))
-  if (currentException) return { ...currentException, definition, calibration: true }
+  const start = Date.parse(item.startsAt ?? '')
+  const oldEnd = Date.parse(item.endsAt ?? '')
+  const currentException = exceptions.find((record) =>
+    record.periodKey === item.periodKey || Date.parse(record.nominalStartsAt) === start)
+  if (currentException && Date.parse(currentException.endsAt) > now) {
+    return { ...currentException, definition, calibration: true }
+  }
+  // A later nominal period can open before the previous predicted end.
+  // Its actual published start is the reset boundary, even for an explicit old key.
+  const active = exceptions.find(record => Date.parse(record.startsAt) <= now && Date.parse(record.endsAt) > now)
+  if (active && Date.parse(active.nominalStartsAt) >= oldEnd) {
+    return { ...active, definition, calibration: false }
+  }
   // Historical seeds can predict a still-open but obsolete interval before
   // the bundled publication is read. Only re-evaluate machine predictions.
-  const oldEnd = Date.parse(item.endsAt ?? '')
-  const unexpired = oldEnd > now
+  const unexpired = !currentException && oldEnd > now
   if (unexpired && (!rule || !item.periodKey?.startsWith(`predicted:${gameId}:${definition.modeKey}:`))) return null
   let window = predictCycleWindow(definition, reference, undefined, versionWindow)
   if (!window || Date.parse(window.endsAt) <= now) return null
-  const nextRule = rules.find((record) => Date.parse(record.effectiveFrom) > now && Date.parse(record.effectiveFrom) <= Date.parse(window!.startsAt))
-  if (nextRule) {
-    rule = nextRule
-    definition = { gameId, modeKey: rule.modeKey, remoteKey: rule.remoteKey, title: rule.title, aliases: [], prediction: rule.policy }
-    window = predictCycleWindow(definition, new Date(rule.effectiveFrom), undefined, versionWindow)
-    if (!window) return null
+  // A shortened exception replaces the entire nominal slot. Advance from
+  // the original rule's end or the same slot would reopen in the gap.
+  let appliedThrough = now
+  for (let remaining = exceptions.length + rules.length; remaining > 0; remaining--) {
+    const nominal = Date.parse(window.startsAt)
+    const skipped = !active && exceptions.some(record =>
+      Date.parse(record.nominalStartsAt) === nominal && Date.parse(record.endsAt) <= now)
+    const boundary = skipped ? Date.parse(window.endsAt) : nominal
+    const nextRule = rules.find(record => Date.parse(record.effectiveFrom) > appliedThrough && Date.parse(record.effectiveFrom) <= boundary)
+    if (!nextRule && !skipped) break
+    const cursor = nextRule ? Date.parse(nextRule.effectiveFrom) : boundary
+    if (nextRule) {
+      rule = nextRule
+      definition = { gameId, modeKey: rule.modeKey, remoteKey: rule.remoteKey, title: rule.title, aliases: [], prediction: rule.policy }
+    }
+    appliedThrough = cursor
+    window = predictCycleWindow(definition, new Date(cursor), undefined, versionWindow)
+    if (!window || Date.parse(window.endsAt) <= cursor) return null
   }
-  // A published extension may still be active after its nominal interval ended.
-  const exception = exceptions.find((record) => Date.parse(record.endsAt) > now && (
-    Date.parse(record.nominalStartsAt) === Date.parse(window.startsAt) ||
-    (Date.parse(record.nominalStartsAt) <= now && Date.parse(record.startsAt) <= now)
-  ))
+  const nominal = Date.parse(window.startsAt)
+  const exception = active ?? exceptions.find(record => Date.parse(record.endsAt) > now && Date.parse(record.nominalStartsAt) === nominal)
   const resolved = exception ?? { ...window, periodKey: `predicted:${gameId}:${definition.modeKey}:${window.startsAt}`, sourceUrl: rule?.sourceUrl ?? null }
-  const start = Date.parse(item.startsAt ?? '')
   // A clock rollback must not rewind a later period. A changed anchor
   // within the same live interval corrects the dates without clearing it.
   if (unexpired && Date.parse(resolved.endsAt) <= start) return null
