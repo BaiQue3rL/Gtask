@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 const app = readFileSync(new URL('../src/renderer/src/App.vue', import.meta.url), 'utf8')
+const row = readFileSync(new URL('../src/renderer/src/ChecklistEntry.vue', import.meta.url), 'utf8')
 const styles = readFileSync(new URL('../src/renderer/src/styles.css', import.meta.url), 'utf8')
 const main = readFileSync(new URL('../src/main/index.ts', import.meta.url), 'utf8')
 
@@ -20,7 +21,8 @@ describe('product copy and built-in section boundaries', () => {
   })
 
   it('offers direct progress sync, direct login, and startup preferences', () => {
-    expect(app).toContain('<span>同步进度</span>')
+    expect(app).toContain('>同步进度</span>')
+    expect(app).toContain('>重试</span>')
     expect(app).toContain('同步进度需要登录')
     expect(app).toContain('启动后自动同步')
     expect(app).toContain('saveAutoSyncPreference')
@@ -34,15 +36,15 @@ describe('product copy and built-in section boundaries', () => {
 
   it('only exposes creation and editing for the custom section', () => {
     expect(app).toContain('v-if="panel.allowCreate === true"')
-    expect(app).toContain("v-if=\"panel.section === 'custom'\"")
-    expect(app).toContain("if (section === 'custom') openEdit(item)")
+    expect(row).toContain("v-if=\"section === 'custom'\"")
+    expect(row).toContain("if (props.section === 'custom') emit('edit', item.value)")
     expect(app).toContain("if (item.category !== 'custom' || item.source !== 'manual') return")
   })
 
   it('uses compact grouped list rows without category or source chips', () => {
-    expect(app).toContain('class="item-identity"')
-    expect(app).not.toContain('class="item-details"')
-    expect(app).not.toContain('class="source-detail"')
+    expect(row).toContain('class="item-identity"')
+    expect(row).not.toContain('class="item-details"')
+    expect(row).not.toContain('class="source-detail"')
     expect(styles).toContain('min-height: 48px')
     expect(styles).toContain('.checklist-row + .checklist-row')
     expect(styles).toContain('.activity-tag {')
@@ -73,7 +75,8 @@ describe('product copy and built-in section boundaries', () => {
     expect(app).not.toContain('class="dev-footer"')
     expect(styles).toContain('grid-template-columns: 18px minmax(0, 1fr)')
     expect(styles).not.toMatch(/\.incomplete-filter-label \{\s*display: none/)
-    expect(styles).toMatch(/@media \(max-width: 620px\)[\s\S]*?\.app-shell \{ grid-template-columns: 72px minmax\(0, 1fr\)/)
+    expect(styles).toMatch(/@media \(max-width: 688px\)[\s\S]*?\.app-shell \{ grid-template-columns: 72px minmax\(0, 1fr\)/)
+    expect(styles).toContain('@container workspace')
   })
 
   it('does not render the unused checklist summary board', () => {
@@ -101,8 +104,8 @@ describe('product copy and built-in section boundaries', () => {
 
   it('aligns settings actions to a shared right-side column', () => {
     expect(styles).toMatch(/\.credential-actions, \.data-location-actions, \.software-update-actions \{[^}]*width: 190px[^}]*flex: 0 0 190px/)
-    expect(styles).toMatch(/\.backup-row \{[^}]*grid-template-columns: minmax\(0, 1fr\) auto 190px/)
-    expect(styles).toMatch(/\.backup-row button \{[^}]*width: 91px[^}]*margin-right: -8px[^}]*justify-self: end/)
+    expect(styles).toMatch(/\.backup-row \{[^}]*grid-template-columns: minmax\(0, 1fr\) auto auto/)
+    expect(styles).toMatch(/\.backup-row button \{[^}]*min-width: 68px[^}]*justify-self: end/)
     expect(styles).toMatch(/\.backup-list \{[^}]*scrollbar-gutter: stable/)
     expect(styles).toMatch(/\.data-location > span \{[^}]*width: 100%[^}]*min-width: 0[^}]*text-overflow: ellipsis/)
     expect(styles).toMatch(/@media \(max-width: 620px\)[\s\S]*?\.credential-actions, \.data-location-actions \{[^}]*align-self: flex-end[^}]*flex: 0 0 auto/)
@@ -162,7 +165,8 @@ describe('product copy and built-in section boundaries', () => {
     expect(app).toContain("title: '清空回收站'")
     expect(app).toContain("title: '删除已完成事项'")
     expect(app).not.toContain('window.confirm(`确定删除“${sectionTitle}')
-    expect(styles).toContain('.confirmation-backdrop')
+    expect(styles).toContain('.modal-backdrop::backdrop')
+    expect(app).toContain('role="alertdialog"')
     expect(styles).toContain('.confirmation-danger-button')
     expect(main).not.toContain("title: '清空回收站'")
   })

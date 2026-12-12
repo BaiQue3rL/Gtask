@@ -143,6 +143,8 @@ export interface SyncAdapterOutput {
    * It must never contain a raw UID, role id, Cookie or token.
    */
   accountScope?: string
+  /** Previous account-only digest, supplied only for a unique role during upgrade. */
+  previousAccountScope?: string
   message: string
 }
 
@@ -156,7 +158,13 @@ export interface SyncAdapterProgress {
 
 export type SyncProgressReporter = (progress: SyncAdapterProgress) => void
 
+export interface PersonalRole {
+  digest: string
+  onlyRole: boolean
+}
+
 export interface SyncAdapter {
+  readonly personalRole?: PersonalRole
   sync: (
     gameId: GameId,
     target?: SyncTarget,

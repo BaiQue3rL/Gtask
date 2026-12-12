@@ -20,6 +20,25 @@ const geetest = {
 const resolveIosDevCode = async (): Promise<string> => '203.0.113.8, KuroGameBox/Test'
 
 describe('KuroCommunityLoginService', () => {
+  it.each(['取消', '过期', '关闭服务'])('角色验证期间%s不会交付迟到的登录结果', async action => {
+    const fetcher = vi.fn<typeof fetch>()
+      .mockResolvedValueOnce(response({ code: 200 }))
+      .mockResolvedValueOnce(response({ code: 200, data: { token: 'test-token' } }))
+    const credentialService = {
+      listRoles: async () => [{ roleId: '123', roleName: '漂泊者', serverId: 'test' }],
+      validateCredential: async (value: unknown) => value
+    } as unknown as KuroCommunityCredentialService
+    let now = 0
+    const service = new KuroCommunityLoginService(credentialService, fetcher, () => now, resolveIosDevCode)
+    const { sessionId } = await service.sendSms('13800138000', geetest)
+    await service.complete(sessionId, '123456')
+    const pending = service.finish(sessionId, '123', 'test')
+    if (action === '取消') service.cancel(sessionId)
+    else if (action === '过期') now += 300_000
+    else service.dispose()
+    await expect(pending).rejects.toThrow(/已结束|超时|已关闭/)
+  })
+
   it('自动生成 DID 并用同一设备标识完成短信登录', async () => {
     const fetcher = vi.fn<typeof fetch>()
       .mockResolvedValueOnce(response({ code: 200, success: true }))

@@ -19,6 +19,7 @@ import {
 } from './personal-snapshot'
 
 export interface GenshinBattleChronicleClient {
+  readonly personalRole?: SyncAdapter['personalRole']
   getProfile: () => Promise<unknown>
   getSpiralAbyss: () => Promise<unknown>
   getImaginariumTheater: () => Promise<unknown>
@@ -28,6 +29,8 @@ export interface GenshinBattleChronicleClient {
 
 export class GenshinPersonalAdapter implements SyncAdapter {
   constructor(private readonly client: GenshinBattleChronicleClient) {}
+
+  get personalRole() { return this.client.personalRole }
 
   async sync(
     gameId: GameId,

@@ -64,6 +64,7 @@ export class KuroCommunityLoginService {
       'h5'
     )
 
+    if (this.disposed) throw new Error('库街区登录服务已关闭')
     const sessionId = randomUUID()
     const expiresAt = this.now() + SESSION_TTL_MS
     this.sessions.set(sessionId, {
@@ -83,6 +84,8 @@ export class KuroCommunityLoginService {
     if (this.disposed) throw new Error('库街区登录服务已关闭')
     const session = this.getSession(sessionId)
     const normalizedCode = normalizeCode(code)
+    const devCode = await this.resolveIosDevCode()
+    this.getSession(sessionId)
     const data = await this.request(
       '/user/sdkLogin',
       {
@@ -92,14 +95,16 @@ export class KuroCommunityLoginService {
       },
       session.did,
       'ios',
-      await this.resolveIosDevCode()
+      devCode
     )
     if (!isRecord(data) || typeof data.token !== 'string' || !data.token.trim()) {
       throw new Error('库街区登录成功，但没有拿到完整的登录信息，请重试')
     }
 
     const token = data.token.trim()
+    this.getSession(sessionId)
     const roles = await this.credentialService.listRoles(token, session.did)
+    this.getSession(sessionId)
     session.token = token
     session.roles = roles
     return {
@@ -131,6 +136,7 @@ export class KuroCommunityLoginService {
       serverId: role.serverId,
       roleName: role.roleName
     })
+    this.getSession(normalizedSessionId)
     this.sessions.delete(normalizedSessionId)
     return credential
   }
@@ -147,6 +153,7 @@ export class KuroCommunityLoginService {
   }
 
   private getSession(value: unknown): PendingLogin {
+    if (this.disposed) throw new Error('库街区登录服务已关闭')
     const sessionId = requiredSessionId(value)
     const session = this.sessions.get(sessionId)
     if (!session) throw new Error('这次库街区登录已结束，请重新登录')

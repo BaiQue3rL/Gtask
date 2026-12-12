@@ -14,6 +14,7 @@ import { scheduleObservationsFromItems } from './schedule-observations'
 import { personalEventsFromCandidates, withPersonalIdentity } from './personal-snapshot'
 
 export interface StarRailBattleChronicleClient {
+  readonly personalRole?: SyncAdapter['personalRole']
   getMemoryOfChaos: () => Promise<unknown>
   getPureFiction: () => Promise<unknown>
   getApocalypticShadow: () => Promise<unknown>
@@ -23,6 +24,8 @@ export interface StarRailBattleChronicleClient {
 
 export class StarRailPersonalAdapter implements SyncAdapter {
   constructor(private readonly client: StarRailBattleChronicleClient) {}
+
+  get personalRole() { return this.client.personalRole }
 
   async sync(
     gameId: GameId,

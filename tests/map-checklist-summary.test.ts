@@ -39,6 +39,7 @@ describe('map checklist progress through sync and catalog updates', () => {
       expect(rows()[1].displayProgressPercent).toBe(100)
       db.setChecklistCompletion(rows()[1].item.id, false)
       expect(rows()[0].mapSummary?.completed).toBe(0)
+      expect(rows()[1].item).toMatchObject({ progressPercent: 60, reportedProgressPercent: 60 })
       sync(1000)
       expect(filterIncompleteMapTreeRows(rows())).toEqual([])
       db.applyRemoteCatalogFeed(parseRemoteCatalogFeed({ schemaVersion: 1, revision: 'map-self-real-child',
@@ -128,8 +129,9 @@ describe('map checklist progress through sync and catalog updates', () => {
       expect(filterIncompleteMapTreeRows(rows())).toEqual([])
       const leaf = maps().find(item => item.remoteKey === 'map:child:12')!
       db.setChecklistCompletion(leaf.id, false)
-      expect(parent().mapSummary).toEqual({ completed: 12, total: 13, unknown: 0 })
-      expect(db.getChecklistItem(leaf.id)).toMatchObject({ completed: false, progressPercent: 0 })
+      // Unchecking a reported 100% does not prove that the provider reported 0%.
+      expect(parent().mapSummary).toEqual({ completed: 12, total: 13, unknown: 1 })
+      expect(db.getChecklistItem(leaf.id)).toMatchObject({ completed: false, progressPercent: 0, reportedProgressPercent: null })
     } finally { db.close(); rmSync(root, { recursive: true, force: true }) }
   })
 })

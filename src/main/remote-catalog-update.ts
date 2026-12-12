@@ -54,7 +54,7 @@ const cycleItemSchema = z.object({
   periodKey: z.string().trim().min(1).max(160),
   scheduleKind: z.enum(['fixed_window', 'remote_schedule']).optional(),
   resetRule: z.string().trim().min(1).max(200).optional(),
-  resetWeekday: z.number().int().min(0).max(6).optional(),
+  resetWeekday: z.number().int().min(1).max(7).optional(),
   timeZone: z.string().trim().min(1).max(100).optional()
 }).strict()
 
@@ -153,10 +153,10 @@ const gameUpdateSchema = z.object({
       }
       seenCycleModes.add(item.modeKey)
       const definition = findCycleMode(game.gameId, item)
-      if (definition && item.remoteKey !== definition.remoteKey) {
+      if (definition && (item.remoteKey !== definition.remoteKey || item.modeKey !== definition.modeKey)) {
         context.addIssue({
           code: 'custom',
-          message: `周期模式 ${item.modeKey} 必须使用稳定键 ${definition.remoteKey}`
+          message: `周期挑战必须使用稳定键 ${definition.remoteKey} 和模式 ${definition.modeKey}`
         })
       }
     }

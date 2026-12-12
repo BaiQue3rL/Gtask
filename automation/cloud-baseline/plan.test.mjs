@@ -52,6 +52,9 @@ test('a game publication preserves other games and shared scheduling configurati
     { gameId: 'genshin', upserts: [{ title: 'old' }] }, { gameId: 'star-rail', upserts: [] }] }
   const after = structuredClone(before), nextCatalog = structuredClone(catalog)
   after.periods[0].endsAt = at(28); nextCatalog.games[0].upserts[0].title = 'new'; nextCatalog.revision = 'new'
+  assert.throws(() => assertCloudGamePublication('genshin', before, after, catalog, nextCatalog), /publication time/)
+  nextCatalog.publishedAt = at(2)
+  assert.throws(() => assertCloudGamePublication('genshin', before, after, catalog, { ...nextCatalog, revision: 'old' }), /new revision/)
   assert.doesNotThrow(() => assertCloudGamePublication('genshin', before, after, catalog, nextCatalog))
   for (const mutate of [s => { s.activatedAt = at(2) }, s => { s.periods[1].endsAt = at(28) },
     s => { s.dateTriggers.push(dateTrigger({ gameId: 'star-rail', date: '2026-11-29' })) },
@@ -150,6 +153,19 @@ test('a follow-up closes against its original scope and a source gap retains a s
   after.followUps = [{ ...before.followUps[0], key: 'next-bulletin', remoteKeys: [], checkedAt: at(22), reviewAt: at(23) }]
   assert.doesNotThrow(check)
   assert.throws(() => verifyCloudResearchDelivery('genshin', before, after, []), /without covering/)
+})
+
+test('cycle follow-ups and catalog changes also require linked evidence', () => {
+  const before = eventGap()
+  before.followUps[0].targets = ['cycles']
+  const after = structuredClone(before)
+  after.followUps = []
+  assert.throws(() => verifyCloudResearchDelivery('genshin', before, after, []), /current research/)
+  const review = reviewReceipt()
+  review.checkedAt = at(22)
+  const receipt = [{ path: review.games[0].evidencePath, document: { announcementReview: review, catalogRevision: 'current' } }]
+  assert.throws(() => verifyCloudResearchDelivery('genshin', before, after, receipt, 'other'), /new revision/)
+  assert.doesNotThrow(() => verifyCloudResearchDelivery('genshin', before, after, receipt, 'current'))
 })
 
 test('follow-ups require a reason and scope and preserve the other game', () => {

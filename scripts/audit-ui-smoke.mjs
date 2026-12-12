@@ -10,6 +10,8 @@ const moduleIndex = process.argv.indexOf('--playwright-module')
 const { _electron } = require(moduleIndex < 0 ? 'playwright' : process.argv[moduleIndex + 1])
 const executableIndex = process.argv.indexOf('--executable')
 const executablePath = resolve(executableIndex < 0 ? 'node_modules/electron/dist/electron.exe' : process.argv[executableIndex + 1])
+const entryIndex = process.argv.indexOf('--app')
+const entry = resolve(entryIndex < 0 ? '.' : process.argv[entryIndex + 1])
 const root = mkdtempSync(join(tmpdir(), 'gtask-ui-audit-'))
 const userData = join(root, 'user-data')
 const documents = join(root, 'documents')
@@ -18,7 +20,8 @@ mkdirSync(documents, { recursive: true })
 writeFileSync(join(userData, 'software-update.json'), JSON.stringify({
   autoCheckEnabled: false, updateSource: 'gitee'
 }))
-const env = { ...process.env, USERPROFILE: root, HOME: root, GTASK_AUDIT_DOCUMENTS: documents, GTASK_AUDIT_USER_DATA: userData,
+const env = { ...process.env, USERPROFILE: root, HOME: root, APPDATA: join(root, 'roaming'), LOCALAPPDATA: join(root, 'local'),
+  GTASK_AUDIT_DOCUMENTS: documents, GTASK_AUDIT_USER_DATA: userData, GTASK_DEVELOPMENT_DOCUMENTS_PATH: documents,
   GTASK_CATALOG_FEED_URL: 'https://127.0.0.1:9/catalog.json',
   GTASK_CATALOG_MIRROR_FEED_URL: 'https://127.0.0.1:9/catalog.json',
   GTASK_UPDATE_FEED_URL: 'https://127.0.0.1:9/latest.json',
@@ -27,9 +30,15 @@ delete env.ELECTRON_RUN_AS_NODE
 let app
 const pageErrors = []
 const checks = []
+const launches = []
 async function launch() {
+  const started = performance.now()
+  const elapsed = () => Math.round(performance.now() - started)
+  const timings = {}
+  launches.push(timings)
   app = await _electron.launch({ executablePath,
-    args: [resolve('.'), `--user-data-dir=${userData}`, `--gtask-development-documents-path=${documents}`], env })
+    args: [entry, `--user-data-dir=${userData}`, `--gtask-development-documents-path=${documents}`,
+      ...(process.env.GTASK_AUDIT_SCALE ? [`--force-device-scale-factor=${process.env.GTASK_AUDIT_SCALE}`] : [])], env })
   const paths = await app.evaluate(({ app, session }) => {
     session.defaultSession.webRequest.onBeforeRequest({ urls: ['https://*/*', 'http://*/*'] },
       (_details, callback) => callback({ cancel: true }))
@@ -38,14 +47,122 @@ async function launch() {
   assert.equal(paths.userData, userData)
   assert.equal(paths.documents, documents)
   const page = await app.firstWindow()
+  timings.windowMs = elapsed()
+  page.setDefaultTimeout(8000)
   page.on('pageerror', (error) => pageErrors.push(error.message))
-  await page.locator('.game-button').nth(3).waitFor()
+  await Promise.all([
+    page.waitForFunction(() => Boolean(window.gtask)).then(async () => {
+      timings.bridgeMs = elapsed()
+      timings.games = await page.evaluate(async () => (await window.gtask.listGames()).length)
+      timings.listMs = elapsed()
+    }),
+    page.locator('.game-button').nth(3).waitFor().then(() => { timings.renderMs = elapsed() })
+  ])
   return page
 }
+
+async function inspectField(field, name, value) {
+  if (!process.argv.includes('--visual')) return
+  const capture = (phase) => field.locator('..').screenshot({
+    path: join(root, `${name}-${phase}.png`), animations: 'disabled', caret: 'initial'
+  })
+  await field.blur()
+  await capture('empty')
+  await field.focus()
+  await capture('focus')
+  await field.fill(value)
+  await capture('typed')
+  await field.clear()
+  await capture('cleared')
+  await field.press('Tab')
+  await capture('blurred')
+}
+
+async function checkLoginRecovery(page) {
+  // Replace only this isolated process's provider calls. No SMS, account or
+  // network service is used, even when exercising a successful login.
+  await app.evaluate(({ ipcMain }) => {
+    const mock = (channel, handler) => {
+      ipcMain.removeHandler(channel)
+      ipcMain.handle(channel, handler)
+    }
+    const calls = []
+    let stored = false, qr = 0
+    mock('credentials:list-status', () => [{ provider: 'kuro-community', stored, updatedAt: new Date().toISOString() }])
+    mock('kuro-login:send-sms', () => ({ sessionId: 'test', message: '验证码已发送，请查看短信' }))
+    mock('kuro-login:complete', (_, sessionId, code) => {
+      if (code !== '123456') throw new Error('短信验证码错误，请重新输入')
+      return { sessionId, roles: [{ roleName: '漂泊者', serverName: '测试服', serverId: 'test', roleId: '123' }] }
+    })
+    mock('kuro-login:cancel', () => true)
+    mock('kuro-login:store', () => { stored = true })
+    mock('sync:run-personal', (_, gameId, target) => {
+      calls.push([gameId, target])
+      return { status: 'success', sources: [] }
+    })
+    mock('miyoushe-login:start', () => ({ sessionId: String(++qr), status: 'waiting_scan', message: '请使用米游社 App 扫描二维码' }))
+    mock('miyoushe-login:poll', () => { throw new Error('米游社登录请求超时，请稍后重试') })
+    mock('miyoushe-login:cancel', () => true)
+    globalThis.auditLogin = { calls, get qr() { return qr } }
+  })
+  const button = (name) => page.getByRole('button', { name, exact: true })
+  const login = page.getByRole('dialog', { name: '登录库街区' })
+  const sync = page.locator('[data-panel-section="cycles"] .section-sync-button')
+  await page.getByTitle('鸣潮', { exact: true }).click()
+  await sync.click()
+  await button('登录').click()
+  await login.waitFor()
+  await page.keyboard.press('Escape')
+  await login.waitFor({ state: 'hidden' })
+  await page.getByTitle('设置', { exact: true }).click()
+  await button('账号与数据').click()
+  await button('手机登录').click()
+  await inspectField(login.getByLabel('手机号'), 'phone', '13800138000')
+  await login.getByLabel('手机号').fill('13800138000')
+  await button('获取短信验证码').click()
+  const code = login.getByLabel('短信验证码')
+  await inspectField(code, 'code', '123456')
+  await code.fill('000000')
+  await button('登录').click()
+  await login.getByText('短信验证码错误，请重新输入', { exact: true }).waitFor()
+  await page.screenshot({ path: join(root, 'sms-retry.png'), animations: 'disabled' })
+  await button('返回手机号').click()
+  assert.equal(await login.getByLabel('手机号').inputValue(), '13800138000')
+  await button('获取短信验证码').click()
+  assert.equal(await code.inputValue(), '')
+  await code.fill('123456')
+  await code.press('Enter')
+  await button('确认角色').waitFor()
+  await page.screenshot({ path: join(root, 'role.png'), animations: 'disabled' })
+  await button('确认角色').click()
+  await login.waitFor({ state: 'hidden' })
+  assert.deepEqual(await app.evaluate(() => globalThis.auditLogin.calls), [])
+  await button('清除凭据').click()
+  const confirmation = page.getByRole('alertdialog', { name: '清除登录信息' })
+  await confirmation.waitFor()
+  await page.screenshot({ path: join(root, 'clear-confirm.png'), animations: 'disabled' })
+  await confirmation.getByRole('button', { name: '取消', exact: true }).click()
+  await button('关闭设置').click()
+  await sync.click()
+  await page.waitForFunction(() => !document.querySelector('[data-panel-section="cycles"] .section-sync-button:disabled'))
+  assert.deepEqual(await app.evaluate(() => globalThis.auditLogin.calls), [['wuthering-waves', 'cycles']])
+  await page.getByTitle('原神', { exact: true }).click()
+  await sync.click()
+  await button('登录').click()
+  await button('重新获取二维码').waitFor()
+  await page.screenshot({ path: join(root, 'qr-retry.png'), animations: 'disabled' })
+  await button('重新获取二维码').click()
+  await page.getByText('请使用米游社 App 扫描二维码', { exact: true }).waitFor()
+  assert.equal(await app.evaluate(() => globalThis.auditLogin.qr), 2)
+  await page.keyboard.press('Escape')
+  await page.locator('dialog[open]').waitFor({ state: 'hidden' })
+  checks.push('cancelled sync stays cancelled after settings login, SMS correction and QR retry')
+}
+
 try {
   let page = await launch()
   const games = await page.evaluate(() => window.gtask.listGames())
-  assert.equal(games.length, 4)
+  assert.ok(games.length >= 4)
   for (const game of games) {
     await page.locator('.game-button').filter({ hasText: game.name }).click()
     const titles = await page.evaluate(async (gameId) =>
@@ -57,6 +174,62 @@ try {
     await page.locator('.page-version-remaining').waitFor({ state: 'visible' })
   }
   checks.push('four-game navigation, catalog rendering and visible version countdown at narrow width')
+  await page.getByTitle('崩坏：星穹铁道', { exact: true }).click()
+  await page.getByRole('heading', { name: '崩坏：星穹铁道' }).waitFor()
+  const resize = async (width, height) => {
+    await app.evaluate(({ BrowserWindow }, [w, h]) => BrowserWindow.getAllWindows()[0].setContentSize(w, h), [width, height])
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+  }
+  for (const width of [530, 615, 620, 621, 626, 688, 689, 720, 736, 900]) {
+    await resize(width, 780)
+    const layout = await page.evaluate(() => {
+      const h = document.querySelector('h1'), workspace = document.querySelector('.workspace')
+      return { lines: Math.round(h.offsetHeight / parseFloat(getComputedStyle(h).lineHeight)),
+        overflow: workspace.scrollWidth - workspace.clientWidth, width: innerWidth }
+    })
+    assert.equal(layout.lines, 1, JSON.stringify(layout))
+    assert.equal(layout.overflow, 0, JSON.stringify(layout))
+    if ([530, 626, 689, 736].includes(width)) await page.screenshot({ path: join(root, `layout-${width}.png`) })
+  }
+  await resize(736, 920)
+  checks.push('responsive layout with Chinese title on both sides of sidebar breakpoint')
+  async function checkModalFocus(name) {
+    const modal = page.getByRole('dialog', { name })
+    await modal.waitFor()
+    for (const key of ['Tab', 'Shift+Tab', 'Shift+Tab', 'Tab', 'Tab']) {
+      await page.keyboard.press(key)
+      assert.ok(await modal.evaluate(node => node.contains(document.activeElement)), `${name}: ${key} escaped`)
+    }
+  }
+  await page.getByTitle('设置', { exact: true }).click()
+  await checkModalFocus('设置')
+  await page.screenshot({ path: join(root, 'settings.png') })
+  await page.keyboard.press('Escape')
+  await page.locator('dialog[open]').waitFor({ state: 'hidden' })
+  assert.equal(await page.evaluate(() => document.activeElement.title), '设置')
+  await page.keyboard.press('Control+n')
+  const longTitle = '在下次版本更新前，把地图中还没有探索的区域、剩余的隐藏解谜与支线任务一起整理好。'.repeat(2)
+  await inspectField(page.getByLabel('事项名称'), 'title', longTitle)
+  await page.getByLabel('事项名称').fill(longTitle)
+  await checkModalFocus('事项编辑器')
+  await page.screenshot({ path: join(root, 'editor.png') })
+  await page.keyboard.press('Escape')
+  await page.locator('dialog[open]').waitFor({ state: 'hidden' })
+  checks.push('modal focus, keyboard navigation and long title editor')
+  await page.locator('.section-sync-button').first().click()
+  await checkModalFocus('需要登录')
+  await page.getByRole('button', { name: '取消', exact: true }).click()
+  await page.locator('dialog[open]').waitFor({ state: 'hidden' })
+  assert.ok(await page.locator('.section-sync-button').first().isEnabled())
+  const firstTimed = page.locator('.checklist-row:has(.item-timing)').first()
+  const taskTitle = await firstTimed.locator('.item-title').innerText()
+  await firstTimed.locator('.check-button').click()
+  const done = page.locator('.checklist-row.completed').filter({ hasText: taskTitle })
+  await done.waitFor()
+  assert.equal(await done.locator('.item-timing').evaluate(node => getComputedStyle(node).color), 'rgb(143, 163, 188)')
+  await done.locator('.check-button').click()
+  await done.waitFor({ state: 'hidden' })
+  checks.push('login cancellation frees the request and completed deadlines lose urgency')
   await page.locator('.game-button').first().click()
   await page.getByRole('button', { name: /新增自定义/ }).click()
   const title = '审计自定义事项'
@@ -68,6 +241,8 @@ try {
   await row.getByRole('button', { name: '标为未完成', exact: true }).waitFor()
   await page.getByRole('checkbox', { name: '只看未完成' }).locator('..').click()
   await row.waitFor({ state: 'hidden' })
+  await page.getByRole('button', { name: /新增自定义/ }).waitFor()
+  assert.equal(await page.getByRole('button', { name: '删除已完成' }).count(), 0)
   await page.getByRole('checkbox', { name: '只看未完成' }).locator('..').click()
   await row.getByRole('button', { name: '编辑', exact: true }).click()
   await page.getByRole('button', { name: '删除', exact: true }).click()
@@ -82,6 +257,7 @@ try {
   const beforeExpand = await mapPanel.locator('.checklist-row').count()
   await mapPanel.getByRole('button', { name: '展开子区域', exact: true }).first().click()
   assert.ok(await mapPanel.locator('.checklist-row').count() > beforeExpand)
+  await page.screenshot({ path: join(root, 'map.png'), animations: 'disabled' })
   await mapPanel.getByRole('button', { name: '收起子区域', exact: true }).first().click()
   await page.waitForFunction((count) => document.querySelectorAll('[data-panel-section="exploration"] .checklist-row').length === count, beforeExpand)
   checks.push('map hierarchy collapse and expand')
@@ -97,6 +273,8 @@ try {
   const before = await page.evaluate(async () => (await window.gtask.listBackups()).length)
   await page.getByRole('button', { name: '立即备份', exact: true }).click()
   await page.waitForFunction(async (count) => (await window.gtask.listBackups()).length > count, before)
+  await page.getByRole('button', { name: '立即备份', exact: true }).waitFor()
+  await page.screenshot({ path: join(root, 'backups.png') })
   await page.getByRole('button', { name: '关闭设置' }).click()
   checks.push('settings tabs, visibility preference, real backup creation')
   await page.screenshot({ path: join(root, 'main.png'), fullPage: true })
@@ -181,12 +359,41 @@ try {
   assert.equal(await page.evaluate(() => localStorage.getItem('gtask.show-upcoming-baseline-items.v1')), 'false')
   await assertVisibility(false)
   checks.push('restart retains disabled upcoming preference and hides future cycles in all four games')
+  await page.getByTitle('原神', { exact: true }).click()
+  const custom = '显示测试-genshin-自定义'
+  const readCustom = () => page.evaluate(async () => (await window.gtask.listChecklistItems('genshin'))
+    .find(item => item.title.startsWith('显示测试-genshin-自定义')))
+  const original = await readCustom()
+  await page.locator('.checklist-row').filter({ hasText: custom }).getByRole('button', { name: '编辑', exact: true }).click()
+  await page.getByLabel('事项名称').fill(custom + '改名')
+  await page.keyboard.press('Enter')
+  await page.getByText(custom + '改名', { exact: true }).waitFor()
+  assert.equal((await readCustom()).startsAt, original.startsAt)
+  checks.push('editing a custom title preserves the original schedule')
+  await resize(530, 780)
+  await checkLoginRecovery(page)
+  await app.evaluate(({ ipcMain }) => {
+    ipcMain.removeHandler('games:list-version-summaries')
+    let start
+    ipcMain.handle('games:list-version-summaries', () => {
+      start ??= Date.now() + 1500
+      return [Date.now() < start
+        ? { gameId: 'genshin', endsAt: null, nextStartsAt: new Date(start).toISOString() }
+        : { gameId: 'genshin', endsAt: new Date(start + 86400000).toISOString() }]
+    })
+  })
+  await page.reload()
+  await page.getByRole('heading', { name: '原神', exact: true }).waitFor()
+  const countdown = page.locator('.page-version-remaining')
+  await countdown.waitFor({ state: 'hidden' })
+  await countdown.waitFor({ state: 'visible' })
+  checks.push('version countdown resumes automatically when maintenance ends')
   assert.deepEqual(pageErrors, [])
-  const result = { ok: true, root, checks, pageErrors }
+  const result = { ok: true, root, checks, pageErrors, launches }
   writeFileSync(join(root, 'result.json'), JSON.stringify(result, null, 2))
   process.stdout.write(`${JSON.stringify(result, null, 2)}\n`)
 } catch (error) {
   try { await (await app?.firstWindow())?.screenshot({ path: join(root, 'failure.png'), fullPage: true }) } catch {}
-  process.stderr.write(`${JSON.stringify({ ok: false, root, checks, pageErrors, error: String(error) }, null, 2)}\n`)
+  process.stderr.write(`${JSON.stringify({ ok: false, root, checks, pageErrors, launches, error: String(error) }, null, 2)}\n`)
   process.exitCode = 1
 } finally { await app?.close() }

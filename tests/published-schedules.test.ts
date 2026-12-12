@@ -17,6 +17,113 @@ const cycle = { remoteKey: 'endgame:audit', modeKey: 'audit', title: '合成周�
 
 afterEach(() => vi.useRealTimers())
 describe('published timing and missing deadline exceptions', () => {
+  it('resets at an early exception and never reopens its shortened nominal period', () => {
+    vi.useFakeTimers(); vi.setSystemTime(instant(2))
+    const db = new AppDatabase(':memory:', { seedBundledBaselines: false })
+    try {
+      const exception = { kind: 'cycle_window', key: 'p1-early', remoteKey: cycle.remoteKey, modeKey: cycle.modeKey,
+        periodKey: 'p1', nominalStartsAt: instant(8), startsAt: instant(4), endsAt: instant(9), sourceUrl }
+      db.applyRemoteCatalogFeed(publication(2, { upserts: [cycle], scheduleUpdates: [rule, exception] }))
+      const id = db.listChecklistItems('genshin')[0].id
+      db.setChecklistCompletion(id, true)
+      expect(db.rolloverDueCycleItems(new Date(instant(3)))).toBe(0)
+      db.rolloverDueCycleItems(new Date(instant(4)))
+      expect(db.getChecklistItem(id)).toMatchObject({ periodKey: 'p1', startsAt: instant(4), completed: false })
+      vi.setSystemTime(instant(6))
+      db.applyRemoteCatalogFeed(publication(6, { upserts: [{ ...cycle, periodKey: 'p1', startsAt: instant(4), endsAt: instant(9) }] }))
+      expect(db.getChecklistItem(id)).toMatchObject({ periodKey: 'p1', completed: false })
+      db.setChecklistCompletion(id, true)
+      db.rolloverDueCycleItems(new Date(instant(9)))
+      expect(db.getChecklistItem(id)).toMatchObject({ startsAt: instant(15), endsAt: instant(19), completed: false })
+      expect(db.rolloverDueCycleItems(new Date(instant(10)))).toBe(0)
+    } finally { db.close() }
+  })
+
+  it('keeps a late check on its explicit period even if two windows overlapped before correction', () => {
+    vi.useFakeTimers(); vi.setSystemTime(instant(2))
+    const db = new AppDatabase(':memory:', { seedBundledBaselines: false })
+    try {
+      db.applyRemoteCatalogFeed(publication(2, { upserts: [cycle], scheduleUpdates: [rule] }))
+      const id = db.listChecklistItems('genshin')[0].id
+      vi.setSystemTime(instant(4))
+      db.setChecklistCompletion(id, true)
+      const exception = { kind: 'cycle_window', key: 'p1-early', remoteKey: cycle.remoteKey, modeKey: cycle.modeKey,
+        periodKey: 'p1', nominalStartsAt: instant(8), startsAt: instant(3), endsAt: instant(9), sourceUrl }
+      db.applyRemoteCatalogFeed(publication(4, { scheduleUpdates: [exception] }))
+      expect(db.getChecklistItem(id)).toMatchObject({
+        periodKey: 'p1', completed: false, manualCompletionLocked: false, completedAt: null
+      })
+      db.setChecklistCompletion(id, true)
+      vi.setSystemTime(instant(5))
+      db.applyRemoteCatalogFeed(publication(5, { scheduleUpdates: [{ ...exception, endsAt: instant(10) }] }))
+      expect(db.getChecklistItem(id)).toMatchObject({
+        periodKey: 'p1', endsAt: instant(10), completed: true, manualCompletionLocked: true
+      })
+    } finally { db.close() }
+  })
+
+  it.each([true, false])('restores only local checks when a period reopens after account switch (manual %s)', manual => {
+    vi.useFakeTimers(); vi.setSystemTime(instant(2))
+    const db = new AppDatabase(':memory:', { seedBundledBaselines: false })
+    try {
+      db.applyRemoteCatalogFeed(publication(2, { upserts: [cycle], scheduleUpdates: [rule] }))
+      db.replacePersonalSnapshot('genshin', 'cycles', 'test:' + 'a'.repeat(64), [{
+        ...cycle, category: 'endgame', completed: true, sourceIdentity: { provider: 'test', endpoint: 'cycles', externalId: 'id' }
+      }], 'test')
+      const id = db.listChecklistItems('genshin')[0].id
+      expect(db.getChecklistItem(id).completed).toBe(true)
+      if (manual) db.setChecklistCompletion(id, true)
+      vi.setSystemTime(instant(5))
+      db.rolloverDueCycleItems()
+      db.replacePersonalSnapshot('genshin', 'cycles', 'test:' + 'b'.repeat(64), [], 'test')
+      db.applyRemoteCatalogFeed(publication(5, { upserts: [{ ...cycle, endsAt: instant(7) }] }))
+      expect(db.getChecklistItem(id)).toMatchObject({
+        periodKey: 'p0', endsAt: instant(7), completed: manual, manualCompletionLocked: manual
+      })
+    } finally { db.close() }
+  })
+
+  it('skips a shortened period even if the client was offline for the whole exception', () => {
+    vi.useFakeTimers(); vi.setSystemTime(instant(2))
+    const db = new AppDatabase(':memory:', { seedBundledBaselines: false })
+    try {
+      const exception = { kind: 'cycle_window', key: 'p1-short', remoteKey: cycle.remoteKey, modeKey: cycle.modeKey,
+        periodKey: 'p1', nominalStartsAt: instant(8), startsAt: instant(8), endsAt: instant(9), sourceUrl }
+      db.applyRemoteCatalogFeed(publication(2, { upserts: [cycle], scheduleUpdates: [rule, exception] }))
+      db.rolloverDueCycleItems(new Date(instant(9)))
+      expect(db.listChecklistItems('genshin')[0]).toMatchObject({ startsAt: instant(15), endsAt: instant(19) })
+    } finally { db.close() }
+  })
+
+  it('uses the end of a missed version exception as the next cadence anchor', () => {
+    vi.useFakeTimers(); vi.setSystemTime(instant(2))
+    const db = new AppDatabase(':memory:', { seedBundledBaselines: false })
+    try {
+      db.applyRemoteCatalogFeed(publication(2, { versionWindow: { periodKey: 'v0', startsAt: instant(1), endsAt: instant(10),
+        timeZone: 'UTC', confidence: 1, sourceUrl }, scheduleUpdates: [
+        { kind: 'version_window', key: 'v1', periodKey: 'v1', nominalStartsAt: instant(10),
+          startsAt: instant(12), endsAt: instant(20), timeZone: 'UTC', confidence: 1, sourceUrl }
+      ] }))
+      const at = new Date(instant(22))
+      expect(db.getRelevantGameVersionWindow('genshin', at)).toMatchObject({
+        startsAt: instant(20), endsAt: '2026-03-03T00:00:00.000Z'
+      })
+      expect(db.maintainChecklistTimeState(at)).toBe(0)
+    } finally { db.close() }
+  })
+
+  it('reports a version change once even when none of the cycles roll', () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(instant(2))
+    const db = new AppDatabase(':memory:', { seedBundledBaselines: false })
+    try {
+      db.applyRemoteCatalogFeed(publication(2, { upserts: [cycle], scheduleUpdates: [rule],
+        versionWindow: { startsAt: instant(1), endsAt: instant(3), periodKey: 'v1', timeZone: 'UTC', confidence: 1, sourceUrl } }))
+      expect(db.maintainChecklistTimeState(new Date(instant(3)))).toBe(1)
+      expect(db.maintainChecklistTimeState(new Date(instant(3)))).toBe(0)
+    } finally { db.close() }
+  })
+
   it('queues a future exception without touching the current completion; calibrates one period and keeps subsequent gaps anchored', () => {
     vi.useFakeTimers(); vi.setSystemTime(instant(2))
     const db = new AppDatabase(':memory:', { seedBundledBaselines: false })
@@ -128,8 +235,9 @@ describe('published timing and missing deadline exceptions', () => {
     try {
       gapDb.applyRemoteCatalogFeed(publication(2, { versionWindow: { periodKey: 'v0', startsAt: instant(1), endsAt: instant(10), timeZone: 'UTC', confidence: 1, sourceUrl },
         scheduleUpdates: [{ kind: 'version_window', key: 'after-gap', periodKey: 'v1', nominalStartsAt: instant(10), startsAt: instant(12), endsAt: instant(20), timeZone: 'UTC', confidence: 1, sourceUrl }] }))
-      expect(gapDb.listGameVersionSummaries(new Date(instant(11))).find((game) => game.gameId === 'genshin')?.endsAt).toBeNull()
-      expect(gapDb.getRelevantGameVersionWindow('genshin', new Date(instant(12)))?.endsAt).toBe(instant(20))
+      const summary = (day: number) => gapDb.listGameVersionSummaries(new Date(instant(day))).find(game => game.gameId === 'genshin')
+      expect(summary(11)).toEqual({ gameId: 'genshin', endsAt: null, nextStartsAt: instant(12) })
+      expect(summary(12)).toEqual({ gameId: 'genshin', endsAt: instant(20) })
     } finally { gapDb.close() }
   })
 

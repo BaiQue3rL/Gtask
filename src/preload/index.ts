@@ -49,11 +49,6 @@ const gtaskApi: GtaskApi = {
   cancelKuroCommunityLogin: (sessionId) =>
     ipcRenderer.invoke('kuro-login:cancel', sessionId),
   clearCredential: (provider) => ipcRenderer.invoke('credentials:clear', provider),
-  onSyncCompleted: (callback) => {
-    const listener = (_event: Electron.IpcRendererEvent, result: Parameters<typeof callback>[0]): void => callback(result)
-    ipcRenderer.on('sync:completed', listener)
-    return () => ipcRenderer.removeListener('sync:completed', listener)
-  },
   onSyncProgress: (callback) => {
     const listener = (_event: Electron.IpcRendererEvent, progress: Parameters<typeof callback>[0]): void => callback(progress)
     ipcRenderer.on('sync:progress', listener)

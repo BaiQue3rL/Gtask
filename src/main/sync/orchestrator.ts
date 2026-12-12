@@ -50,7 +50,7 @@ export class SyncOrchestrator {
     const startedAt = new Date().toISOString()
     if (!this.shuttingDown) {
       this.database.recordPersonalSyncAttempt(gameId)
-      this.database.recordSyncTargetAttempt(gameId, target)
+      this.database.recordPersonalTargetAttempt(gameId, target, 'idle')
     }
     const personal = await this.syncPersonalData(gameId, target, requestContext)
     if (this.shuttingDown) {
@@ -83,19 +83,8 @@ export class SyncOrchestrator {
       personal.message,
       personal.status === 'success' && (personal.added + personal.updated) > 0
     )
-    if (personal.status === 'success') {
-      this.database.recordSyncTargetSuccess(gameId, target)
-    } else {
-      this.database.recordSyncTargetAttempt(
-        gameId,
-        target,
-        personal.status === 'verification_required'
-          ? 'verification_required'
-          : personal.status === 'cancelled'
-            ? 'stale'
-          : 'error'
-      )
-    }
+    // Success and the observed timestamp are committed with the snapshot.
+    if (personal.status !== 'success') this.database.recordPersonalTargetAttempt(gameId, target, databaseStatus)
     return {
       gameId,
       requestedScope: 'personal_data',
@@ -229,7 +218,8 @@ export class SyncOrchestrator {
         new Date(),
         requestContext,
         true,
-        result.scheduleObservations ?? []
+        result.scheduleObservations ?? [],
+        result.previousAccountScope
       )
       throwIfSyncCancelled(signal)
       const changes = merge.added + merge.updated
