@@ -484,28 +484,6 @@
       ]
     },
     {
-      "gameId": "wuthering-waves",
-      "key": "3.8-second-half-notices-20261213",
-      "targets": [
-        "events"
-      ],
-      "remoteKeys": [
-        "ww:event:3.8:new-federation-preregistration",
-        "ww:event:3.8:tacet-field-double-drop"
-      ],
-      "reviewAt": "2026-12-13T18:00:00+08:00",
-      "checkedAt": "2026-12-03T10:09:40.220Z",
-      "reason": "两张12月2日汇总原图覆盖四项下半玩法及唤取、礼包。11月25日《回音盈域》独立规则先于11月26日开场，12月2日两篇独立规则也先于12月3日开场，据此预计12月13日有《声弦涤荡》临开公告；11月18日预约公告另明确还有后续预约活动。本轮已同步确认条目，并在12月13日同批核对新增公告及预约截止。",
-      "sources": [
-        "https://www.taptap.cn/app/234280/topic?type=official",
-        "https://www.taptap.cn/moment/877255037158424612?group_id=330015",
-        "https://img2-tc.tapimg.com/moment/etag/tc_1796206234105_be7aff1c47d62a69.jpg/_tap_ugc.jpg",
-        "https://www.taptap.cn/moment/874596635701673984?group_id=330015",
-        "https://www.taptap.cn/moment/872088178612242859?group_id=330015",
-        "https://newfederation.kurogames-global.com/"
-      ]
-    },
-    {
       "gameId": "zenless",
       "key": "3.4-heartfelt-messages-notices-20261214",
       "targets": [
