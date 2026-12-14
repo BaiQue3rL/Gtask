@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "gameId": "zenless",
+  "nodeKey": "zenless/follow-up/3.4-heartfelt-messages-notices-20261214",
+  "checkedAt": "2026-12-14T10:07:00.899Z",
+  "baseMainSha": "4f0cd161eb5c196e7c56794502ecfd27df6223f7",
+  "auditComplete": false,
+  "catalogChanged": false,
+  "catalogRevision": "2026-12-13.wuthering-waves-3.8-federation-notices",
+  "pending": [
+    "「决战于黎明之前」480 菲林签到缺国服独立起止及 3.4 开服后仍可参加的证据；保留原线索，不把网页结束时间当游戏内截止。目前无下一份该签到的明确公告节点；仅在后续有直接新证据时重开。",
+    "12 月 23 日已确认有同批新活动开放，原定补查仍有效。",
+    "拟境湮灭战国服重置锚点、间隔、开放时长沿用既有缺口；未见改变的规则。",
+    "整体下半日期仍为 1 月 1 日，精确切换时刻待国服下半公告。"
+  ],
+  "sources": [
+    {
+      "url": "https://www.taptap.cn/app/234493/topic?type=official",
+      "statement": "扫查国服官方公告：从 12 月 14 日独立规则回翻区域巡防、茶话会和 12 月 4 日玩法说明。其余为音乐视频、壁纸与角色资讯。"
+    },
+    {
+      "url": "https://www.taptap.cn/app/234493/topic?page=2&type=official",
+      "statement": "续读到 12 月 2 日已覆盖的上期总览、回归网页及版本公告，衔接原已核区间。"
+    },
+    {
+      "url": "https://www.miyoushe.com/zzz/home/58",
+      "statement": "交叉核对社区活动清单，米游币兑换、评论装扮和征集不构成新的游戏内清单活动。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/881485924389620510?group_id=330333",
+      "publishedAt": "2026-12-14",
+      "statement": "国服独立规则：12 月 16 日 10:00 至 2027 年 1 月 4 日 03:59。达成参与条件后在奥蕾莉亚学院查看留言；共 14 封，每日登录开放一封，当日首次消耗电量可通过心意卡再读一封。"
+    },
+    {
+      "url": "https://zzz.mihoyo.com/news/167568",
+      "publishedAt": "2026-12-02",
+      "statement": "国服总更新公告和本轮独立规则时段一致；截至本轮未发现新的适用周期、开放地图或版本边界更正。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/880399225332958301?group_id=330333",
+      "publishedAt": "2026-12-11",
+      "statement": "已开放区域巡防双倍活动仍为 12 月 14 日 04:00 至 12 月 19 日 03:59，每日两场、04:00 重置。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/876778338281063947?group_id=330333",
+      "publishedAt": "2026-12-01",
+      "statement": "音乐平台发码至 12 月 14 日 23:59；已取码的兑换有效期是不同字段，不延长参与时段。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/872895687367328295?group_id=330333",
+      "publishedAt": "2026-11-20",
+      "statement": "官方文本有累计登录 7 天得 480 菲林，网页预约、小游戏及回归另有明确截止，未给出独立国服游戏内签到起止。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/872910024253377137",
+      "publishedAt": "2026-11-20",
+      "statement": "福利速递把 480 菲林签到与版本内签到奖励分列，未给该签到单独起止。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/872926872759962925",
+      "statement": "同期第三方线索描述 11 月 20 日已开启，没有给出余量、精确截止或 12 月 2 日后的国服可参与证明。"
+    },
+    {
+      "url": "https://wikiwiki.jp/zenless/%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88/%E5%A4%9C%E6%98%8E%E3%81%91%E5%89%8D%E3%80%81%E6%B1%BA%E6%88%A6%E3%81%B8",
+      "statement": "日文二手资料列出预热期，但不可反推国服时间，且 12 月 1 日日期也见于其独立网页预约段。"
+    },
+    {
+      "url": "https://www.miyoushe.com/zzz/article/79947635",
+      "statement": "复用 12 月 12 日已核的截至 12 月 11 日的优化公告；官方账号列表未找到新增定时更正。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/877105911565388181?group_id=330333",
+      "publishedAt": "2026-12-02",
+      "statement": "保留上期总览列出的 12 月 23 日同批补查节点。"
+    }
+  ],
+  "reusedEvidence": [
+    "catalog-research/cloud/zenless-3-4-first-half-20261202.json",
+    "catalog-research/cloud/zenless-3-4-deadly-assault-20261202.json",
+    "catalog-research/cloud/zenless-3-4-first-half-notices-20261208.json",
+    "catalog-research/cloud/zenless-3-4-regional-patrol-notices-20261212.json"
+  ],
+  "decisions": [
+    {
+      "key": "event:3.4:heartfelt-messages",
+      "target": "events",
+      "status": "resolved",
+      "reason": "本轮原定目标的国服独立公告已发布，复核已有活动窗。每日登录和消耗电量解锁剧情信件，未造成档期、活动身份或既有剧情分类变更。本轮仅保存更详细证据。",
+      "sources": [
+        "https://www.taptap.cn/moment/881485924389620510?group_id=330333",
+        "https://zzz.mihoyo.com/news/167568"
+      ],
+      "oldValue": {
+        "startsAt": "2026-12-16T10:00:00+08:00",
+        "endsAt": "2027-01-04T03:59:00+08:00"
+      },
+      "adoptedValue": {
+        "startsAt": "2026-12-16T10:00:00+08:00",
+        "endsAt": "2027-01-04T03:59:00+08:00"
+      },
+      "timeBasis": "exact"
+    },
+    {
+      "key": "event:3.4:before-dawn-check-in",
+      "target": "events",
+      "status": "pending",
+      "reason": "已确认预热签到奖励及游戏内机制，未取得现行可参与的国服直接证据；较早资料指向预热期，也不能用境外二手时段确认国服最后一日。活动不加入当前清单，不赋予猜测日期或 deadlineReview。不另设无依据轮询；未来批次发现同期规则或日期明确的国服活动面板时复核。",
+      "sources": [
+        "https://www.taptap.cn/moment/872895687367328295?group_id=330333",
+        "https://www.taptap.cn/moment/872910024253377137",
+        "https://www.taptap.cn/moment/872926872759962925",
+        "https://wikiwiki.jp/zenless/%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88/%E5%A4%9C%E6%98%8E%E3%81%91%E5%89%8D%E3%80%81%E6%B1%BA%E6%88%A6%E3%81%B8",
+        "https://zzz.mihoyo.com/news/167568",
+        "https://www.taptap.cn/moment/877105911565388181?group_id=330333"
+      ]
+    },
+    {
+      "key": "event:3.4:regional-patrol-bounty",
+      "target": "events",
+      "status": "resolved",
+      "reason": "独立规则与现行清单一致，保留同一个键。",
+      "sources": [
+        "https://www.taptap.cn/moment/880399225332958301?group_id=330333",
+        "https://zzz.mihoyo.com/news/167568"
+      ],
+      "oldValue": {
+        "startsAt": "2026-12-14T04:00:00+08:00",
+        "endsAt": "2026-12-19T03:59:00+08:00"
+      },
+      "adoptedValue": {
+        "startsAt": "2026-12-14T04:00:00+08:00",
+        "endsAt": "2026-12-19T03:59:00+08:00"
+      },
+      "timeBasis": "exact"
+    },
+    {
+      "key": "event:3.4:finality-of-the-day-music",
+      "target": "events",
+      "status": "resolved",
+      "reason": "保留活动发码截止；已发放码可在稍后兑换不影响公开活动窗口。",
+      "sources": [
+        "https://www.taptap.cn/moment/876778338281063947?group_id=330333"
+      ]
+    }
+  ],
+  "announcementReview": {
+    "checkedAt": "2026-12-14T10:07:00.899Z",
+    "games": [
+      {
+        "gameId": "zenless",
+        "coverage": "partial",
+        "checkedSources": [
+          "https://www.taptap.cn/app/234493/topic?type=official",
+          "https://www.taptap.cn/app/234493/topic?page=2&type=official",
+          "https://www.miyoushe.com/zzz/home/58",
+          "https://www.taptap.cn/moment/881485924389620510?group_id=330333",
+          "https://zzz.mihoyo.com/news/167568",
+          "https://www.taptap.cn/moment/880399225332958301?group_id=330333",
+          "https://www.taptap.cn/moment/876778338281063947?group_id=330333",
+          "https://www.taptap.cn/moment/872895687367328295?group_id=330333",
+          "https://www.taptap.cn/moment/872910024253377137",
+          "https://www.taptap.cn/moment/872926872759962925",
+          "https://wikiwiki.jp/zenless/%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88/%E5%A4%9C%E6%98%8E%E3%81%91%E5%89%8D%E3%80%81%E6%B1%BA%E6%88%A6%E3%81%B8",
+          "https://www.miyoushe.com/zzz/article/79947635",
+          "https://www.taptap.cn/moment/877105911565388181?group_id=330333"
+        ],
+        "evidencePath": "catalog-research/cloud/zenless-3-4-heartfelt-messages-notices-20261214.json",
+        "pending": [
+          "「决战于黎明之前」480 菲林签到缺国服独立起止及 3.4 开服后仍可参加的证据；保留原线索，不把网页结束时间当游戏内截止。目前无下一份该签到的明确公告节点；仅在后续有直接新证据时重开。",
+          "12 月 23 日已确认有同批新活动开放，原定补查仍有效。",
+          "拟境湮灭战国服重置锚点、间隔、开放时长沿用既有缺口；未见改变的规则。",
+          "整体下半日期仍为 1 月 1 日，精确切换时刻待国服下半公告。"
+        ],
+        "eventNotices": {
+          "since": "2026-12-02T03:00:00.000Z",
+          "sources": [
+            "https://www.taptap.cn/app/234493/topic?type=official",
+            "https://www.taptap.cn/app/234493/topic?page=2&type=official",
+            "https://www.miyoushe.com/zzz/home/58",
+            "https://www.taptap.cn/moment/881485924389620510?group_id=330333",
+            "https://www.taptap.cn/moment/880399225332958301?group_id=330333",
+            "https://zzz.mihoyo.com/news/167568",
+            "https://www.miyoushe.com/zzz/article/79947635",
+            "https://www.taptap.cn/moment/877105911565388181?group_id=330333"
+          ],
+          "status": "follow_up",
+          "nextReviewKey": "3.4-dec23-events-20261223",
+          "reason": "已查至 12 月 2 日版本开放的既有覆盖区间，12 月 14 日补查已完成；独立心笺规则与现行数据一致。上期总览确认 12 月 23 日还有另一批已排活动，保留原节点核对同批后续公告。"
+        }
+      }
+    ]
+  }
+}
