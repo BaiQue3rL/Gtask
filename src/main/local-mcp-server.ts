@@ -2,6 +2,7 @@
 import * as z from 'zod/v4'
 import {
   CHECKLIST_CATEGORIES,
+  CHECK_IN_MESSAGES,
   CODEX_REASONING_EFFORTS,
   CODEX_WORKER_MODELS,
   GTASK_MCP_PROTOCOL_VERSION,
@@ -13,6 +14,7 @@ import {
   type AiScheduleResearchDecision
 } from '../shared/contracts'
 import type { AppDatabase } from './database'
+import { CheckInCommandError, type CheckInCommand } from './check-in/command'
 import { deadlineReviewSchema } from './published-schedules'
 import {
   ACTIVITY_TAG_DIMENSIONS,
@@ -165,6 +167,7 @@ function toolError(error: unknown) {
 
 export interface LocalMcpServerOptions {
   backupDirectory?: string
+  checkIn?: CheckInCommand
 }
 
 export function createLocalMcpServer(
@@ -700,6 +703,32 @@ export function createLocalMcpServer(
       }
     }
   )
+
+  const checkIn = options.checkIn
+  if (checkIn) {
+    for (const mode of ['status', 'check-in'] as const) {
+      const query = mode === 'status'
+      server.registerTool(query ? 'get_checkin_status' : 'check_in', {
+        title: query ? '查询今日游戏签到' : '领取今日游戏签到奖励',
+        description: (query
+          ? '只查询游戏道具签到状态，不提交签到。'
+          : '仅在用户授权游戏签到时使用。先查后签，不补签，不执行社区任务。未确认时只查询，遇到验证停止。') +
+          '需要在 Gtask 开启本机调用。省略游戏时处理所有已勾选游戏，逐项查看 results。',
+        inputSchema: z.object({ gameId: gameIdSchema.optional() }).strict(),
+        annotations: { readOnlyHint: query, destructiveHint: false, openWorldHint: true }
+      }, async ({ gameId }) => {
+        try {
+          const report = await checkIn(mode, gameId)
+          return toolResult({
+            ...report,
+            results: report.results.map(item => ({ ...item, message: CHECK_IN_MESSAGES[item.status] }))
+          })
+        } catch (error) {
+          return toolError(error instanceof CheckInCommandError ? error : new Error('无法执行签到请求'))
+        }
+      })
+    }
+  }
 
   if (options.backupDirectory) {
     server.registerResource(

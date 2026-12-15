@@ -21,6 +21,8 @@ import {
   restoreBackup
 } from './backup'
 import { CredentialVault, removeRetiredDeepSeekCredential } from './credential-vault'
+import { CheckInService, readCheckInSettings, writeCheckInSettings } from './check-in/service'
+import { CHECK_IN_SWITCH, executeCheckInSwitch } from './check-in/command'
 import {
   CODEX_PLUGIN_REQUIRED_MESSAGE,
   detectCodexPlugin,
@@ -505,6 +507,7 @@ function codexMcpLauncherOptions() {
   return {
     integrationDirectory,
     executablePath,
+    checkInAppPath: app.isPackaged ? process.execPath : undefined,
     mcpScriptPath: join(runtimeDirectory, 'local-mcp-server-cli.js'),
     databasePath: appDatabasePath ?? join(app.getPath('documents'), 'Gtask', 'data', 'gtask.sqlite'),
     commandShellPath: process.env.ComSpec ??
@@ -1090,6 +1093,13 @@ function registerIpcHandlers(): void {
     )
     return result
   })
+  ipcMain.handle('check-in:settings', () => readCheckInSettings(app.getPath('userData')))
+  ipcMain.handle('check-in:update-settings', (_event, value: unknown) =>
+    writeCheckInSettings(app.getPath('userData'), value))
+  ipcMain.handle('check-in:run', () => {
+    if (!credentialVault) throw new Error('安全凭据存储尚未初始化')
+    return createCheckInService(credentialVault).run('check-in', 'manual')
+  })
   ipcMain.handle('credentials:list-status', () => {
     if (!credentialVault) throw new Error('安全凭据存储尚未初始化')
     return [
@@ -1170,7 +1180,30 @@ function registerIpcHandlers(): void {
   })
 }
 
-if (!app.requestSingleInstanceLock()) {
+function openCredentialVault(): CredentialVault {
+  return new CredentialVault(join(app.getPath('userData'), 'credentials'), {
+    isAvailable: () => safeStorage.isEncryptionAvailable(),
+    protect: (plainText) => safeStorage.encryptString(plainText),
+    unprotect: (encrypted) => safeStorage.decryptString(encrypted)
+  })
+}
+
+function createCheckInService(vault: CredentialVault): CheckInService {
+  const checkInSession = session.fromPartition('game-check-in', { cache: false })
+  return new CheckInService(app.getPath('userData'), vault,
+    createElectronNetFetcher((url, init) => checkInSession.fetch(url, init)))
+}
+
+// A one-shot local call must not focus an existing window, open the checklist
+// database, start sync workers or run normal desktop startup tasks.
+const checkInSwitch = process.argv.find(arg => arg.startsWith(CHECK_IN_SWITCH))
+if (checkInSwitch) {
+  void app.whenReady().then(async () => {
+    const reply = await executeCheckInSwitch(checkInSwitch, (mode, gameId) =>
+      createCheckInService(openCredentialVault()).run(mode, 'local', gameId))
+    process.stdout.write(reply + '\n', () => app.exit(0))
+  }).catch(() => app.exit(1))
+} else if (!app.requestSingleInstanceLock()) {
   app.quit()
 } else {
   app.on('second-instance', () => {
@@ -1277,11 +1310,7 @@ if (!app.requestSingleInstanceLock()) {
     }
     const credentialDirectory = join(app.getPath('userData'), 'credentials')
     removeRetiredDeepSeekCredential(credentialDirectory)
-    credentialVault = new CredentialVault(credentialDirectory, {
-      isAvailable: () => safeStorage.isEncryptionAvailable(),
-      protect: (plainText) => safeStorage.encryptString(plainText),
-      unprotect: (encrypted) => safeStorage.decryptString(encrypted)
-    })
+    credentialVault = openCredentialVault()
     const fetcher = createElectronNetFetcher(net.fetch)
     configureSoftwareUpdateService()
     miyousheQrLogin = new MiyousheQrLoginService(fetcher)

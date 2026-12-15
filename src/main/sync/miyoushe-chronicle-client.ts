@@ -10,7 +10,7 @@ import { ZenlessPersonalAdapter, type ZenlessBattleChronicleClient } from './zen
 import { GenshinPersonalAdapter, type GenshinBattleChronicleClient } from './genshin-personal-adapter'
 import { StarRailPersonalAdapter, type StarRailBattleChronicleClient } from './star-rail-personal-adapter'
 
-const ACCOUNT_ROLES_URL = 'https://api-takumi.mihoyo.com/binding/api/getUserGameRolesByCookie'
+export const ACCOUNT_ROLES_URL = 'https://api-takumi.mihoyo.com/binding/api/getUserGameRolesByCookie'
 const ZENLESS_RECORD_BASE = 'https://api-takumi-record.mihoyo.com/event/game_record_zzz/api/zzz'
 const GENSHIN_RECORD_BASE = 'https://api-takumi-record.mihoyo.com/game_record/app/genshin/api'
 const STAR_RAIL_RECORD_BASE = 'https://api-takumi-record.mihoyo.com/game_record/app/hkrpg/api'
@@ -597,7 +597,7 @@ export function createMiyousheStarRailPersonalAdapter(
   )
 }
 
-function generateCnDynamicSecret(
+export function generateCnDynamicSecret(
   query: Record<string, string>,
   body?: Record<string, string>
 ): string {
@@ -633,13 +633,13 @@ function createBbsVerificationHeaders(
   }
 }
 
-function generateBbsDynamicSecret(): string {
+export function generateBbsDynamicSecret(salt = BBS_DS_SALT): string {
   const timestamp = Math.floor(Date.now() / 1000)
   const alphabet = 'abcdefghijklmnopqrstuvwxyz0123456789'
   let random = ''
   for (let index = 0; index < 6; index += 1) random += alphabet[randomInt(0, alphabet.length)]
   const hash = createHash('md5')
-    .update(`salt=${BBS_DS_SALT}&t=${timestamp}&r=${random}`)
+    .update(`salt=${salt}&t=${timestamp}&r=${random}`)
     .digest('hex')
   return `${timestamp},${random},${hash}`
 }

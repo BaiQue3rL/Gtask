@@ -746,7 +746,7 @@ button.item-main { cursor: pointer; }
 .game-preference-table { overflow: hidden; }
 .game-preference-header, .game-preference-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 72px 94px;
+  grid-template-columns: minmax(0, 1fr) 58px 80px 58px;
   align-items: center;
   column-gap: 10px;
   padding: 9px 12px;
@@ -908,7 +908,13 @@ button.item-main { cursor: pointer; }
   .credential-actions, .data-location-actions { align-self: flex-end; flex: 0 0 auto; flex-wrap: nowrap; }
   .software-update-actions { width: 100%; flex: 0 0 auto; }
   .software-update-source-field { grid-template-columns: minmax(0, 1fr); }
-  .game-preference-header, .game-preference-row { grid-template-columns: minmax(0, 1fr) 58px 76px; }
+  .game-preference-header, .game-preference-row { grid-template-columns: minmax(0, 1fr) 44px 66px 44px; column-gap: 5px; }
+}
+
+@media (max-width: 460px) {
+  .settings-content { padding: 16px 10px; }
+  .game-preference-header, .game-preference-row { padding-inline: 6px; column-gap: 2px; }
+  .game-preference-row .game-icon { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -37,6 +37,9 @@ const gtaskApi: GtaskApi = {
   syncPersonalData: (gameId, target = 'all', requestContext) =>
     ipcRenderer.invoke('sync:run-personal', gameId, target, requestContext),
   listCredentialStatuses: () => ipcRenderer.invoke('credentials:list-status'),
+  getCheckInSettings: () => ipcRenderer.invoke('check-in:settings'),
+  updateCheckInSettings: (settings) => ipcRenderer.invoke('check-in:update-settings', settings),
+  checkIn: () => ipcRenderer.invoke('check-in:run'),
   startMiyousheQrLogin: () => ipcRenderer.invoke('miyoushe-login:start'),
   pollMiyousheQrLogin: (sessionId) => ipcRenderer.invoke('miyoushe-login:poll', sessionId),
   cancelMiyousheQrLogin: (sessionId) => ipcRenderer.invoke('miyoushe-login:cancel', sessionId),

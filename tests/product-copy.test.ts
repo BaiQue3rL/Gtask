@@ -90,7 +90,16 @@ describe('product copy and built-in section boundaries', () => {
   })
 
   it('uses the shared compact switch treatment for every settings toggle', () => {
-    expect(app.match(/class="toggle-switch-input"/g)).toHaveLength(5)
+    const settings = app.slice(app.indexOf('class="settings-layout"'))
+    const inputs = settings.match(/<input\s[^>]*type="checkbox"[^>]*>/g) ?? []
+    for (const label of ['显示 ${game.name}', '启动后自动同步', '参与签到', '允许本机工具签到', '提前显示未开始', '启动后自动检查更新']) {
+      expect(inputs.some(input => input.includes(label)), label).toBe(true)
+    }
+    for (const input of inputs) {
+      expect(input).toContain('class="toggle-switch-input"')
+      expect(input).toContain('aria-label=')
+      expect(settings.slice(settings.indexOf(input) + input.length).trimStart()).toMatch(/^<span class="toggle-switch"/)
+    }
     expect(styles).toContain('.toggle-switch-input:checked + .toggle-switch')
     expect(styles).toMatch(/\.game-preference-row \{[^}]*min-height: 46px/)
     expect(styles).toMatch(/\.preference-toggle \{[^}]*display: flex !important[^}]*justify-content: center/)

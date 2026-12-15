@@ -78,6 +78,66 @@ async function inspectField(field, name, value) {
   await capture('blurred')
 }
 
+async function checkGameRewards(page, resize) {
+  const button = name => page.getByRole('button', { name, exact: true })
+  const permission = page.getByRole('checkbox', { name: '允许本机工具签到' })
+  const zenless = page.getByRole('checkbox', { name: '参与签到 绝区零' })
+  const result = page.getByRole('dialog', { name: '游戏签到' })
+  await button('一键签到').click()
+  await result.getByText('请先登录', { exact: true }).first().waitFor()
+  assert.equal(await result.locator('.check-in-row').count(), 4)
+  await button('账号设置').click()
+  await page.getByRole('heading', { name: '登录信息' }).waitFor()
+  await button('游戏与同步').click()
+  assert.equal(await permission.isChecked(), false)
+  for (const width of [530, 620, 721, 736]) {
+    await resize(width, 860)
+    assert.equal(await page.locator('.game-preference-table').evaluate(el => el.scrollWidth - el.clientWidth), 0)
+    if (width === 530) await page.screenshot({ path: join(root, 'check-in-settings-narrow.png') })
+  }
+  await permission.locator('..').click()
+  await page.waitForFunction(async () => (await window.gtask.getCheckInSettings()).allowLocalTools)
+  await zenless.locator('..').click()
+  await page.waitForFunction(async () => !(await window.gtask.getCheckInSettings()).gameIds.includes('zenless'))
+  await button('关闭设置').click()
+  await button('一键签到').click()
+  await result.locator('.check-in-row').first().waitFor()
+  assert.equal(await result.locator('.check-in-row').count(), 3)
+  await page.keyboard.press('Escape')
+  await result.waitFor({ state: 'hidden' })
+  assert.equal(await page.evaluate(() => document.activeElement.title), '一键签到')
+  await page.getByTitle('设置', { exact: true }).click()
+  await page.waitForFunction(() => document.querySelector('[aria-label="允许本机工具签到"]').checked)
+  assert.equal(await zenless.isChecked(), false)
+  await permission.locator('..').click()
+  await page.waitForFunction(async () => !(await window.gtask.getCheckInSettings()).allowLocalTools)
+  await zenless.locator('..').click()
+  await page.waitForFunction(async () => (await window.gtask.getCheckInSettings()).gameIds.length === 4)
+  await button('关闭设置').click()
+  await app.evaluate(({ ipcMain }) => {
+    ipcMain.removeHandler('check-in:run')
+    ipcMain.handle('check-in:run', () => new Promise(resolve => {
+      globalThis.finishTestCheckIn = () => resolve({
+        mode: 'check-in', checkedAt: new Date().toISOString(), results: [
+          { gameId: 'genshin', status: 'signed' }, { gameId: 'star-rail', status: 'already_signed' },
+          { gameId: 'zenless', status: 'verification_required' }, { gameId: 'wuthering-waves', status: 'unconfirmed' }
+        ]
+      })
+    }))
+  })
+  await button('一键签到').click()
+  await button('后台继续').click()
+  await app.evaluate(() => globalThis.finishTestCheckIn())
+  await button('查看签到结果').click()
+  await result.getByText('今日已签到 2 / 4 款游戏').waitFor()
+  assert.equal(await result.locator('.success').count(), 2)
+  await page.screenshot({ path: join(root, 'check-in-results.png') })
+  await resize(530, 780)
+  await page.screenshot({ path: join(root, 'check-in-results-narrow.png') })
+  await button('完成').click()
+  checks.push('game rewards, disabled local access, selection, focus, background and mixed results')
+}
+
 async function checkLoginRecovery(page) {
   // Replace only this isolated process's provider calls. No SMS, account or
   // network service is used, even when exercising a successful login.
@@ -371,6 +431,7 @@ try {
   assert.equal((await readCustom()).startsAt, original.startsAt)
   checks.push('editing a custom title preserves the original schedule')
   await resize(530, 780)
+  await checkGameRewards(page, resize)
   await checkLoginRecovery(page)
   await app.evaluate(({ ipcMain }) => {
     ipcMain.removeHandler('games:list-version-summaries')

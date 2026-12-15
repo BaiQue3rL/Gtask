@@ -2,12 +2,14 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
 import ChecklistRows from './ChecklistRows.vue'
 import ChecklistEntry from './ChecklistEntry.vue'
+import CheckInAction from './CheckInAction.vue'
 import ModalLayer from './ModalLayer.vue'
 import { createPersonalRequests } from './personal-requests'
 import { nextChecklistClockUpdate } from './checklist-clock'
 import type {
   AppInfo,
   BackupSummary,
+  CheckInSettings,
   ChecklistCategory,
   ChecklistItem,
   ChecklistSection,
@@ -139,6 +141,8 @@ const editorOpen = ref(false)
 const recycleBinOpen = ref(false)
 const settingsOpen = ref(false)
 const settingsSection = ref<SettingsSection>('games')
+const checkInSettings = shallowRef<CheckInSettings | null>(null)
+const savingCheckInSettings = ref(false)
 const confirmationDialog = ref<ConfirmationDialogState | null>(null)
 const confirmationBusy = ref(false)
 interface SyncIntent {
@@ -705,8 +709,30 @@ async function loadArchivedItems(): Promise<void> {
   }
 }
 
-async function openSettings(): Promise<void> {
-  settingsSection.value = 'games'
+async function saveCheckInPreference(checked: boolean, gameId?: GameId): Promise<void> {
+  const settings = checkInSettings.value
+  if (!settings || savingCheckInSettings.value) return
+  const ids = new Set(settings.gameIds)
+  if (gameId) {
+    if (checked) ids.add(gameId)
+    else ids.delete(gameId)
+  }
+  savingCheckInSettings.value = true
+  try {
+    checkInSettings.value = await window.gtask.updateCheckInSettings({
+      gameIds: [...ids],
+      allowLocalTools: gameId ? settings.allowLocalTools : checked
+    })
+  } catch (error) {
+    showError(error)
+    checkInSettings.value = { ...settings }
+  } finally {
+    savingCheckInSettings.value = false
+  }
+}
+
+async function openSettings(section: SettingsSection = 'games'): Promise<void> {
+  settingsSection.value = section
   settingsOpen.value = true
   try {
     const [
@@ -714,15 +740,18 @@ async function openSettings(): Promise<void> {
       listedBackups,
       loadedRenderingMode,
       loadedUpdateSettings,
-      loadedCatalogStatus
+      loadedCatalogStatus,
+      loadedCheckIn
     ] = await Promise.all([
       window.gtask.listCredentialStatuses(),
       window.gtask.listBackups(),
       window.gtask.getRenderingModeState(),
       window.gtask.getSoftwareUpdateSettings(),
-      window.gtask.getRemoteCatalogUpdateStatus()
+      window.gtask.getRemoteCatalogUpdateStatus(),
+      window.gtask.getCheckInSettings()
     ])
     credentialStatuses.value = statuses
+    checkInSettings.value = loadedCheckIn
     backups.value = listedBackups
     await loadAllSyncSettings()
     renderingModeState.value = loadedRenderingMode
@@ -1212,6 +1241,7 @@ function showError(error: unknown): void {
         </button>
       </nav>
       <div class="sidebar-footer">
+        <CheckInAction :games="games" :icons="gameIcons" @settings="openSettings" />
         <button type="button" title="回收站" @click="recycleBinOpen = true">
           <span class="sidebar-action-label">
             <svg class="sidebar-action-icon sidebar-action-icon-recycle" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/></svg>
@@ -1219,7 +1249,7 @@ function showError(error: unknown): void {
           </span>
           <span class="sidebar-action-count">{{ archivedItems.length }}</span>
         </button>
-        <button type="button" title="设置" @click="openSettings">
+        <button type="button" title="设置" @click="openSettings()">
           <span class="sidebar-action-label">
             <svg class="sidebar-action-icon sidebar-action-icon-settings" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4A2 2 0 0 0 4 9.9l.2.1a2 2 0 0 1 1 1.7v.6a2 2 0 0 1-1 1.7l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.7v-.6a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2Z"/><circle cx="12" cy="12" r="3"/></svg>
             <span>设置</span>
@@ -1483,7 +1513,7 @@ function showError(error: unknown): void {
               </div>
               <div class="game-preference-table">
                 <div class="game-preference-header" aria-hidden="true">
-                  <span>游戏</span><span>显示</span><span>启动时同步</span>
+                  <span>游戏</span><span>显示</span><span>启动时同步</span><span>签到</span>
                 </div>
                 <div v-for="game in games" :key="game.id" class="game-preference-row">
                   <span class="settings-game-label"><img class="game-icon" :src="gameIcons[game.id]" alt="" aria-hidden="true">{{ game.name }}</span>
@@ -1505,6 +1535,35 @@ function showError(error: unknown): void {
                       :checked="syncSettingsByGame[game.id]?.autoSyncEnabled ?? false"
                       :aria-label="`启动后自动同步 ${game.name}`"
                       @change="saveAutoSyncPreference(game.id, ($event.target as HTMLInputElement).checked)"
+                    >
+                    <span class="toggle-switch" aria-hidden="true"><span class="toggle-switch-thumb"></span></span>
+                  </label>
+                  <label class="preference-toggle">
+                    <input
+                      class="toggle-switch-input" type="checkbox"
+                      :checked="checkInSettings?.gameIds.includes(game.id) ?? false"
+                      :disabled="!checkInSettings || savingCheckInSettings"
+                      :aria-label="`参与签到 ${game.name}`"
+                      @change="saveCheckInPreference(($event.target as HTMLInputElement).checked, game.id)"
+                    >
+                    <span class="toggle-switch" aria-hidden="true"><span class="toggle-switch-thumb"></span></span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="settings-section-block">
+                <h3 class="settings-heading">游戏签到</h3>
+                <div class="settings-box">
+                  <label class="software-update-toggle">
+                    <span>
+                      <strong>允许本机工具签到</strong>
+                      <small>仅限已勾选的游戏，允许查询和签到。不会定时执行。</small>
+                    </span>
+                    <input
+                      class="toggle-switch-input" type="checkbox" aria-label="允许本机工具签到"
+                      :checked="checkInSettings?.allowLocalTools ?? false"
+                      :disabled="!checkInSettings || savingCheckInSettings"
+                      @change="saveCheckInPreference(($event.target as HTMLInputElement).checked)"
                     >
                     <span class="toggle-switch" aria-hidden="true"><span class="toggle-switch-thumb"></span></span>
                   </label>

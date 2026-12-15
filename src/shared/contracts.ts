@@ -30,6 +30,44 @@ export type ScheduleKind = (typeof SCHEDULE_KINDS)[number]
 export const CREDENTIAL_PROVIDERS = ['miyoushe', 'kuro-community'] as const
 export type CredentialProvider = (typeof CREDENTIAL_PROVIDERS)[number]
 
+export interface CheckInSettings {
+  gameIds: GameId[]
+  allowLocalTools: boolean
+}
+
+export type CheckInMode = 'status' | 'check-in'
+export const CHECK_IN_MESSAGES = {
+  signed: '签到成功',
+  already_signed: '今日已签到',
+  not_signed: '今日未签到',
+  disabled: '未启用签到',
+  not_logged_in: '请先登录',
+  credential_unavailable: '暂时无法读取登录信息',
+  login_expired: '请重新登录',
+  no_role: '未绑定国服角色',
+  missing_month: '未能确认签到月份',
+  multiple_roles: '有多个角色，请在平台签到',
+  first_bind: '首次签到请在平台完成',
+  verification_required: '请在平台完成验证',
+  account_changed: '登录已变化，请重新查询',
+  unavailable: '暂时无法查询',
+  rejected: '平台未接受请求',
+  unconfirmed: '结果待确认，请在平台查看'
+} as const
+
+export type CheckInStatus = keyof typeof CHECK_IN_MESSAGES
+export interface CheckInResult {
+  gameId: GameId
+  status: CheckInStatus
+  code?: number
+}
+
+export interface CheckInReport {
+  mode: CheckInMode
+  checkedAt: string
+  results: CheckInResult[]
+}
+
 export const CODEX_WORKER_STRATEGIES = ['fixed'] as const
 export type CodexWorkerStrategy = (typeof CODEX_WORKER_STRATEGIES)[number]
 export const CODEX_WORKER_MODELS = [
@@ -576,6 +614,9 @@ export interface GtaskApi {
     requestContext?: SyncRequestContext
   ) => Promise<SyncResult>
   listCredentialStatuses: () => Promise<CredentialStatus[]>
+  getCheckInSettings: () => Promise<CheckInSettings>
+  updateCheckInSettings: (settings: CheckInSettings) => Promise<CheckInSettings>
+  checkIn: () => Promise<CheckInReport>
   startMiyousheQrLogin: () => Promise<MiyousheQrLoginState>
   pollMiyousheQrLogin: (sessionId: string) => Promise<MiyousheQrLoginState>
   cancelMiyousheQrLogin: (sessionId: string) => Promise<boolean>

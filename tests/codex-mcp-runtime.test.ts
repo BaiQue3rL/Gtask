@@ -61,6 +61,23 @@ describe('Codex MCP runtime', () => {
     )).toBe('icudtl.dat')
   })
 
+  it('passes the packaged client separately from the Node runtime used for MCP', () => {
+    const root = mkdtempSync(join(tmpdir(), 'gtask-launcher-'))
+    temporaryDirectories.push(root)
+    const options = {
+      integrationDirectory: root,
+      executablePath: join(root, 'gtask-mcp-node.exe'),
+      mcpScriptPath: join(root, 'local-mcp-server-cli.js'),
+      databasePath: join(root, 'gtask.sqlite'),
+      commandShellPath: 'cmd.exe'
+    }
+    expect(readFileSync(refreshCodexMcpLauncher(options), 'utf8')).not.toContain('--check-in-app')
+    const checkInAppPath = join(root, 'Gtask Desktop', 'Gtask.exe')
+    const script = readFileSync(refreshCodexMcpLauncher({ ...options, checkInAppPath }), 'utf8')
+    expect(script).toContain(`--database "${options.databasePath}" --check-in-app "${checkInAppPath}"`)
+    expect(() => refreshCodexMcpLauncher({ ...options, checkInAppPath: 'invalid"path' })).toThrow()
+  })
+
   it.runIf(process.platform === 'win32')(
     'missing MCP runtime exits silently without invoking Windows start',
     () => {
