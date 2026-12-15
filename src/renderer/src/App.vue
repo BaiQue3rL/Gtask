@@ -3,6 +3,7 @@ import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef, watch } fr
 import ChecklistRows from './ChecklistRows.vue'
 import ChecklistEntry from './ChecklistEntry.vue'
 import CheckInAction from './CheckInAction.vue'
+import DialogCloseButton from './DialogCloseButton.vue'
 import ModalLayer from './ModalLayer.vue'
 import { createPersonalRequests } from './personal-requests'
 import { nextChecklistClockUpdate } from './checklist-clock'
@@ -1427,7 +1428,7 @@ function showError(error: unknown): void {
       <form class="editor-modal" @submit.prevent="saveItem">
         <div class="modal-header">
           <div><p class="eyebrow">{{ selectedGame?.name }}</p><h2>{{ editingItem ? '编辑事项' : '新增事项' }}</h2></div>
-          <button class="close-button" type="button" aria-label="关闭事项编辑器" @click="editorOpen = false">×</button>
+          <DialogCloseButton aria-label="关闭事项编辑器" @click="editorOpen = false" />
         </div>
 
         <label>事项名称
@@ -1456,7 +1457,7 @@ function showError(error: unknown): void {
               :disabled="archivedItems.length === 0"
               @click="emptyRecycleBin"
             >清空回收站</button>
-            <button class="close-button" type="button" aria-label="关闭回收站" @click="recycleBinOpen = false">×</button>
+            <DialogCloseButton aria-label="关闭回收站" @click="recycleBinOpen = false" />
           </div>
         </div>
         <div class="recycle-list">
@@ -1476,7 +1477,7 @@ function showError(error: unknown): void {
         class="editor-modal recycle-modal settings-modal">
         <div class="modal-header">
           <h2>设置</h2>
-          <button class="close-button" type="button" aria-label="关闭设置" @click="closeSettings">×</button>
+          <DialogCloseButton aria-label="关闭设置" @click="closeSettings" />
         </div>
         <div class="settings-layout">
           <nav class="settings-nav" aria-label="设置分类">
@@ -1695,7 +1696,7 @@ function showError(error: unknown): void {
       <section class="prompt-modal login-required-modal">
         <div class="modal-header">
           <h2 id="login-required-title">需要登录</h2>
-          <button class="close-button" type="button" aria-label="取消登录" @click="pendingPersonalSyncIntent = null">×</button>
+          <DialogCloseButton aria-label="取消登录" @click="pendingPersonalSyncIntent = null" />
         </div>
         <p>同步进度需要登录{{ credentialProviderForGame(pendingPersonalSyncIntent.gameId) === 'kuro-community' ? '库街区' : '米游社' }}。</p>
         <div class="prompt-actions">
@@ -1719,13 +1720,11 @@ function showError(error: unknown): void {
               <h2 id="confirmation-title">{{ confirmationDialog.title }}</h2>
             </div>
           </div>
-          <button
-            class="close-button"
-            type="button"
+          <DialogCloseButton
             aria-label="取消操作"
             :disabled="confirmationBusy"
             @click="closeConfirmationDialog"
-          >×</button>
+          />
         </div>
         <p id="confirmation-message" class="confirmation-message">{{ confirmationDialog.message }}</p>
         <p id="confirmation-detail" class="confirmation-detail">{{ confirmationDialog.detail }}</p>

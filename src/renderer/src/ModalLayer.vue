@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
+import DialogCloseButton from './DialogCloseButton.vue'
 
 const error = defineModel<string>('error', { default: '' })
 defineEmits<{ dismiss: [] }>()
@@ -38,7 +39,7 @@ function wrapFocus(event: KeyboardEvent): void {
     <slot />
     <div v-if="error" class="dialog-error" role="alert">
       <span>{{ error }}</span>
-      <button type="button" aria-label="关闭提示" class="close-button" @click="error = ''">×</button>
+      <DialogCloseButton aria-label="关闭提示" @click="error = ''" />
     </div>
   </dialog>
 </template>

@@ -316,6 +316,18 @@ try {
   async function checkModalFocus(name) {
     const modal = page.getByRole('dialog', { name })
     await modal.waitFor()
+    const centered = await modal.locator('.modal-header .close-button').evaluate(button => {
+      const center = element => {
+        const { x, y, width, height } = element.getBoundingClientRect()
+        return [x + width / 2, y + height / 2]
+      }
+      const [x, y] = center(button)
+      const [iconX, iconY] = center(button.querySelector('svg path'))
+      const title = button.closest('.modal-header').firstElementChild
+      return Math.abs(iconX - x) < 0.5 && Math.abs(iconY - y) < 0.5 &&
+        Math.abs(center(title)[1] - y) < 0.5
+    })
+    assert.ok(centered, `${name}: misaligned close icon or heading`)
     for (const key of ['Tab', 'Shift+Tab', 'Shift+Tab', 'Tab', 'Tab']) {
       await page.keyboard.press(key)
       assert.ok(await modal.evaluate(node => node.contains(document.activeElement)), `${name}: ${key} escaped`)
@@ -323,7 +335,8 @@ try {
   }
   await page.getByTitle('设置', { exact: true }).click()
   await checkModalFocus('设置')
-  await page.screenshot({ path: join(root, 'settings.png') })
+  await page.getByRole('button', { name: '关闭设置', exact: true }).hover()
+  await page.screenshot({ path: join(root, 'settings.png'), animations: 'disabled' })
   await page.keyboard.press('Escape')
   await page.locator('dialog[open]').waitFor({ state: 'hidden' })
   assert.equal(await page.evaluate(() => document.activeElement.title), '设置')

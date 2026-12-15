@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import type { MiyousheQrLoginState } from '../../shared/contracts'
+import DialogCloseButton from './DialogCloseButton.vue'
 import ModalLayer from './ModalLayer.vue'
 import { userError } from './user-error'
 
@@ -60,7 +61,7 @@ onBeforeUnmount(() => {
     <section class="editor-modal login-modal">
       <div class="modal-header">
         <h2>米游社扫码登录</h2>
-        <button class="close-button" type="button" aria-label="关闭米游社登录" @click="close">×</button>
+        <DialogCloseButton aria-label="关闭米游社登录" @click="close" />
       </div>
       <p v-if="error" class="login-error" role="alert">{{ error }}</p>
       <div v-else-if="session" class="qr-login-content" role="status">

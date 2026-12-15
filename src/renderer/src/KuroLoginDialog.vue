@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
 import type { KuroCommunityRole } from '../../shared/contracts'
+import DialogCloseButton from './DialogCloseButton.vue'
 import ModalLayer from './ModalLayer.vue'
 import { kuroRoleKey } from './kuro-role-key'
 import { userError } from './user-error'
@@ -91,7 +92,7 @@ async function submit(): Promise<void> {
     <form class="editor-modal kuro-credential-modal" @submit.prevent="submit">
       <div class="modal-header">
         <h2>登录库街区</h2>
-        <button class="close-button" type="button" aria-label="关闭库街区登录" :disabled="busy" @click="dismiss">×</button>
+        <DialogCloseButton aria-label="关闭库街区登录" :disabled="busy" @click="dismiss" />
       </div>
       <div class="kuro-credential-form">
         <label v-if="phase === 'phone'">

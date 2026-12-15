@@ -3,6 +3,7 @@ import { computed, ref, shallowRef } from 'vue'
 import {
   CHECK_IN_MESSAGES, type CheckInReport, type GameId, type GameSummary
 } from '../../shared/contracts'
+import DialogCloseButton from './DialogCloseButton.vue'
 import ModalLayer from './ModalLayer.vue'
 import { personalCredentialProvider } from './sync-credential-notice'
 import { userError } from './user-error'
@@ -61,18 +62,16 @@ function settings(): void {
     <ModalLayer v-if="open" aria-labelledby="check-in-title" @dismiss="open = false">
       <section class="prompt-modal check-in-dialog">
         <div class="modal-header">
-          <div>
-            <h2 id="check-in-title">游戏签到</h2>
-            <p class="summary" role="status">
-              <template v-if="busy">正在核对今日状态并领取游戏奖励…</template>
-              <template v-else-if="error">{{ error }}</template>
-              <template v-else-if="!signed.length && needsLogin">请前往账号设置，每个平台登录一次即可</template>
-              <template v-else-if="!signed.length">今日签到状态待确认</template>
-              <template v-else>今日已签到 {{ signed.length }} / {{ results.length }} 款游戏</template>
-            </p>
-          </div>
-          <button class="close-button" type="button" aria-label="关闭签到结果" @click="open = false">×</button>
+          <h2 id="check-in-title">游戏签到</h2>
+          <DialogCloseButton aria-label="关闭签到结果" @click="open = false" />
         </div>
+        <p class="summary" role="status">
+          <template v-if="busy">正在核对今日状态并领取游戏奖励…</template>
+          <template v-else-if="error">{{ error }}</template>
+          <template v-else-if="!signed.length && needsLogin">请前往账号设置，每个平台登录一次即可</template>
+          <template v-else-if="!signed.length">今日签到状态待确认</template>
+          <template v-else>今日已签到 {{ signed.length }} / {{ results.length }} 款游戏</template>
+        </p>
         <div v-if="results.length" class="check-in-list">
           <div v-for="item in results" :key="item.gameId" class="check-in-row">
             <img class="game-icon" :src="icons[item.gameId]" alt="">
@@ -97,7 +96,8 @@ function settings(): void {
 <style scoped>
 .check-in-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--color-info); }
 .check-in-dialog { max-height: calc(100vh - 48px); overflow-y: auto; }
-.summary { margin: 6px 0 0; color: var(--color-neutral-foreground-3); font-size: 13px; }
+.modal-header { margin-bottom: 0; }
+.summary { margin: 0 0 20px; }
 .check-in-list {
   overflow: hidden;
   border: 1px solid var(--color-neutral-stroke-subtle);
