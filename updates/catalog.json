@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "revision": "2026-12-04.zenless-3.4-music-event",
-  "publishedAt": "2026-12-04T10:05:35.474Z",
+  "revision": "2026-12-13.wuthering-waves-3.8-federation-notices",
+  "publishedAt": "2026-12-13T10:01:33.785Z",
   "games": [
     {
       "gameId": "genshin",
@@ -2030,11 +2030,25 @@
           "remoteKey": "ww:event:3.8:new-federation-preregistration",
           "title": "新联邦预约",
           "startsAt": "2026-11-18T14:00:00+08:00",
-          "endsAt": "2026-12-22T04:00:00+08:00",
+          "endsAt": "2026-12-22T03:59:00+08:00",
           "sourceUrl": "https://newfederation.kurogames-global.com/",
           "category": "limited_event",
           "activityTags": [
             "web-event"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:3.8:new-federation-encounters",
+          "title": "新联邦风闻录",
+          "startsAt": "2026-12-12T14:00:00+08:00",
+          "endsAt": "2027-01-22T19:00:00+08:00",
+          "sourceUrl": "https://newfederation.kurogames-global.com/",
+          "category": "limited_event",
+          "activityTags": [
+            "web-event",
+            "sign-in"
           ],
           "scheduleKind": "fixed_window",
           "timeZone": "Asia/Shanghai"
