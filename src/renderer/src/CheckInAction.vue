@@ -66,6 +66,8 @@ function settings(): void {
             <p class="summary" role="status">
               <template v-if="busy">正在核对今日状态并领取游戏奖励…</template>
               <template v-else-if="error">{{ error }}</template>
+              <template v-else-if="!signed.length && needsLogin">请前往账号设置，每个平台登录一次即可</template>
+              <template v-else-if="!signed.length">今日签到状态待确认</template>
               <template v-else>今日已签到 {{ signed.length }} / {{ results.length }} 款游戏</template>
             </p>
           </div>

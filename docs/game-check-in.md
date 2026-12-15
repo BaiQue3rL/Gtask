@@ -37,5 +37,6 @@
 - `signed` 表示本次提交后查到已签，`already_signed` 表示原本已签或平台明确返回重复签到。均不代表游戏邮件已经到账。
 - `not_signed` 表示查询时未签。`disabled` 表示未参与签到。
 - `verification_required` 时该平台停止继续请求。首次绑定、角色不唯一等情况应交由用户在官方平台处理。
-- `not_logged_in` 和 `login_expired` 需要检查账号。`credential_unavailable` 只表示本机无法读取登录信息，不要因此重新登录。
+- `not_logged_in` 和 `login_expired` 需要用户在「设置 → 账号与数据」登录对应平台。米游社能查到角色时，签到仍可能返回登录失效。同一平台只需登录一次，无需先清除凭据。登录后用 `get_checkin_status` 复查。
+- `credential_unavailable` 表示本机无法读取完整登录信息，`network_error` 表示连接失败，`unavailable` 表示无法判定平台结果。这些情况都不能证明登录失效或当天未签。
 - `unconfirmed`、调用超时或回执丢失时，只用查询工具核实，避免重复提交。其他错误按实际结果报告，不自动重试。

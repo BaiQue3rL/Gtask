@@ -83,7 +83,9 @@ describe('game item check-in', () => {
 
   it('checks the exact CN roles, signs once, and confirms each item against a fresh read', async () => {
     const writes: { url: URL; headers: Headers; body: string }[] = []
+    const calls: { url: URL; init: RequestInit }[] = []
     const { service, requests } = fixture((url, init) => {
+      calls.push({ url, init })
       if (url.pathname.startsWith('/binding/')) return mi({ list: roles })
       const isKuro = url.hostname === 'api.kurobbs.com'
       const didSign = writes.some(w => w.url.pathname.split('/').at(-2) === url.pathname.split('/').at(-2))
@@ -96,6 +98,16 @@ describe('game item check-in', () => {
     expect(report.results.map(r => r.status)).toEqual(Array(4).fill('signed'))
     expect(requests).toHaveLength(14)
     expect(writes).toHaveLength(4)
+    // The Electron cookie jar can replace an explicit Cookie after a response
+    // sets cookies. A web Origin would also make Chromium preflight these calls.
+    for (const { url, init } of calls) {
+      const headers = new Headers(init.headers)
+      expect(init.credentials).toBe('omit')
+      expect(headers.has('origin')).toBe(false)
+      expect(headers.has('referer')).toBe(false)
+      if (url.hostname.endsWith('.mihoyo.com')) expect(headers.get('cookie')).toBe(cookie)
+      else expect(headers.get('token')).toBe(token)
+    }
     for (const [index, key] of platforms.entries()) {
       const { url, headers, body } = writes[index]
       expect(url.hostname).toBe(index === 2 ? 'act-nap-api.mihoyo.com' : 'api-takumi.mihoyo.com')
@@ -153,6 +165,38 @@ describe('game item check-in', () => {
       'unavailable', 'login_expired', 'login_expired', 'not_logged_in'
     ])
     expect(requests).toHaveLength(3)
+  })
+
+  it('separates a successful role lookup from an expired reward session and stops the affected provider', async () => {
+    writeCheckInSettings(directory, all)
+    const { service, requests } = fixture(url => {
+      if (url.pathname.startsWith('/binding/')) return mi({ list: roles })
+      if (url.pathname.endsWith('/info')) return mi(null, -100)
+      return ku(null, 220)
+    })
+    const { results } = await service.run('status', 'local')
+    expect(results.map(item => item.status)).toEqual(Array(4).fill('login_expired'))
+    expect(results.map(item => item.code)).toEqual([-100, -100, -100, 220])
+    expect(requests.map(url => url.pathname)).toEqual([
+      '/binding/api/getUserGameRolesByCookie', '/event/luna/hk4e/info',
+      '/event/ip', '/encourage/signIn/initSignInV2'
+    ])
+  })
+
+  it('reports transport failure separately from expired login and invalid platform data', async () => {
+    const { service, requests } = fixture(url => {
+      if (url.pathname.startsWith('/binding/')) return mi({ list: roles })
+      if (url.pathname.includes('/hk4e/')) throw new Error('net::ERR_FAILED ' + cookie)
+      if (url.pathname.includes('/hkrpg/')) return mi({})
+      if (url.pathname.endsWith('/info')) return mi({ is_sign: true })
+      return ku(null, 220)
+    })
+    const { results } = await service.run('check-in', 'manual')
+    expect(results.map(item => item.status)).toEqual([
+      'network_error', 'unavailable', 'already_signed', 'login_expired'
+    ])
+    expect(JSON.stringify(results)).not.toContain(cookie)
+    expect(requests.some(url => /\/(sign|v2)$/.test(url.pathname))).toBe(false)
   })
 
   it('does not mistake local decryption errors or incomplete credentials for expired logins', async () => {

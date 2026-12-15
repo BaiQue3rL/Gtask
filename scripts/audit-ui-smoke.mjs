@@ -1,6 +1,7 @@
 // Run after pnpm build. Supply --playwright-module when Playwright is bundled elsewhere.
 import assert from 'node:assert/strict'
-import { mkdirSync, mkdtempSync, readdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs'
+import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { createRequire } from 'node:module'
@@ -78,6 +79,64 @@ async function inspectField(field, name, value) {
   await capture('blurred')
 }
 
+// Exercise the installed Chromium transport. Plain fetch mocks miss preflights
+// and replacement of the explicit login by cookies from the role response.
+async function checkRewardTransport(page) {
+  const cookie = 'cookie_token_v2=isolated-test'
+  const calls = []
+  const roles = ['hk4e_cn', 'hkrpg_cn', 'nap_cn'].map((game_biz, index) =>
+    ({ game_biz, game_uid: String(1000 + index), region: 'cn_test' }))
+  const signed = new Set(['hkrpg', 'zzz'])
+  let expired = false
+  const server = createServer((request, response) => {
+    const path = new URL(request.url, 'http://localhost').pathname
+    const game = path.split('/').at(-2)
+    calls.push([request.method, path, request.headers.cookie === cookie])
+    response.setHeader('Set-Cookie', 'server_session=fixture; Path=/')
+    response.setHeader('Content-Type', 'application/json')
+    if (path.startsWith('/binding/')) response.end(JSON.stringify({ retcode: 0, data: { list: roles } }))
+    else if (expired) response.end(JSON.stringify({ retcode: -100 }))
+    else if (path.endsWith('/sign') && request.method === 'POST') {
+      signed.add(game)
+      response.end(JSON.stringify({ retcode: 0, data: { success: 0 } }))
+    } else response.end(JSON.stringify({ retcode: 0, data: { is_sign: signed.has(game) } }))
+  })
+  await new Promise((resolve, reject) => server.once('error', reject).listen(0, '127.0.0.1', resolve))
+  const file = join(userData, 'credentials', 'miyoushe.bin')
+  try {
+    const encrypted = await app.evaluate(({ session, safeStorage }, { base, cookie }) => {
+      const partition = session.fromPartition('game-check-in', { cache: false })
+      partition.webRequest.onBeforeRequest((details, next) => next({ cancel: !details.url.startsWith(base) }))
+      const fetch = partition.fetch.bind(partition)
+      Object.defineProperty(partition, 'fetch', { value: (input, init) =>
+        fetch(base + new URL(input).pathname.slice(1), init) })
+      return safeStorage.encryptString(JSON.stringify({ kind: 'cookie', value: cookie })).toString('base64')
+    }, { base: `http://127.0.0.1:${server.address().port}/`, cookie })
+    mkdirSync(join(userData, 'credentials'), { recursive: true })
+    writeFileSync(file, Buffer.from(encrypted, 'base64'), { flag: 'wx' })
+    try {
+      const report = await page.evaluate(() => window.gtask.checkIn())
+      assert.deepEqual(report.results.map(item => item.status), ['signed', 'already_signed', 'already_signed', 'not_logged_in'])
+      assert.deepEqual(calls.map(([method]) => method), ['GET', 'GET', 'POST', 'GET', 'GET', 'GET'])
+      assert.equal(calls[2][1], '/event/luna/hk4e/sign')
+      assert.ok(calls.every(([, , correctCookie]) => correctCookie))
+      expired = true
+      await page.getByRole('button', { name: '一键签到', exact: true }).click()
+      const dialog = page.getByRole('dialog', { name: '游戏签到' })
+      await dialog.getByText('请前往账号设置，每个平台登录一次即可').waitFor()
+      assert.equal(await dialog.getByText('登录已失效，请重新登录', { exact: true }).count(), 3)
+      assert.equal(calls.length, 8)
+      await page.screenshot({ path: join(root, 'check-in-expired.png') })
+      await dialog.getByRole('button', { name: '完成' }).click()
+      checks.push('Chromium loopback: role cookies, query, submit, confirm, shared login failure')
+    } finally {
+      unlinkSync(file)
+    }
+  } finally {
+    server.close()
+  }
+}
+
 async function checkGameRewards(page, resize) {
   const button = name => page.getByRole('button', { name, exact: true })
   const permission = page.getByRole('checkbox', { name: '允许本机工具签到' })
@@ -114,6 +173,7 @@ async function checkGameRewards(page, resize) {
   await zenless.locator('..').click()
   await page.waitForFunction(async () => (await window.gtask.getCheckInSettings()).gameIds.length === 4)
   await button('关闭设置').click()
+  await checkRewardTransport(page)
   await app.evaluate(({ ipcMain }) => {
     ipcMain.removeHandler('check-in:run')
     ipcMain.handle('check-in:run', () => new Promise(resolve => {

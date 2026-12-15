@@ -26,16 +26,24 @@ function fields(value: unknown): Fields {
   return value as Fields
 }
 
-// Only these adapters know the remote URLs. Never return arbitrary response
-// text, headers or network errors across the renderer / local tool boundary.
+// A web Origin triggers a CORS preflight in Electron. Use desktop requests
+// with only the explicit vault credentials. Otherwise Chromium can replace
+// the Cookie header with cookies set by the preceding role lookup.
 async function request(fetcher: typeof fetch, url: string, headers: Record<string, string>, body?: string) {
-  const response = await fetcher(url, {
-    method: body === undefined ? 'GET' : 'POST',
-    redirect: 'error',
-    signal: AbortSignal.timeout(9_000),
-    headers: { ...headers, 'cache-control': 'no-cache' },
-    body
-  })
+  let response: Response
+  try {
+    response = await fetcher(url, {
+      method: body === undefined ? 'GET' : 'POST',
+      credentials: 'omit',
+      redirect: 'error',
+      signal: AbortSignal.timeout(9_000),
+      headers: { ...headers, 'cache-control': 'no-cache' },
+      body
+    })
+  } catch {
+    // Never propagate transport errors containing URLs or account details.
+    throw new CheckInError('network_error')
+  }
   if (response.status === 401) throw new CheckInError('login_expired')
   if ([403, 429].includes(response.status) || response.headers.get('x-rpc-aigis')) {
     throw new CheckInError('verification_required')
@@ -100,9 +108,7 @@ export function miyousheCheckIn(
     'x-rpc-app_version': '2.109.0',
     'x-rpc-client_type': '5',
     'x-rpc-signgame': game.key,
-    'content-type': 'application/json',
-    origin: 'https://act.mihoyo.com',
-    referer: 'https://act.mihoyo.com/'
+    'content-type': 'application/json'
   })
   return {
     async status() {
@@ -141,8 +147,6 @@ export async function kuroCheckIn(credential: CredentialPayload, fetcher: typeof
     token, did, source: 'ios', version: '3.1.3',
     'user-agent': KURO_IOS_USER_AGENT,
     devCode: await resolveKuroIosDevCode(fetcher),
-    origin: 'https://web-static.kurobbs.com',
-    referer: 'https://web-static.kurobbs.com/',
     'content-type': 'application/x-www-form-urlencoded; charset=utf-8'
   }
   let month: string | undefined

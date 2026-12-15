@@ -55,7 +55,7 @@ async function perform(
   try {
     await client.submit()
   } catch (error) {
-    if (error instanceof CheckInError && error.status !== 'unavailable') throw error
+    if (error instanceof CheckInError && !['unavailable', 'network_error'].includes(error.status)) throw error
   }
   assertCurrent()
   let verified = false
