@@ -493,6 +493,10 @@ describe('remote catalog update', () => {
       lastSuccessfulManualCheckAt: '2026-08-11T11:00:00.000Z'
     })
     expect(readRemoteCatalogUpdateState(filePath)).toEqual(written)
+    writeRemoteCatalogUpdateState(filePath, { ...written, lastAutomaticCheckFailed: true })
+    expect(readRemoteCatalogUpdateState(filePath)).toEqual({ ...written, lastAutomaticCheckFailed: true })
+    writeRemoteCatalogUpdateState(filePath, { ...written, lastAutomaticCheckFailed: false })
+    expect(readRemoteCatalogUpdateState(filePath)).toEqual(written)
   })
 
   it('reuses the user-selected repository policy without adding hidden fallbacks', () => {

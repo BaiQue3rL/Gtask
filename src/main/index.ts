@@ -76,9 +76,10 @@ import {
 } from './remote-catalog-update'
 import {
   MANUAL_REMOTE_CATALOG_COOLDOWN_MS,
-  automaticRemoteCheckDelay,
+  automaticSoftwareCheckDelay,
   remoteCheckCooldownRemaining
 } from './remote-check-cooldown'
+import { RemoteCatalogScheduler } from './remote-catalog-scheduler'
 import { migrateLegacyAppDataPaths } from './data-paths'
 import {
   getPersonalSyncTargets,
@@ -165,7 +166,6 @@ let periodTimer: ReturnType<typeof setInterval> | null = null
 let externalChangeTimer: ReturnType<typeof setInterval> | null = null
 let aiJobProgressTimer: ReturnType<typeof setInterval> | null = null
 let softwareUpdateTimer: ReturnType<typeof setTimeout> | null = null
-let remoteCatalogUpdateTimer: ReturnType<typeof setTimeout> | null = null
 const aiJobProgressSignatures = new Map<string, string>()
 let codexScheduleWorkerPool: CodexScheduleWorkerPool | null = null
 let credentialVault: CredentialVault | null = null
@@ -233,11 +233,12 @@ function shutdownApplicationRuntime(): void {
   aiJobProgressTimer = null
   if (softwareUpdateTimer) clearTimeout(softwareUpdateTimer)
   softwareUpdateTimer = null
-  if (remoteCatalogUpdateTimer) clearTimeout(remoteCatalogUpdateTimer)
-  remoteCatalogUpdateTimer = null
+  remoteCatalogScheduler.setEnabled(false)
   if (app.isReady()) {
     powerMonitor.removeListener('resume', maintainChecklistTimeState)
     powerMonitor.removeListener('unlock-screen', maintainChecklistTimeState)
+    powerMonitor.removeListener('resume', rescheduleRemoteCatalog)
+    powerMonitor.removeListener('unlock-screen', rescheduleRemoteCatalog)
   }
   aiJobProgressSignatures.clear()
 
@@ -330,23 +331,23 @@ function cacheRemoteCatalogState(state: RemoteCatalogUpdateState): RemoteCatalog
 }
 
 const remoteCatalogFlight = new SingleFlight<RemoteCatalogCheckResult>()
-async function checkForRemoteCatalogUpdate(automatic: boolean): Promise<RemoteCatalogCheckResult> {
-  const result = await remoteCatalogFlight.run(() => performRemoteCatalogUpdate(automatic))
-  if (!automatic && result.outcome !== 'cooldown' &&
-    (!remoteCatalogUpdateState.lastSuccessfulManualCheckAt ||
-      Date.parse(remoteCatalogUpdateState.lastSuccessfulManualCheckAt) < Date.parse(result.checkedAt))) {
-    remoteCatalogUpdateState = cacheRemoteCatalogState({ ...remoteCatalogUpdateState,
-      lastSuccessfulManualCheckAt: new Date().toISOString() })
-    return { ...result, manualRetryAt: getRemoteCatalogUpdateStatus().manualRetryAt }
-  }
-  return result
+const remoteCatalogScheduler = new RemoteCatalogScheduler(
+  () => remoteCatalogUpdateState,
+  () => checkForRemoteCatalogUpdate(true),
+  (timing) => {
+    remoteCatalogUpdateState = cacheRemoteCatalogState({ ...remoteCatalogUpdateState, ...timing })
+  },
+  (error) => reportBackgroundError('后台更新公共清单', error)
+)
+
+function rescheduleRemoteCatalog(): void {
+  remoteCatalogScheduler.schedule()
 }
 
-async function performRemoteCatalogUpdate(automatic: boolean): Promise<RemoteCatalogCheckResult> {
-  if (!remoteCatalogUpdateService || !appDatabase) throw new Error('公共清单更新服务尚未初始化')
-  const reference = new Date()
-  getRemoteCatalogUpdateStatus(reference)
+async function checkForRemoteCatalogUpdate(automatic: boolean): Promise<RemoteCatalogCheckResult> {
+  // A throttled button click must not consume a scheduled background check.
   if (!automatic) {
+    const reference = new Date()
     const status = getRemoteCatalogUpdateStatus(reference)
     if (status.manualRetryAt) {
       return {
@@ -363,20 +364,23 @@ async function performRemoteCatalogUpdate(automatic: boolean): Promise<RemoteCat
       }
     }
   }
-  if (automatic) {
+  const result = await remoteCatalogFlight.run(performRemoteCatalogUpdate)
+  if (!automatic) {
     remoteCatalogUpdateState = cacheRemoteCatalogState({
       ...remoteCatalogUpdateState,
-      lastAutomaticCheckAt: reference.toISOString()
+      lastSuccessfulManualCheckAt: new Date().toISOString()
     })
+    return { ...result, manualRetryAt: getRemoteCatalogUpdateStatus().manualRetryAt }
   }
+  return result
+}
+
+async function performRemoteCatalogUpdate(): Promise<RemoteCatalogCheckResult> {
+  if (!remoteCatalogUpdateService || !appDatabase || isShuttingDown) throw new Error('公共清单更新服务尚未初始化')
+  const reference = new Date()
+  getRemoteCatalogUpdateStatus(reference)
   const update = await remoteCatalogUpdateService.check(remoteCatalogUpdateState, reference)
   if (!update) {
-    if (!automatic) {
-      remoteCatalogUpdateState = cacheRemoteCatalogState({
-        ...remoteCatalogUpdateState,
-        lastSuccessfulManualCheckAt: reference.toISOString()
-      })
-    }
     return {
       outcome: 'up_to_date',
       revision: remoteCatalogUpdateState.revision,
@@ -392,14 +396,11 @@ async function performRemoteCatalogUpdate(automatic: boolean): Promise<RemoteCat
   }
   if (!appDatabase || isShuttingDown) throw new Error('应用正在退出')
   const merge = appDatabase.applyRemoteCatalogFeed(update.feed)
-  remoteCatalogUpdateState = cacheRemoteCatalogState({
+  remoteCatalogUpdateState = {
+    ...remoteCatalogUpdateState,
     ...appDatabase.getRemoteCatalogReceipt()!,
-    providerId: update.providerId,
-    lastAutomaticCheckAt: remoteCatalogUpdateState.lastAutomaticCheckAt,
-    lastSuccessfulManualCheckAt: automatic
-      ? remoteCatalogUpdateState.lastSuccessfulManualCheckAt
-      : reference.toISOString()
-  })
+    providerId: update.providerId
+  }
   applicationLogger?.info('remote_catalog_updated', {
     revision: remoteCatalogUpdateState.revision,
     publishedAt: update.feed.publishedAt,
@@ -460,7 +461,7 @@ async function checkForSoftwareUpdate(automatic: boolean): Promise<SoftwareUpdat
 
 function scheduleStartupUpdateCheck(): void {
   if (!softwareUpdateSettings.autoCheckEnabled || softwareUpdateTimer) return
-  const delay = automaticRemoteCheckDelay(
+  const delay = automaticSoftwareCheckDelay(
     softwareUpdateSettings.lastAutomaticCheckAt,
     new Date(),
     2_000
@@ -470,23 +471,6 @@ function scheduleStartupUpdateCheck(): void {
     void checkForSoftwareUpdate(true).catch((error) => {
       // Automatic checks never interrupt startup or surface transient network errors.
       reportBackgroundError('后台检查更新', error)
-    })
-  }, delay)
-}
-
-function scheduleStartupRemoteCatalogUpdate(): void {
-  if (!softwareUpdateSettings.autoCheckEnabled || remoteCatalogUpdateTimer) return
-  const delay = automaticRemoteCheckDelay(
-    remoteCatalogUpdateState.lastAutomaticCheckAt,
-    new Date(),
-    750
-  )
-  remoteCatalogUpdateTimer = setTimeout(() => {
-    remoteCatalogUpdateTimer = null
-    void checkForRemoteCatalogUpdate(true).catch((error) => {
-      // The last valid persistent baseline remains active when every remote
-      // source fails or a payload cannot pass validation/transaction checks.
-      reportBackgroundError('后台更新公共清单', error)
     })
   }, delay)
 }
@@ -850,7 +834,7 @@ function createWindow(): void {
       }
     })
     scheduleStartupUpdateCheck()
-    scheduleStartupRemoteCatalogUpdate()
+    remoteCatalogScheduler.setEnabled(softwareUpdateSettings.autoCheckEnabled && !isShuttingDown)
   })
   mainWindow.webContents.on('render-process-gone', (_event, details) => {
     applicationLogger?.error('renderer_process_gone', details)
@@ -896,10 +880,8 @@ function registerIpcHandlers(): void {
     configureSoftwareUpdateService()
     if (softwareUpdateTimer) clearTimeout(softwareUpdateTimer)
     softwareUpdateTimer = null
-    if (remoteCatalogUpdateTimer) clearTimeout(remoteCatalogUpdateTimer)
-    remoteCatalogUpdateTimer = null
     scheduleStartupUpdateCheck()
-    scheduleStartupRemoteCatalogUpdate()
+    remoteCatalogScheduler.setEnabled(softwareUpdateSettings.autoCheckEnabled && !isShuttingDown)
     return softwareUpdateSettings
   })
   ipcMain.handle('software-update:check', () => checkForSoftwareUpdate(false))
@@ -1342,6 +1324,8 @@ if (checkInSwitch) {
     createWindow()
     powerMonitor.on('resume', maintainChecklistTimeState)
     powerMonitor.on('unlock-screen', maintainChecklistTimeState)
+    powerMonitor.on('resume', rescheduleRemoteCatalog)
+    powerMonitor.on('unlock-screen', rescheduleRemoteCatalog)
     periodTimer = setInterval(maintainChecklistTimeState, 15_000)
     let lastDataVersion = appDatabase.getDataVersion()
     let lastChecklistRevision = appDatabase.getChecklistRevision()

@@ -760,6 +760,7 @@ async function openSettings(section: SettingsSection = 'games'): Promise<void> {
     renderingModeMessage.value = ''
     softwareUpdateSettings.value = loadedUpdateSettings
     softwareUpdateMessage.value = ''
+    clockNow.value = Date.now()
     remoteCatalogManualRetryAt.value = loadedCatalogStatus.manualRetryAt
     remoteCatalogUpdateMessage.value = ''
   } catch (error) {
@@ -941,6 +942,7 @@ async function checkRemoteCatalogUpdate(): Promise<void> {
   try {
     const result: RemoteCatalogCheckResult = await window.gtask.checkRemoteCatalogUpdate()
     remoteCatalogUpdateMessage.value = result.message
+    clockNow.value = Date.now()
     remoteCatalogManualRetryAt.value = result.manualRetryAt
   } catch (error) {
     remoteCatalogUpdateMessage.value = '暂时无法更新活动和任务，请稍后重试'

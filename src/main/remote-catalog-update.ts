@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { writeFileAtomically } from './atomic-file'
+import type { CatalogCheckTiming } from './remote-catalog-scheduler'
 import { readBoundedJson, type BoundedResponse } from './bounded-response'
 import { createHash } from 'node:crypto'
 import { z } from 'zod'
@@ -202,12 +203,11 @@ const remoteCatalogFeedSchema = z.object({
 export type RemoteCatalogFeed = z.infer<typeof remoteCatalogFeedSchema>
 export type RemoteCatalogGameUpdate = RemoteCatalogFeed['games'][number]
 
-export interface RemoteCatalogUpdateState {
+export interface RemoteCatalogUpdateState extends CatalogCheckTiming {
   contentHash?: string | null
   revision: string | null
   publishedAt: string | null
   providerId: string | null
-  lastAutomaticCheckAt: string | null
   lastSuccessfulManualCheckAt: string | null
 }
 
@@ -237,6 +237,7 @@ export function readRemoteCatalogUpdateState(filePath: string): RemoteCatalogUpd
         && Number.isFinite(Date.parse(value.lastAutomaticCheckAt))
         ? new Date(value.lastAutomaticCheckAt).toISOString()
         : null,
+      ...(value.lastAutomaticCheckFailed === true ? { lastAutomaticCheckFailed: true } : {}),
       lastSuccessfulManualCheckAt: typeof value.lastSuccessfulManualCheckAt === 'string'
         && Number.isFinite(Date.parse(value.lastSuccessfulManualCheckAt))
         ? new Date(value.lastSuccessfulManualCheckAt).toISOString()
@@ -262,6 +263,7 @@ export function writeRemoteCatalogUpdateState(
       && Number.isFinite(Date.parse(state.lastAutomaticCheckAt))
       ? new Date(state.lastAutomaticCheckAt).toISOString()
       : null,
+    ...(state.lastAutomaticCheckFailed ? { lastAutomaticCheckFailed: true } : {}),
     lastSuccessfulManualCheckAt: state.lastSuccessfulManualCheckAt
       && Number.isFinite(Date.parse(state.lastSuccessfulManualCheckAt))
       ? new Date(state.lastSuccessfulManualCheckAt).toISOString()
