@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "revision": "2026-12-13.wuthering-waves-3.8-federation-notices",
-  "publishedAt": "2026-12-13T10:01:33.785Z",
+  "revision": "2026-12-16.genshin-7.3-first-half",
+  "publishedAt": "2026-12-16T10:00:00.000Z",
   "games": [
     {
       "gameId": "genshin",
@@ -445,6 +445,62 @@
           "activityTags": [
             "web-event",
             "collection"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:7.3:the-world-she-loves-quest-rewards",
+          "title": "「她所眷爱的世界」魔神任务限时奖励",
+          "startsAt": "2026-12-16T11:00:00+08:00",
+          "endsAt": "2027-01-26T14:59:00+08:00",
+          "sourceUrl": "https://ys.mihoyo.com/main/m/news/detail/168334",
+          "category": "limited_event",
+          "activityTags": [
+            "quest",
+            "story"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:7.3:forging-realm",
+          "title": "铸境研炼·奕思巧战",
+          "startsAt": "2026-12-16T11:00:00+08:00",
+          "endsAt": "2027-01-27T06:00:00+08:00",
+          "sourceUrl": "https://www.miyoushe.com/ys/article/80247756",
+          "category": "limited_event",
+          "activityTags": [
+            "card",
+            "challenge"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:7.3:spot-the-differences",
+          "title": "详寻殊异之理",
+          "startsAt": "2026-12-18T10:00:00+08:00",
+          "endsAt": "2026-12-28T03:59:00+08:00",
+          "sourceUrl": "https://www.miyoushe.com/zzz/article/80299010",
+          "category": "limited_event",
+          "activityTags": [
+            "puzzle",
+            "challenge"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:7.3:song-of-wind-and-flowers",
+          "title": "风之歌与花之名",
+          "startsAt": "2026-12-31T10:00:00+08:00",
+          "endsAt": "2027-01-18T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/881485098325641776?group_id=201765",
+          "category": "limited_event",
+          "activityTags": [
+            "festival",
+            "challenge"
           ],
           "scheduleKind": "fixed_window",
           "timeZone": "Asia/Shanghai"

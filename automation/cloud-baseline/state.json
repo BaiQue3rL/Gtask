@@ -237,6 +237,23 @@
       ],
       "firstHalfSources": [],
       "checkedAt": "2026-12-02T10:06:49.227Z"
+    },
+    {
+      "gameId": "genshin",
+      "periodKey": "7.3",
+      "startsAt": "2026-12-16T11:00:00+08:00",
+      "endsAt": "2027-01-27T06:00:00+08:00",
+      "firstHalfEndsAt": "2027-01-05T17:59:00+08:00",
+      "versionSources": [
+        "https://www.miyoushe.com/ys/article/80246600",
+        "https://ys.mihoyo.com/main/news/detail/168367",
+        "https://www.taptap.cn/moment/881485098325641776?group_id=201765"
+      ],
+      "firstHalfSources": [
+        "https://ys.mihoyo.com/main/news/detail/168365",
+        "https://www.taptap.cn/moment/881485098325641776?group_id=201765"
+      ],
+      "checkedAt": "2026-12-16T10:00:00.000Z"
     }
   ],
   "scheduleGaps": [
@@ -460,6 +477,24 @@
       "evidencePath": "catalog-research/cloud/wuthering-waves-3-8-second-half-20261203.json",
       "completedAt": "2026-12-03T10:09:40.220Z",
       "notes": "恢复四项下半活动原键，补录上半开放且仍有效的新联邦预约；活动后续公告与预约截止由12月13日定向补查接续。历史周期及地图缺口沿旧节点保留。"
+    },
+    {
+      "key": "genshin/7.2/version_end",
+      "gameId": "genshin",
+      "periodKey": "7.2",
+      "node": "version_end",
+      "boundaryAt": "2026-12-16T06:00:00+08:00",
+      "status": "published",
+      "attempts": 1,
+      "updatedAt": "2026-12-16T10:00:00.000Z",
+      "retryAt": null,
+      "branch": "codex/cloud-baseline/genshin-7-2-version-end-20261216",
+      "pullRequestUrl": null,
+      "catalogRevision": "2026-12-16.genshin-7.3-first-half",
+      "catalogSha256": "01dc332fbc33b224e863f907ecf03ae23bcb7737655b1f71cec7fb3365c7d118",
+      "evidencePath": "catalog-research/cloud/genshin-7-2-version-end-20261216.json",
+      "completedAt": "2026-12-16T10:00:00.000Z",
+      "notes": "国服7.3已开，增补四个独立限时项目；两项7.2跨版本活动保留；常规周期及公开探索地图目录无变更。"
     }
   ],
   "followUps": [

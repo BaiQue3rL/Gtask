@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "gameId": "genshin",
+  "nodeKeys": [
+    "genshin/7.2/version_end"
+  ],
+  "checkedAt": "2026-12-16T10:00:00.000Z",
+  "baseMainSha": "cdec5fa4d8f51947b6513390e5532a21b13de70c",
+  "scope": "原神国服7.2→7.3版更，覆盖当前上半活动、跨期旧活动、周期与地图，并核对上半研究边界。",
+  "sources": [
+    "https://www.taptap.cn/app/168332/topic?sort=created&type=official",
+    "https://www.miyoushe.com/ys/?crawler=googlebot",
+    "https://www.taptap.cn/moment/881485098325641776?group_id=201765",
+    "https://img2-tc.tapimg.com/moment/etag/tc_1797215200542_c54493e21a9039f5.jpg/_tap_ugc.jpg",
+    "https://www.miyoushe.com/ys/article/80246600",
+    "https://ys.mihoyo.com/main/news/detail/168367",
+    "https://www.miyoushe.com/zzz/article/80292337",
+    "https://ys.mihoyo.com/main/news/detail/168365",
+    "https://ys.mihoyo.com/main/m/news/detail/168334",
+    "https://www.miyoushe.com/zzz/article/80299010",
+    "https://www.miyoushe.com/ys/article/80247756",
+    "https://www.taptap.cn/moment/881855009971506264",
+    "https://www.miyoushe.com/ys/article/79287284",
+    "https://www.miyoushe.com/ys/article/79232315"
+  ],
+  "priorEvidence": [
+    "catalog-research/cloud/genshin-7-2-second-half-20261124.json",
+    "catalog-research/cloud/genshin-7-2-long-night-20261204.json"
+  ],
+  "decisions": [
+    {
+      "key": "event:7.3:the-world-she-loves-quest-rewards",
+      "status": "resolved",
+      "adoptedValue": {
+        "title": "「她所眷爱的世界」魔神任务限时奖励",
+        "startsAt": "2026-12-16T11:00:00+08:00",
+        "endsAt": "2027-01-26T14:59:00+08:00"
+      },
+      "sources": [
+        "https://ys.mihoyo.com/main/m/news/detail/168334",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1797215200542_c54493e21a9039f5.jpg/_tap_ugc.jpg",
+        "https://www.miyoushe.com/zzz/article/80292337",
+        "https://www.miyoushe.com/ys/article/80246600"
+      ],
+      "timeBasis": "nominal_maintenance",
+      "reason": "7.3版与对应任务已开放；海报列限时620原石等，任务第七、八幕本身常驻。开始采用06:00＋预计5小时的公告基准，非实测开服；截止为奖励专属时刻。"
+    },
+    {
+      "key": "event:7.3:forging-realm",
+      "status": "resolved",
+      "adoptedValue": {
+        "title": "铸境研炼·奕思巧战",
+        "startsAt": "2026-12-16T11:00:00+08:00",
+        "endsAt": "2027-01-27T06:00:00+08:00"
+      },
+      "sources": [
+        "https://www.miyoushe.com/ys/article/80247756",
+        "https://www.miyoushe.com/ys/article/80246600",
+        "https://www.miyoushe.com/zzz/article/80292337"
+      ],
+      "timeBasis": "nominal_maintenance",
+      "reason": "「7.3版本期间持续开放」。开始为开服公告基准，截止按原神国服12月16日06:00停服锚点＋既有42日周期，到1月27日06:00；非7.4独立维护公告。"
+    },
+    {
+      "key": "event:7.3:spot-the-differences",
+      "status": "resolved",
+      "adoptedValue": {
+        "title": "详寻殊异之理",
+        "startsAt": "2026-12-18T10:00:00+08:00",
+        "endsAt": "2026-12-28T03:59:00+08:00"
+      },
+      "sources": [
+        "https://www.miyoushe.com/zzz/article/80299010",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1797215200542_c54493e21a9039f5.jpg/_tap_ugc.jpg"
+      ],
+      "timeBasis": "exact",
+      "reason": "国服单项规则与上半海报一致；要求冒险等阶20和蒙德序章第三幕，其余剧情与世界任务仅推荐。"
+    },
+    {
+      "key": "event:7.3:song-of-wind-and-flowers",
+      "status": "resolved",
+      "adoptedValue": {
+        "title": "风之歌与花之名",
+        "startsAt": "2026-12-31T10:00:00+08:00",
+        "endsAt": "2027-01-18T03:59:00+08:00"
+      },
+      "sources": [
+        "https://www.taptap.cn/moment/881485098325641776?group_id=201765",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1797215200542_c54493e21a9039f5.jpg/_tap_ugc.jpg",
+        "https://ys.mihoyo.com/main/news/detail/168367"
+      ],
+      "timeBasis": "exact",
+      "reason": "国服活动速递第一期原图第07项明确完整起止。12月31日在当前上半内；活动跨下半继续开放。"
+    },
+    {
+      "key": "7.3:calendar",
+      "status": "resolved",
+      "sources": [
+        "https://www.miyoushe.com/ys/article/80246600",
+        "https://ys.mihoyo.com/main/news/detail/168367",
+        "https://www.miyoushe.com/zzz/article/80292337",
+        "https://ys.mihoyo.com/main/news/detail/168365",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1797215200542_c54493e21a9039f5.jpg/_tap_ugc.jpg"
+      ],
+      "timeBasis": "nominal_maintenance",
+      "reason": "官方维护06:00开始预计5小时，客服帖确认已开放；首期官宣17:59结束，以1月5日17:59作上半排期边界。版本结束暂用国服42日停服锚点推至1月27日06:00，后续官宣例外校正，不发布常规version_window。"
+    },
+    {
+      "key": "7.3:cycles",
+      "status": "verified_unchanged",
+      "sources": [
+        "https://ys.mihoyo.com/main/news/detail/168367",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1797215200542_c54493e21a9039f5.jpg/_tap_ugc.jpg"
+      ],
+      "reason": "第一期海报幽境危战12月23日10:00至1月26日03:59，与7月8日10:00锚点、42天频率和33.75天时长的独占终点1月26日04:00相符；紊乱爆发为玩法子窗口。剧诗1月1日、螺旋1月16日符合每月既有规则。"
+    },
+    {
+      "key": "7.3:exploration",
+      "status": "verified_unchanged",
+      "sources": [
+        "https://ys.mihoyo.com/main/news/detail/168367",
+        "https://www.taptap.cn/moment/881485098325641776?group_id=201765",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1797215200542_c54493e21a9039f5.jpg/_tap_ugc.jpg"
+      ],
+      "reason": "官方更新无新增正式探索区域/子区域；新秘境影蚀的遗伤位于现有新基捷城，尘歌壶洞天形态是独立家园内容。"
+    },
+    {
+      "key": "7.2:active-carryovers",
+      "status": "verified_unchanged",
+      "sources": [
+        "https://www.miyoushe.com/ys/article/79287284",
+        "https://www.miyoushe.com/ys/article/79232315",
+        "https://www.taptap.cn/moment/881485098325641776?group_id=201765"
+      ],
+      "reason": "砺行修远保留至1月25日03:59，晶石如林生长之地保留至1月26日14:59；长夜已截止，由软件按已发布窗口处理，不改稳定键和累计记录。"
+    },
+    {
+      "key": "7.3:excluded",
+      "status": "excluded",
+      "sources": [
+        "https://www.taptap.cn/moment/881855009971506264",
+        "https://www.taptap.cn/moment/881485098325641776?group_id=201765",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1797215200542_c54493e21a9039f5.jpg/_tap_ugc.jpg",
+        "https://ys.mihoyo.com/main/news/detail/168367",
+        "https://www.taptap.cn/app/168332/topic?sort=created&type=official"
+      ],
+      "reason": "角弈赛季参与要求唤醒千星奇域奇偶；其他独立奇域内容按同一范围规则排除。常驻任务、纪行、礼包、祈愿、更新补偿、社区有奖投稿不录为独立本体限时玩法。全球服凛冬将尽无国服参与证据；全球活动链接的 game_biz 为 hk4e_global。"
+    },
+    {
+      "key": "7.3:later-half",
+      "status": "excluded",
+      "sources": [
+        "https://www.taptap.cn/moment/881485098325641776?group_id=201765",
+        "https://ys.mihoyo.com/main/news/detail/168365",
+        "https://www.miyoushe.com/zzz/article/79995433"
+      ],
+      "reason": "战策承总·悬识攻研属于版本预告后续候选，未见当前上半开放或可靠双边时间，留至下半公告，不将前瞻当作已开放。"
+    }
+  ],
+  "pending": [],
+  "auditComplete": true,
+  "announcementReview": {
+    "checkedAt": "2026-12-16T10:00:00.000Z",
+    "games": [
+      {
+        "gameId": "genshin",
+        "coverage": "complete",
+        "checkedSources": [
+          "https://www.taptap.cn/app/168332/topic?sort=created&type=official",
+          "https://www.miyoushe.com/ys/?crawler=googlebot",
+          "https://www.taptap.cn/moment/881485098325641776?group_id=201765",
+          "https://img2-tc.tapimg.com/moment/etag/tc_1797215200542_c54493e21a9039f5.jpg/_tap_ugc.jpg",
+          "https://www.miyoushe.com/ys/article/80246600",
+          "https://ys.mihoyo.com/main/news/detail/168367",
+          "https://www.miyoushe.com/zzz/article/80292337",
+          "https://ys.mihoyo.com/main/news/detail/168365",
+          "https://ys.mihoyo.com/main/m/news/detail/168334",
+          "https://www.miyoushe.com/zzz/article/80299010",
+          "https://www.miyoushe.com/ys/article/80247756",
+          "https://www.taptap.cn/moment/881855009971506264",
+          "https://www.miyoushe.com/ys/article/79287284",
+          "https://www.miyoushe.com/ys/article/79232315"
+        ],
+        "evidencePath": "catalog-research/cloud/genshin-7-2-version-end-20261216.json",
+        "pending": [],
+        "eventNotices": {
+          "since": "2026-11-04T03:00:00.000Z",
+          "sources": [
+            "https://www.taptap.cn/app/168332/topic?sort=created&type=official",
+            "https://www.miyoushe.com/ys/?crawler=googlebot",
+            "https://www.taptap.cn/moment/881485098325641776?group_id=201765",
+            "https://img2-tc.tapimg.com/moment/etag/tc_1797215200542_c54493e21a9039f5.jpg/_tap_ugc.jpg"
+          ],
+          "status": "covered",
+          "reason": "复用7.2上、下半及12月4日补查的已覆盖区间，续核国服官方列表和7.3上半速递原图12项。上半已知两项未来活动具有精确起止；未发现须在下半研究节点前单独补查的上半候选。",
+          "nextReviewKey": null
+        }
+      }
+    ]
+  },
+  "verifiedCatalogDelta": {
+    "schemaVersion": 3,
+    "publishedAt": "2026-12-16T10:00:00.000Z",
+    "revision": "2026-12-16.genshin-7.3-first-half",
+    "games": [
+      {
+        "gameId": "genshin",
+        "upserts": [
+          {
+            "remoteKey": "event:7.3:the-world-she-loves-quest-rewards",
+            "title": "「她所眷爱的世界」魔神任务限时奖励",
+            "startsAt": "2026-12-16T11:00:00+08:00",
+            "endsAt": "2027-01-26T14:59:00+08:00",
+            "sourceUrl": "https://ys.mihoyo.com/main/m/news/detail/168334",
+            "category": "limited_event",
+            "activityTags": [
+              "quest",
+              "story"
+            ],
+            "scheduleKind": "fixed_window",
+            "timeZone": "Asia/Shanghai"
+          },
+          {
+            "remoteKey": "event:7.3:forging-realm",
+            "title": "铸境研炼·奕思巧战",
+            "startsAt": "2026-12-16T11:00:00+08:00",
+            "endsAt": "2027-01-27T06:00:00+08:00",
+            "sourceUrl": "https://www.miyoushe.com/ys/article/80247756",
+            "category": "limited_event",
+            "activityTags": [
+              "card",
+              "challenge"
+            ],
+            "scheduleKind": "fixed_window",
+            "timeZone": "Asia/Shanghai"
+          },
+          {
+            "remoteKey": "event:7.3:spot-the-differences",
+            "title": "详寻殊异之理",
+            "startsAt": "2026-12-18T10:00:00+08:00",
+            "endsAt": "2026-12-28T03:59:00+08:00",
+            "sourceUrl": "https://www.miyoushe.com/zzz/article/80299010",
+            "category": "limited_event",
+            "activityTags": [
+              "puzzle",
+              "challenge"
+            ],
+            "scheduleKind": "fixed_window",
+            "timeZone": "Asia/Shanghai"
+          },
+          {
+            "remoteKey": "event:7.3:song-of-wind-and-flowers",
+            "title": "风之歌与花之名",
+            "startsAt": "2026-12-31T10:00:00+08:00",
+            "endsAt": "2027-01-18T03:59:00+08:00",
+            "sourceUrl": "https://www.taptap.cn/moment/881485098325641776?group_id=201765",
+            "category": "limited_event",
+            "activityTags": [
+              "festival",
+              "challenge"
+            ],
+            "scheduleKind": "fixed_window",
+            "timeZone": "Asia/Shanghai"
+          }
+        ]
+      }
+    ]
+  }
+}
