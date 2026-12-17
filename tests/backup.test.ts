@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
@@ -24,6 +24,18 @@ afterEach(() => {
 })
 
 describe('createDailyBackup', () => {
+  it('opens the original database after an interrupted legacy restore instead of creating an empty file', async () => {
+    temporaryDirectory = mkdtempSync(join(tmpdir(), 'gtask-interrupted-'))
+    const path = join(temporaryDirectory, 'tasks.sqlite')
+    const original = new AppDatabase(path)
+    const item = original.createChecklistItem({ gameId: 'genshin', category: 'custom', title: '保留事项' })
+    original.close()
+    renameSync(path, path + '.restore.rollback')
+    await createPreMigrationBackup(path, temporaryDirectory, CURRENT_SCHEMA_VERSION)
+    database = new AppDatabase(path)
+    expect(database.getChecklistItem(item.id).title).toBe('保留事项')
+  })
+
   it('每天只创建一份可重新打开的 SQLite 一致性备份', async () => {
     temporaryDirectory = mkdtempSync(join(tmpdir(), 'gtask-backup-test-'))
     const databasePath = join(temporaryDirectory, 'source.sqlite')
@@ -151,6 +163,41 @@ describe('createDailyBackup', () => {
       restoreBackup(database, databasePath, backupDirectory, '..\\source.sqlite')
     ).rejects.toThrow('备份文件名不合法')
     expect(database.listGames()).toHaveLength(4)
+  })
+
+  it('恢复时包含备份库中已提交但尚未写回主文件的事项', async () => {
+    temporaryDirectory = mkdtempSync(join(tmpdir(), 'gtask-restore-wal-'))
+    const path = join(temporaryDirectory, 'source.sqlite')
+    const directory = join(temporaryDirectory, 'backups')
+    database = new AppDatabase(path)
+    const file = await createManualBackup(database, directory)
+    const source = new AppDatabase(file)
+    try {
+      const item = source.createChecklistItem({ gameId: 'genshin', category: 'custom', title: '尚未写回的事项' })
+      expect(existsSync(file + '-wal')).toBe(true)
+      await restoreBackup(database, path, directory, basename(file))
+      database = new AppDatabase(path)
+      expect(database.getChecklistItem(item.id).title).toBe(item.title)
+      expect(source.getChecklistItem(item.id).title).toBe(item.title)
+    } finally { source.close() }
+  })
+
+  it('备份含失效的外键时保留当前连接与清单', async () => {
+    temporaryDirectory = mkdtempSync(join(tmpdir(), 'gtask-restore-references-'))
+    const path = join(temporaryDirectory, 'source.sqlite')
+    const directory = join(temporaryDirectory, 'backups')
+    database = new AppDatabase(path)
+    const item = database.createChecklistItem({ gameId: 'genshin', category: 'custom', title: '保留清单' })
+    const file = await createManualBackup(database, directory)
+    const source = new DatabaseSync(file)
+    try {
+      source.exec('PRAGMA foreign_keys = OFF')
+      source.prepare("UPDATE checklist_items SET game_id = 'missing' WHERE id = ?").run(item.id)
+    } finally { source.close() }
+    await expect(restoreBackup(database, path, directory, basename(file))).rejects.toThrow(/其他备份/)
+    expect(database.getChecklistItem(item.id).title).toBe(item.title)
+    expect(listBackups(directory)).toHaveLength(1)
+    expect(existsSync(path + '.restore.tmp')).toBe(false)
   })
 
   it('替换当前数据库前拒绝来自未来版本的备份', async () => {

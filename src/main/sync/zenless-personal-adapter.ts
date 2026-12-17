@@ -19,6 +19,7 @@ import {
 } from './personal-snapshot'
 
 export interface ZenlessBattleChronicleClient {
+  readonly personalRole?: SyncAdapter['personalRole']
   getShiyuDefense: () => Promise<unknown>
   getDeadlyAssault: () => Promise<unknown>
   getZenlessEventCalendar: () => Promise<unknown>
@@ -27,6 +28,8 @@ export interface ZenlessBattleChronicleClient {
 
 export class ZenlessPersonalAdapter implements SyncAdapter {
   constructor(private readonly client: ZenlessBattleChronicleClient) {}
+
+  get personalRole() { return this.client.personalRole }
 
   async sync(
     gameId: GameId,

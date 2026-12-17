@@ -12,6 +12,24 @@ function jsonResponse(data: unknown, setCookie?: string): Response {
 }
 
 describe('MiyousheQrLoginService', () => {
+  it.each(['cancel', 'expire'])('discards a confirmation arriving after %s', async (action) => {
+    let finish!: (response: Response) => void
+    let now = 0
+    const fetcher = vi.fn<typeof fetch>()
+      .mockResolvedValueOnce(jsonResponse({ data: { ticket: 'test', url: 'https://example.com/qr' } }))
+      .mockImplementationOnce(() => new Promise(resolve => { finish = resolve }))
+    const service = new MiyousheQrLoginService(fetcher, () => now)
+    const { sessionId } = await service.start()
+    const pending = service.poll(sessionId)
+    if (action === 'cancel') {
+      expect(service.cancel(sessionId)).toBe(true)
+      expect(fetcher.mock.calls[1][1]?.signal?.aborted).toBe(true)
+    } else now += 300_000
+    finish(jsonResponse({ data: { status: 'Confirmed' } }))
+    if (action === 'cancel') await expect(pending).rejects.toThrow('已取消')
+    else await expect(pending).resolves.toMatchObject({ credential: null, state: { status: 'expired' } })
+  })
+
   it('creates a local QR image and stores credentials only after phone confirmation', async () => {
     const fetcher = vi.fn<typeof fetch>()
       .mockResolvedValueOnce(jsonResponse({ retcode: 0, data: { ticket: 'ticket-1', url: 'https://example.com/qr' } }))

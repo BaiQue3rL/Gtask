@@ -277,7 +277,12 @@ export function verifyAnnouncementReview(input, receipt, gameId = null, { publis
 
 // The base state owns the obligation. Checking only the proposed state would
 // lose the very follow-up whose removal is being verified.
-export function verifyCloudResearchDelivery(gameId, before, after, research) {
+export function verifyCloudResearchDelivery(gameId, before, after, research, catalogRevision = null) {
+  const changedFollowUps = (before.followUps ?? []).filter(previous => previous.gameId === gameId &&
+    !(after.followUps ?? []).some(row => row.gameId === gameId && row.key === previous.key &&
+      row.checkedAt === previous.checkedAt && row.reviewAt === previous.reviewAt &&
+      previous.targets.every(target => row.targets.includes(target)) &&
+      previous.remoteKeys.every(key => row.remoteKeys.includes(key))))
   const priorEvents = (before.followUps ?? []).filter(row => row.gameId === gameId && row.targets.includes('events'))
   const changedEvents = priorEvents.filter(previous => !(after.followUps ?? []).some(row =>
     row.gameId === gameId && row.key === previous.key && row.targets.includes('events') &&
@@ -285,7 +290,7 @@ export function verifyCloudResearchDelivery(gameId, before, after, research) {
     previous.remoteKeys.every(key => row.remoteKeys.includes(key))))
   const newNodeReports = after.runs.filter(run => run.gameId === gameId && run.evidencePath &&
     !before.runs.some(old => old.key === run.key && old.evidencePath === run.evidencePath))
-  if (!changedEvents.length && !newNodeReports.length && !research.length) return
+  if (!changedFollowUps.length && !newNodeReports.length && !research.length && !catalogRevision) return
   const verified = []
   for (const { path, document } of research) {
     const review = document.announcementReview
@@ -293,13 +298,17 @@ export function verifyCloudResearchDelivery(gameId, before, after, research) {
     verifyAnnouncementReview(before, review, gameId, { publishedState: after, requireEventNotices: true })
     const entry = review.games.find(game => game.gameId === gameId)
     assert.equal(entry.evidencePath, path, 'Coverage must reference the submitted research file')
-    verified.push({ path, at: timestamp(review.checkedAt), notices: entry.eventNotices })
+    verified.push({ path, at: timestamp(review.checkedAt), notices: entry.eventNotices, revision: document.catalogRevision })
   }
   for (const run of newNodeReports) assert(verified.some(item => item.path === run.evidencePath),
     'A new node research record needs verified coverage')
   for (const review of changedEvents) assert(verified.some(item => item.notices &&
     item.at >= timestamp(review.checkedAt) && timestamp(item.notices.since) <= timestamp(review.checkedAt)),
     'An events follow-up cannot be closed or advanced without covering its notices')
+  for (const review of changedFollowUps) assert(verified.some(item => item.at >= timestamp(review.checkedAt)),
+    'Closing or advancing a follow-up needs current research for this game')
+  if (catalogRevision) assert(verified.some(item => item.revision === catalogRevision),
+    'Catalog changes need research referencing the new revision')
 }
 
 /** Normalize these values from the saved cloud task or its actual run metadata.
@@ -397,6 +406,12 @@ export function assertCloudGamePublication(gameId, beforeState, afterState, befo
     return { ...shared, games: games.filter(game => game.gameId !== gameId) }
   }
   assert.deepEqual(catalogScope(afterCatalog), catalogScope(beforeCatalog), 'Another game or shared catalog configuration changed')
+  if (JSON.stringify(beforeCatalog.games) !== JSON.stringify(afterCatalog.games)) {
+    assert(afterCatalog.revision && beforeCatalog.revision !== afterCatalog.revision, 'Changed catalog needs a new revision')
+    assert(timestamp(afterCatalog.publishedAt) > timestamp(beforeCatalog.publishedAt), 'Changed catalog needs a later publication time')
+    return afterCatalog.revision
+  }
+  return null
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -426,10 +441,10 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       const scopedGame = gameId ?? state.games.find(game => branch.startsWith(`codex/cloud-baseline/${game}-`))
       assert(scopedGame, 'Automated publication requires a game-scoped branch or --game')
       const prior = atRef(action[1], 'automation/cloud-baseline/state.json')
-      assertCloudGamePublication(scopedGame, prior, state,
+      const revision = assertCloudGamePublication(scopedGame, prior, state,
         atRef(action[1], 'updates/catalog.json'), JSON.parse(readFileSync(new URL('../../updates/catalog.json', import.meta.url), 'utf8')))
       verifyCloudResearchDelivery(scopedGame, prior, state, changes.filter(change => change.path.startsWith('catalog-research/cloud/'))
-        .map(({ path }) => ({ path, document: JSON.parse(readFileSync(path, 'utf8')) })))
+        .map(({ path }) => ({ path, document: JSON.parse(readFileSync(path, 'utf8')) })), revision)
       process.stdout.write(`${JSON.stringify({ ok: true, gameId: scopedGame })}\n`)
       process.exit(0)
     } else if (action?.[0] === '--verify-review') {

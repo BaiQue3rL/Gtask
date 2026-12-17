@@ -79,17 +79,12 @@ import {
 } from './remote-check-cooldown'
 import { migrateLegacyAppDataPaths } from './data-paths'
 import {
-  getBundledMapCatalog,
-  getBundledMapCatalogVerifiedAt
-} from './sync/map-catalog'
-import {
   getPersonalSyncTargets,
   supportsPersonalSyncTarget
 } from './sync/personal-sync-capabilities'
 import {
   SUPPORTED_GAME_IDS,
   type AiScheduleJob,
-  type GameId,
   type RenderingMode,
   type RenderingModeState,
   type RemoteCatalogCheckResult,
@@ -205,13 +200,7 @@ process.on('unhandledRejection', (reason) => {
 function maintainChecklistTimeState(): void {
   if (!appDatabase || isShuttingDown) return
   try {
-    // Recurring entries must advance first. Any system time-limited rows left
-    // behind are expired one-off entries and are permanently removed.
-    const changes =
-      appDatabase.rolloverDueCycleItems() +
-      appDatabase.rolloverExpiredVersionWindows() +
-      appDatabase.pruneExpiredSystemItems() +
-      appDatabase.markStaleSyncStates()
+    const changes = appDatabase.maintainChecklistTimeState()
     if (changes > 0 && mainWindow && !mainWindow.isDestroyed()) {
       mainWindow.webContents.send('checklist:changed')
     }
@@ -959,11 +948,16 @@ function registerIpcHandlers(): void {
       ? await dialog.showMessageBox(mainWindow, confirmationOptions)
       : await dialog.showMessageBox(confirmationOptions)
     if (confirmation.response !== 1) return false
+    if (!appDatabase) throw new Error('已有恢复操作正在进行，请稍候')
+    const restoring = appDatabase
+    syncOrchestrator?.shutdown()
+    syncOrchestrator = null
+    appDatabase = null
     try {
-      await restoreBackup(appDatabase, appDatabasePath, appBackupDirectory, fileName)
+      await restoreBackup(restoring, appDatabasePath, appBackupDirectory, fileName)
     } catch (error) {
       try {
-        appDatabase.close()
+        restoring.close()
       } catch {
         // The restore helper may already have closed this handle.
       }
@@ -1061,7 +1055,7 @@ function registerIpcHandlers(): void {
   })
   ipcMain.handle('sync:get-target-states', (_event, gameId: unknown) => {
     if (!appDatabase) throw new Error('数据库尚未初始化')
-    return appDatabase.getSyncTargetStates(parseGameId(gameId))
+    return appDatabase.getSyncTargetStates(parseGameId(gameId), true)
   })
   ipcMain.handle('sync:get-personal-targets', (_event, gameId: unknown) =>
     getPersonalSyncTargets(parseGameId(gameId))
@@ -1270,10 +1264,6 @@ if (!app.requestSingleInstanceLock()) {
           explorationState?.catalogCoverage === 'complete' &&
           explorationState.catalogSource === 'public_schedule'
         ) {
-          maintainBundledMapCatalog(appDatabase, gameId, new Date(), {
-            recordSuccess: false,
-            preserveActiveSourceState: true
-          })
           appDatabase.recoverInterruptedPublicCatalogMaintenance(gameId, 'exploration')
         }
       }
@@ -1449,26 +1439,4 @@ function createAppSyncOrchestrator(database: AppDatabase): SyncOrchestrator {
       )
     }
   }, reportProgress)
-}
-
-function maintainBundledMapCatalog(
-  database: AppDatabase,
-  gameId: GameId,
-  reference = new Date(),
-  options: {
-    recordSuccess?: boolean
-    preserveActiveSourceState?: boolean
-  } = {}
-): { added: number; updated: number; preserved: number } {
-  const { recordSuccess = true, preserveActiveSourceState = false } = options
-  const merge = database.replacePublicCatalog(
-    gameId,
-    'exploration',
-    getBundledMapCatalog(gameId),
-    getBundledMapCatalogVerifiedAt(gameId),
-    { identityPolicy: 'remote-key-only', preserveActiveSourceState, bundled: true }
-  )
-  database.recordCatalogCoverage(gameId, 'exploration', 'public_schedule', 'complete')
-  if (recordSuccess) database.recordSyncTargetSuccess(gameId, 'exploration', reference)
-  return merge
 }

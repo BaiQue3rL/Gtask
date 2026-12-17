@@ -61,4 +61,19 @@ describe('CredentialBackedAdapter', () => {
     expect(genshin.accountScope).not.toBe(starRail.accountScope)
     expect(genshin.accountScope).toMatch(/^miyoushe:[a-f0-9]{64}$/u)
   })
+
+  it('isolates roles on one account and only adopts legacy progress for an unambiguous role', async () => {
+    const credential = { kind: 'cookie' as const, value: 'account_id_v2=12345; cookie_token_v2=secret' }
+    const request = (digest: string, onlyRole: boolean) => new CredentialBackedAdapter(
+      'miyoushe', { read: () => credential },
+      () => ({ personalRole: { digest, onlyRole }, sync: async () => ({ items: [], message: '已同步' }) })
+    ).sync('genshin')
+    const roleA = await request('a', true)
+    const roleB = await request('b', false)
+    expect(roleA.accountScope).not.toBe(roleB.accountScope)
+    expect(roleA.previousAccountScope).toMatch(/^miyoushe:[a-f0-9]{64}$/)
+    expect(roleB.previousAccountScope).toBeUndefined()
+    expect((await request('a', false)).accountScope).toBe(roleA.accountScope)
+    expect(JSON.stringify(roleA)).not.toContain('secret')
+  })
 })

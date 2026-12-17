@@ -64,6 +64,35 @@ function feed(
 }
 
 describe('remote catalog update', () => {
+  it('rejects a reused key from another section without transferring its check or committing a partial feed', () => {
+    database = new AppDatabase(':memory:', { seedBundledBaselines: false })
+    database.applyRemoteCatalogFeed(feed('original', startsAt), reference)
+    const original = database.listChecklistItems('genshin')[0]
+    database.setChecklistCompletion(original.id, true)
+    const replacement = feed('replaced', reference.toISOString(), [{
+      gameId: 'genshin', archives: [], upserts: [event('additional'), {
+        category: 'endgame', title: '新增挑战', remoteKey: event().remoteKey,
+        modeKey: 'different', periodKey: 'different:1', startsAt, endsAt, sourceUrl
+      }]
+    }])
+    expect(() => database!.applyRemoteCatalogFeed(replacement, reference)).toThrow(/其他版块/)
+    expect(database.listChecklistItems('genshin')).toMatchObject([
+      { id: original.id, category: 'limited_event', completed: true }
+    ])
+    expect(database.getRemoteCatalogReceipt()?.revision).toBe('original')
+  })
+
+  it('uses the same cycle identity and weekday range as the local database', () => {
+    const cycle = { category: 'endgame' as const, title: '深境螺旋', remoteKey: 'endgame:spiral-abyss',
+      modeKey: 'spiral-abyss', periodKey: 'abyss:1', startsAt, endsAt, sourceUrl }
+    const parse = (resetWeekday: number, modeKey = cycle.modeKey) => feed('test', startsAt, [{
+      gameId: 'genshin', archives: [], upserts: [{ ...cycle, modeKey, resetWeekday }]
+    }])
+    expect(() => parse(7)).not.toThrow()
+    expect(() => parse(0)).toThrow()
+    expect(() => parse(1, 'wrong-mode')).toThrow(/稳定/)
+  })
+
   it('applies the compatible Genshin 7.1 events without duplicating locally maintained rows or resetting progress', () => {
     const checkedIn = parseRemoteCatalogFeed(catalogHistory)
     const events = checkedIn.games.find((game) => game.gameId === 'genshin')!.upserts

@@ -5,7 +5,7 @@ import {
   SyncVerificationRequiredError,
   throwIfSyncCancelled
 } from './types'
-import type { SyncProgressReporter } from './types'
+import type { PersonalRole, SyncProgressReporter } from './types'
 import { ZenlessPersonalAdapter, type ZenlessBattleChronicleClient } from './zenless-personal-adapter'
 import { GenshinPersonalAdapter, type GenshinBattleChronicleClient } from './genshin-personal-adapter'
 import { StarRailPersonalAdapter, type StarRailBattleChronicleClient } from './star-rail-personal-adapter'
@@ -76,7 +76,8 @@ export type MiyousheGeetestSolver = (
 ) => Promise<MiyousheGeetestResult | null>
 
 class MiyousheChronicleClient {
-  private readonly accounts = new Map<string, { uid: string; region: string }>()
+  private readonly accounts = new Map<string, Promise<{ uid: string; region: string }>>()
+  personalRole?: PersonalRole
   private verificationAttempted = false
   private readonly deviceId: string | null
   private deviceFp: string | null = null
@@ -136,16 +137,30 @@ class MiyousheChronicleClient {
   protected async getAccount(gameBiz: string, gameLabel: string): Promise<{ uid: string; region: string }> {
     const cached = this.accounts.get(gameBiz)
     if (cached) return cached
+    const request = this.readAccount(gameBiz, gameLabel)
+    this.accounts.set(gameBiz, request)
+    try {
+      return await request
+    } catch (error) {
+      this.accounts.delete(gameBiz)
+      throw error
+    }
+  }
+
+  private async readAccount(gameBiz: string, gameLabel: string) {
     const data = await this.request(ACCOUNT_ROLES_URL, {})
     const record = asRecord(data)
     const accounts = Array.isArray(record.list) ? record.list.filter(isRecord) as MiyousheGameAccount[] : []
-    const account = accounts.find((candidate) => candidate.game_biz === gameBiz)
+    const roles = accounts.filter((candidate) => candidate.game_biz === gameBiz)
+    const account = roles[0]
     const uid = toNonEmptyString(account?.game_uid)
     const region = toNonEmptyString(account?.region)
     if (!uid || !region) throw new SyncVerificationRequiredError(`米游社账号未绑定${gameLabel}国服角色`)
-    const result = { uid, region }
-    this.accounts.set(gameBiz, result)
-    return result
+    this.personalRole = {
+      digest: createHash('sha256').update(JSON.stringify([gameBiz, region, uid])).digest('hex'),
+      onlyRole: roles.length === 1
+    }
+    return { uid, region }
   }
 
   protected async request(

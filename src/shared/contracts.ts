@@ -402,6 +402,7 @@ export interface GameSummary {
 export interface GameVersionSummary {
   gameId: GameId
   endsAt: string | null
+  nextStartsAt?: string
 }
 
 export interface AppInfo {
@@ -590,7 +591,6 @@ export interface GtaskApi {
   ) => Promise<CredentialStatus>
   cancelKuroCommunityLogin: (sessionId: string) => Promise<boolean>
   clearCredential: (provider: CredentialProvider) => Promise<boolean>
-  onSyncCompleted: (callback: (result: SyncResult) => void) => () => void
   onSyncProgress: (callback: (progress: SyncProgressUpdate) => void) => () => void
   onChecklistChanged: (callback: () => void) => () => void
 }

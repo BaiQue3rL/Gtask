@@ -18,6 +18,8 @@ mkdirSync(join(documents, 'Gtask/data'), { recursive: true })
 const databasePath = join(documents, 'Gtask/data/gtask.sqlite')
 writeFileSync(join(userData, 'software-update.json'), JSON.stringify({ autoCheckEnabled: false, updateSource: 'github' }))
 let childTitles
+let genshinTotal
+const publication = require(resolve('updates/catalog.json'))
 const otherGames = [
   { id: 'star-rail', name: '崩坏：星穹铁道', title: '空间站「黑塔」' },
   { id: 'wuthering-waves', name: '鸣潮', title: '瑝珑' }
@@ -30,9 +32,18 @@ function fixture(allDone = false, addChild = false) {
     sourceIdentity: { provider: 'miyoushe', endpoint: 'map-ui-regression', externalId: title }
   })
   try {
+    // Use the same cumulative publication as the packaged app before
+    // assigning observations. Historical seeds omit newer subregions.
+    db.applyRemoteCatalogFeed(publication)
+    const genshin = db.listChecklistItems('genshin', { category: 'exploration' })
+    const region = genshin.find(item => item.title === '至冬' && item.mapNodeKind === 'region')
+    const openChildren = genshin.filter(item => item.parentRemoteKey === region.remoteKey &&
+      (!item.startsAt || Date.parse(item.startsAt) <= Date.now()))
+    assert.ok(openChildren.length >= 5 && openChildren.some(item => item.title === '古兽冰原'))
+    genshinTotal = `${openChildren.length}/${openChildren.length}`
     db.replacePersonalSnapshot('genshin', 'exploration', `test:${'a'.repeat(64)}`, [
       map('璃月', 100), map('沉玉谷', null, false), map('至冬', 52), map('空之神殿', 60),
-      ...['古兽冰原', '白桦雪葬地', '永凝冻土', '焰羽谷', '霜殛寒峰'].map(title => map(title, 100))
+      ...openChildren.map(item => map(item.title, 100))
     ], 'map-ui-regression')
     const maps = db.listChecklistItems('zenless', { category: 'exploration' })
     const parent = maps.find(item => item.title === '莱姆尼安空洞')
@@ -107,8 +118,8 @@ async function captureMap(title, filename) {
 try {
   await launch()
   await game('原神')
-  await summary('至冬', '5/5')
-  assert.equal((await row('至冬').locator('.item-map-summary').innerText()).trim(), '5/5')
+  await summary('至冬', genshinTotal)
+  assert.equal((await row('至冬').locator('.item-map-summary').innerText()).trim(), genshinTotal)
   assert.match(await row('至冬').locator('.item-map-summary').getAttribute('title'), /官方总探索度 52%/)
   assert.doesNotMatch(await row('至冬').innerText(), /官方总探索度|已完成/)
   assert.equal(await row('至冬').locator('.check-button').count(), 0)
@@ -164,6 +175,7 @@ try {
   await filter(false)
   await row(childTitles[7]).getByRole('button', { name: '标为未完成', exact: true }).click()
   await summary('莱姆尼安空洞', '7/13')
+  assert.equal((await row(childTitles[7]).locator('.item-progress').innerText()).trim(), '15%')
   await filter(true)
   for (const [width, height] of [[540, 720], [750, 1000]]) {
     await app.evaluate(({ BrowserWindow }, size) => BrowserWindow.getAllWindows()[0].setSize(...size), [width, height])
@@ -236,7 +248,7 @@ try {
   assert.equal(virtualRecords.length, 1)
   assert.equal(virtualRecords[0].completed, true)
   assert.deepEqual(errors, [])
-  const result = { root, checks: ['official 52% with 5/5 children hides whole group',
+  const result = { root, checks: [`official 52% with ${genshinTotal} children hides whole group`,
     'official 100% with 7/13 children retains parent and six nested unfinished children',
     'parent has no bulk completion button', 'leaf manual actions update counts and filter',
     'unknown child stays visible without an invented percentage', 'restart retains counts and reference total',
