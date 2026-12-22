@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "revision": "2026-12-16.genshin-7.3-first-half",
-  "publishedAt": "2026-12-16T10:00:00.000Z",
+  "revision": "2026-12-22.wuthering-waves-4.0-first-half",
+  "publishedAt": "2026-12-22T10:06:24Z",
   "games": [
     {
       "gameId": "genshin",
@@ -2108,6 +2108,160 @@
           ],
           "scheduleKind": "fixed_window",
           "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:4.0:block-duel-game-of-fate",
+          "title": "方块对决・命运博弈",
+          "startsAt": "2026-12-22T11:00:00+08:00",
+          "endsAt": "2027-02-01T11:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "puzzle",
+            "challenge"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:4.0:new-federation-opening-invitation",
+          "title": "新联邦・启幕邀约",
+          "startsAt": "2026-12-22T11:00:00+08:00",
+          "endsAt": "2027-02-01T11:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/883417318233736070?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "quest",
+            "story"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:4.0:wilderness-gift",
+          "title": "旷野赠礼",
+          "startsAt": "2026-12-22T11:00:00+08:00",
+          "endsAt": "2027-02-01T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "sign-in"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:4.0:traces-of-the-past",
+          "title": "昔影寻踪",
+          "startsAt": "2026-12-31T04:00:00+08:00",
+          "endsAt": "2027-01-14T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "exploration",
+            "photography",
+            "puzzle"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:4.0:echoing-realm",
+          "title": "回音盈域",
+          "startsAt": "2027-01-07T04:00:00+08:00",
+          "endsAt": "2027-01-14T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/883417318233736070?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "double-drop",
+            "material-reward"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:4.0:solaris-return-invitation",
+          "title": "索拉里斯回归邀约",
+          "startsAt": "2026-12-22T11:00:00+08:00",
+          "endsAt": "2027-02-01T23:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/883417318233736070?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "web-event",
+            "quest"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "map-catalog:wuthering-waves:region:buffalo-mountains",
+          "title": "布法罗山脉",
+          "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+          "category": "exploration",
+          "mapNodeKind": "region"
+        },
+        {
+          "remoteKey": "map-catalog:wuthering-waves:subregion:buffalo-lawless-zone",
+          "title": "无法地带",
+          "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:wuthering-waves:region:buffalo-mountains",
+          "parentTitle": "布法罗山脉"
+        },
+        {
+          "remoteKey": "map-catalog:wuthering-waves:subregion:buffalo-abandoned-plains",
+          "title": "荒弃平原",
+          "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:wuthering-waves:region:buffalo-mountains",
+          "parentTitle": "布法罗山脉"
+        },
+        {
+          "remoteKey": "map-catalog:wuthering-waves:subregion:buffalo-salt-coral-spring",
+          "title": "大盐瑚泉",
+          "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:wuthering-waves:region:buffalo-mountains",
+          "parentTitle": "布法罗山脉"
+        },
+        {
+          "remoteKey": "map-catalog:wuthering-waves:subregion:buffalo-southern-buffalo-range",
+          "title": "布法罗南脉",
+          "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:wuthering-waves:region:buffalo-mountains",
+          "parentTitle": "布法罗山脉"
+        },
+        {
+          "remoteKey": "map-catalog:wuthering-waves:subregion:buffalo-under-mountain-spring",
+          "title": "穹泉山底",
+          "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:wuthering-waves:region:buffalo-mountains",
+          "parentTitle": "布法罗山脉"
+        },
+        {
+          "remoteKey": "map-catalog:wuthering-waves:subregion:buffalo-sea-in-sands",
+          "title": "沙中海渊",
+          "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:wuthering-waves:region:buffalo-mountains",
+          "parentTitle": "布法罗山脉"
+        },
+        {
+          "remoteKey": "map-catalog:wuthering-waves:subregion:buffalo-sunken-sea",
+          "title": "沉落海",
+          "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:wuthering-waves:region:buffalo-mountains",
+          "parentTitle": "布法罗山脉"
         }
       ],
       "archives": [

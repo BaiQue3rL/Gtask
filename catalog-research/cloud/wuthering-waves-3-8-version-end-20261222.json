@@ -1,0 +1,554 @@
+{
+  "schemaVersion": 1,
+  "gameId": "wuthering-waves",
+  "nodeKeys": [
+    "wuthering-waves/3.7/first_half_end",
+    "wuthering-waves/3.7/version_end",
+    "wuthering-waves/3.8/version_end"
+  ],
+  "checkedAt": "2026-12-22T10:06:24Z",
+  "baseMainSha": "a5f254c6de5bbe141608b77e12137d87f0764764",
+  "scope": "国服4.0上半活动、已开地区、周期和版本边界；续查3.7/3.8历史缺口。",
+  "sources": [
+    "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+    "https://www.taptap.cn/moment/883417318233736070?group_id=330015",
+    "https://www.taptap.cn/moment/881850168310235697?group_id=330015",
+    "https://www.taptap.cn/moment/883310811454376488",
+    "https://www.taptap.cn/moment/882329485188269460",
+    "https://www.taptap.cn/moment/884045222860816879?group_id=330015",
+    "https://img2-tc.tapimg.com/moment/etag/tc_1797674864423_332233acac36635f.jpg/_tap_ugc.jpg",
+    "https://img2-tc.tapimg.com/moment/etag/tc_1797674864423_b6b6057ea6965c62.jpg/_tap_ugc.jpg",
+    "https://img2-tc.tapimg.com/moment/etag/tc_1797674864423_f02a7cd6422f1ae8.jpg/_tap_ugc.jpg",
+    "https://www.taptap.cn/moment/855043392944475746",
+    "https://mc.kurogames.com/main/news/detail/5779",
+    "https://newfederation.kurogames-global.com/",
+    "https://www.taptap.cn/app/234280/topic?type=official",
+    "https://www.taptap.cn/app/234280/topic?os=pc&page=2&type=official",
+    "https://www.taptap.cn/app/234280/topic?page=3&type=official"
+  ],
+  "priorEvidence": [
+    "catalog-research/cloud/wuthering-waves-3-8-second-half-20261203.json",
+    "catalog-research/cloud/wuthering-waves-3-8-federation-notices-20261213.json",
+    "catalog-research/cloud/wuthering-waves-3-8-matrix-20261202.json"
+  ],
+  "decisions": [
+    {
+      "key": "ww:event:4.0:block-duel-game-of-fate",
+      "target": "events",
+      "status": "resolved",
+      "oldValue": null,
+      "adoptedValue": {
+        "remoteKey": "ww:event:4.0:block-duel-game-of-fate",
+        "title": "方块对决・命运博弈",
+        "startsAt": "2026-12-22T11:00:00+08:00",
+        "endsAt": "2027-02-01T11:59:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+        "category": "limited_event",
+        "activityTags": [
+          "puzzle",
+          "challenge"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai"
+      },
+      "sources": [
+        "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1797674864423_332233acac36635f.jpg/_tap_ugc.jpg",
+        "https://www.taptap.cn/moment/881850168310235697?group_id=330015"
+      ],
+      "timeBasis": "nominal_maintenance",
+      "reason": "官方版本说明与活动原图确认；版本已上线，开始采用预计维护结束基准。"
+    },
+    {
+      "key": "ww:event:4.0:new-federation-opening-invitation",
+      "target": "events",
+      "status": "resolved",
+      "oldValue": null,
+      "adoptedValue": {
+        "remoteKey": "ww:event:4.0:new-federation-opening-invitation",
+        "title": "新联邦・启幕邀约",
+        "startsAt": "2026-12-22T11:00:00+08:00",
+        "endsAt": "2027-02-01T11:59:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/883417318233736070?group_id=330015",
+        "category": "limited_event",
+        "activityTags": [
+          "quest",
+          "story"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai"
+      },
+      "sources": [
+        "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1797674864423_332233acac36635f.jpg/_tap_ugc.jpg",
+        "https://www.taptap.cn/moment/881850168310235697?group_id=330015"
+      ],
+      "timeBasis": "nominal_maintenance",
+      "reason": "单列限时主线进度奖励，海报明确截止，常驻剧情不纳入。"
+    },
+    {
+      "key": "ww:event:4.0:wilderness-gift",
+      "target": "events",
+      "status": "resolved",
+      "oldValue": null,
+      "adoptedValue": {
+        "remoteKey": "ww:event:4.0:wilderness-gift",
+        "title": "旷野赠礼",
+        "startsAt": "2026-12-22T11:00:00+08:00",
+        "endsAt": "2027-02-01T03:59:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+        "category": "limited_event",
+        "activityTags": [
+          "sign-in"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai"
+      },
+      "sources": [
+        "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1797674864423_332233acac36635f.jpg/_tap_ugc.jpg",
+        "https://www.taptap.cn/moment/881850168310235697?group_id=330015"
+      ],
+      "timeBasis": "nominal_maintenance",
+      "reason": "七日签到；开始为预计开服基准。"
+    },
+    {
+      "key": "ww:event:4.0:traces-of-the-past",
+      "target": "events",
+      "status": "resolved",
+      "oldValue": null,
+      "adoptedValue": {
+        "remoteKey": "ww:event:4.0:traces-of-the-past",
+        "title": "昔影寻踪",
+        "startsAt": "2026-12-31T04:00:00+08:00",
+        "endsAt": "2027-01-14T03:59:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+        "category": "limited_event",
+        "activityTags": [
+          "exploration",
+          "photography",
+          "puzzle"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai"
+      },
+      "sources": [
+        "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1797674864423_b6b6057ea6965c62.jpg/_tap_ugc.jpg"
+      ],
+      "timeBasis": "official_explicit_minute",
+      "reason": "图寻休闲活动，可靠起止且属于上半。"
+    },
+    {
+      "key": "ww:event:4.0:echoing-realm",
+      "target": "events",
+      "status": "resolved",
+      "oldValue": null,
+      "adoptedValue": {
+        "remoteKey": "ww:event:4.0:echoing-realm",
+        "title": "回音盈域",
+        "startsAt": "2027-01-07T04:00:00+08:00",
+        "endsAt": "2027-01-14T03:59:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/883417318233736070?group_id=330015",
+        "category": "limited_event",
+        "activityTags": [
+          "double-drop",
+          "material-reward"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai"
+      },
+      "sources": [
+        "https://img2-tc.tapimg.com/moment/etag/tc_1797674864423_b6b6057ea6965c62.jpg/_tap_ugc.jpg",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1797674864423_f02a7cd6422f1ae8.jpg/_tap_ugc.jpg"
+      ],
+      "timeBasis": "official_explicit_minute",
+      "reason": "原图明确模拟领域与凝素领域双倍，当前上半。"
+    },
+    {
+      "key": "ww:event:4.0:solaris-return-invitation",
+      "target": "events",
+      "status": "resolved",
+      "oldValue": null,
+      "adoptedValue": {
+        "remoteKey": "ww:event:4.0:solaris-return-invitation",
+        "title": "索拉里斯回归邀约",
+        "startsAt": "2026-12-22T11:00:00+08:00",
+        "endsAt": "2027-02-01T23:59:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/883417318233736070?group_id=330015",
+        "category": "limited_event",
+        "activityTags": [
+          "web-event",
+          "quest"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai"
+      },
+      "sources": [
+        "https://www.taptap.cn/moment/881850168310235697?group_id=330015",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1797674864423_f02a7cd6422f1ae8.jpg/_tap_ugc.jpg",
+        "https://www.taptap.cn/moment/855043392944475746"
+      ],
+      "timeBasis": "provisional_date_prior_official_rule",
+      "reason": "日历确认12月22日-2月1日，独立邀请网页活动与常驻回流不同。参照3.7同类独立公告截止23:59作为暂定时分，未宣称精确规则，次日定向校时。"
+    },
+    {
+      "key": "map-catalog:wuthering-waves:region:buffalo-mountains",
+      "target": "maps",
+      "status": "resolved",
+      "adoptedValue": [
+        {
+          "remoteKey": "map-catalog:wuthering-waves:region:buffalo-mountains",
+          "title": "布法罗山脉",
+          "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+          "category": "exploration",
+          "mapNodeKind": "region"
+        },
+        {
+          "remoteKey": "map-catalog:wuthering-waves:subregion:buffalo-lawless-zone",
+          "title": "无法地带",
+          "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:wuthering-waves:region:buffalo-mountains",
+          "parentTitle": "布法罗山脉"
+        },
+        {
+          "remoteKey": "map-catalog:wuthering-waves:subregion:buffalo-abandoned-plains",
+          "title": "荒弃平原",
+          "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:wuthering-waves:region:buffalo-mountains",
+          "parentTitle": "布法罗山脉"
+        },
+        {
+          "remoteKey": "map-catalog:wuthering-waves:subregion:buffalo-salt-coral-spring",
+          "title": "大盐瑚泉",
+          "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:wuthering-waves:region:buffalo-mountains",
+          "parentTitle": "布法罗山脉"
+        },
+        {
+          "remoteKey": "map-catalog:wuthering-waves:subregion:buffalo-southern-buffalo-range",
+          "title": "布法罗南脉",
+          "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:wuthering-waves:region:buffalo-mountains",
+          "parentTitle": "布法罗山脉"
+        },
+        {
+          "remoteKey": "map-catalog:wuthering-waves:subregion:buffalo-under-mountain-spring",
+          "title": "穹泉山底",
+          "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:wuthering-waves:region:buffalo-mountains",
+          "parentTitle": "布法罗山脉"
+        },
+        {
+          "remoteKey": "map-catalog:wuthering-waves:subregion:buffalo-sea-in-sands",
+          "title": "沙中海渊",
+          "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:wuthering-waves:region:buffalo-mountains",
+          "parentTitle": "布法罗山脉"
+        },
+        {
+          "remoteKey": "map-catalog:wuthering-waves:subregion:buffalo-sunken-sea",
+          "title": "沉落海",
+          "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:wuthering-waves:region:buffalo-mountains",
+          "parentTitle": "布法罗山脉"
+        }
+      ],
+      "sources": [
+        "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+        "https://www.taptap.cn/moment/881850168310235697?group_id=330015",
+        "https://www.taptap.cn/moment/882329485188269460"
+      ],
+      "reason": "当日已正式上线，官方完整更新将布法罗山脉命名为新地区并明确列出包含7个区域；与罗伊冰原同一公开目录层级，不再加新联邦第三层。既有区域身份及进度不改。"
+    },
+    {
+      "key": "cycles:4.0",
+      "target": "cycles",
+      "status": "resolved",
+      "sources": [
+        "https://img2-tc.tapimg.com/moment/etag/tc_1797674864423_f02a7cd6422f1ae8.jpg/_tap_ugc.jpg",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1797674864423_332233acac36635f.jpg/_tap_ugc.jpg",
+        "https://www.taptap.cn/moment/883310811454376488",
+        "https://www.taptap.cn/moment/884388036517824123?group_id=330015"
+      ],
+      "reason": "逆境深塔12/7→1/4，冥歌海墟12/21→1/18，终焉矩阵首阶段12/29 04:00至4.1维护前，隔离消费器预测12/29 04:00→2/2 04:00一致；第三大周期4.0至4.4不等于单阶段换期。常规算法不重复发布。"
+    },
+    {
+      "key": "version:4.0",
+      "target": "version",
+      "status": "resolved",
+      "sources": [
+        "https://www.taptap.cn/moment/881850168310235697?group_id=330015",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1797674864423_f02a7cd6422f1ae8.jpg/_tap_ugc.jpg",
+        "https://www.taptap.cn/moment/884045222860816879?group_id=330015",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1797674864423_332233acac36635f.jpg/_tap_ugc.jpg"
+      ],
+      "reason": "4.0开服12/22，1/14 10:00进入下半；矩阵日历2/2维护边界且常规42天为2/2 04:00，名义基准并非下一版维护公告，不需要新增版本例外。"
+    },
+    {
+      "key": "events:4.0:exclusions",
+      "target": "events",
+      "status": "excluded",
+      "reason": "布法罗淘金记、新邦旧痕、铠影跃升为常驻；壳中之梦、战域交锋、踏潮探历和声弦涤荡归下半；圆梦调音为联动唤取累计奖励，先约电台通行证、商城、卡池、邮件和社区征集不收录。旧网页风闻录仍有效；新联邦预约自然结束。"
+    },
+    {
+      "key": "maps:soul-train",
+      "status": "pending",
+      "sources": [
+        "https://mc.kurogames.com/main/news/detail/5779",
+        "https://www.douyin.com/video/7707167783779339583"
+      ],
+      "reason": "复查：官方明确为心之集域剧情场景，却仍不明确现行公开探索地图层级；社区可回访内容不足以确定父级，保留历史义务。"
+    },
+    {
+      "key": "cycles:terminus-matrix:3.7:precise-window",
+      "status": "pending",
+      "sources": [
+        "https://mc.kurogames.com/main/news/detail/5569",
+        "https://wuthering.th.gl/zh-CN/db/endstate-matrix/matrix_8"
+      ],
+      "reason": "3.7历史阶段精确新旧期时分仍缺；当前4.0规则已核对，继续保留历史缺口。"
+    }
+  ],
+  "pending": [
+    "回归邀约截止时分暂定，12月23日定向核对独立规则及同批活动。",
+    "历史灵魂列车公开探索层级与父级仍不明确。",
+    "历史3.7矩阵旧阶段精确边界仍缺。"
+  ],
+  "auditComplete": false,
+  "announcementReview": {
+    "checkedAt": "2026-12-22T10:06:24Z",
+    "games": [
+      {
+        "gameId": "wuthering-waves",
+        "coverage": "partial",
+        "checkedSources": [
+          "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+          "https://www.taptap.cn/moment/883417318233736070?group_id=330015",
+          "https://www.taptap.cn/moment/881850168310235697?group_id=330015",
+          "https://www.taptap.cn/moment/883310811454376488",
+          "https://www.taptap.cn/moment/882329485188269460",
+          "https://www.taptap.cn/moment/884045222860816879?group_id=330015",
+          "https://img2-tc.tapimg.com/moment/etag/tc_1797674864423_332233acac36635f.jpg/_tap_ugc.jpg",
+          "https://img2-tc.tapimg.com/moment/etag/tc_1797674864423_b6b6057ea6965c62.jpg/_tap_ugc.jpg",
+          "https://img2-tc.tapimg.com/moment/etag/tc_1797674864423_f02a7cd6422f1ae8.jpg/_tap_ugc.jpg",
+          "https://www.taptap.cn/moment/855043392944475746",
+          "https://mc.kurogames.com/main/news/detail/5779",
+          "https://newfederation.kurogames-global.com/",
+          "https://www.taptap.cn/app/234280/topic?type=official",
+          "https://www.taptap.cn/app/234280/topic?os=pc&page=2&type=official",
+          "https://www.taptap.cn/app/234280/topic?page=3&type=official"
+        ],
+        "evidencePath": "catalog-research/cloud/wuthering-waves-3-8-version-end-20261222.json",
+        "pending": [
+          "回归邀约截止时分暂定，12月23日定向核对独立规则及同批活动。",
+          "历史灵魂列车公开探索层级与父级仍不明确。",
+          "历史3.7矩阵旧阶段精确边界仍缺。"
+        ],
+        "eventNotices": {
+          "since": "2026-11-12T03:00:00.000Z",
+          "sources": [
+            "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+            "https://www.taptap.cn/moment/883417318233736070?group_id=330015",
+            "https://www.taptap.cn/moment/881850168310235697?group_id=330015",
+            "https://www.taptap.cn/moment/883310811454376488",
+            "https://www.taptap.cn/moment/882329485188269460",
+            "https://www.taptap.cn/moment/884045222860816879?group_id=330015",
+            "https://img2-tc.tapimg.com/moment/etag/tc_1797674864423_332233acac36635f.jpg/_tap_ugc.jpg",
+            "https://img2-tc.tapimg.com/moment/etag/tc_1797674864423_b6b6057ea6965c62.jpg/_tap_ugc.jpg",
+            "https://img2-tc.tapimg.com/moment/etag/tc_1797674864423_f02a7cd6422f1ae8.jpg/_tap_ugc.jpg",
+            "https://www.taptap.cn/moment/855043392944475746",
+            "https://mc.kurogames.com/main/news/detail/5779",
+            "https://newfederation.kurogames-global.com/",
+            "https://www.taptap.cn/app/234280/topic?type=official",
+            "https://www.taptap.cn/app/234280/topic?os=pc&page=2&type=official",
+            "https://www.taptap.cn/app/234280/topic?page=3&type=official"
+          ],
+          "status": "follow_up",
+          "reason": "继承12月13日以前已覆盖区间，续核官方最新列表及4.0汇总逐项原图和独立规则。回归邀约仍需独立规则；当前上半可靠已知活动先发布，不提前写入下半。",
+          "nextReviewKey": "4.0-return-invitation-notices-20261223"
+        }
+      }
+    ]
+  },
+  "verifiedCatalogDelta": {
+    "schemaVersion": 3,
+    "revision": "2026-12-22.wuthering-waves-4.0-first-half",
+    "publishedAt": "2026-12-22T10:06:24Z",
+    "games": [
+      {
+        "gameId": "wuthering-waves",
+        "upserts": [
+          {
+            "remoteKey": "ww:event:4.0:block-duel-game-of-fate",
+            "title": "方块对决・命运博弈",
+            "startsAt": "2026-12-22T11:00:00+08:00",
+            "endsAt": "2027-02-01T11:59:00+08:00",
+            "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+            "category": "limited_event",
+            "activityTags": [
+              "puzzle",
+              "challenge"
+            ],
+            "scheduleKind": "fixed_window",
+            "timeZone": "Asia/Shanghai"
+          },
+          {
+            "remoteKey": "ww:event:4.0:new-federation-opening-invitation",
+            "title": "新联邦・启幕邀约",
+            "startsAt": "2026-12-22T11:00:00+08:00",
+            "endsAt": "2027-02-01T11:59:00+08:00",
+            "sourceUrl": "https://www.taptap.cn/moment/883417318233736070?group_id=330015",
+            "category": "limited_event",
+            "activityTags": [
+              "quest",
+              "story"
+            ],
+            "scheduleKind": "fixed_window",
+            "timeZone": "Asia/Shanghai"
+          },
+          {
+            "remoteKey": "ww:event:4.0:wilderness-gift",
+            "title": "旷野赠礼",
+            "startsAt": "2026-12-22T11:00:00+08:00",
+            "endsAt": "2027-02-01T03:59:00+08:00",
+            "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+            "category": "limited_event",
+            "activityTags": [
+              "sign-in"
+            ],
+            "scheduleKind": "fixed_window",
+            "timeZone": "Asia/Shanghai"
+          },
+          {
+            "remoteKey": "ww:event:4.0:traces-of-the-past",
+            "title": "昔影寻踪",
+            "startsAt": "2026-12-31T04:00:00+08:00",
+            "endsAt": "2027-01-14T03:59:00+08:00",
+            "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+            "category": "limited_event",
+            "activityTags": [
+              "exploration",
+              "photography",
+              "puzzle"
+            ],
+            "scheduleKind": "fixed_window",
+            "timeZone": "Asia/Shanghai"
+          },
+          {
+            "remoteKey": "ww:event:4.0:echoing-realm",
+            "title": "回音盈域",
+            "startsAt": "2027-01-07T04:00:00+08:00",
+            "endsAt": "2027-01-14T03:59:00+08:00",
+            "sourceUrl": "https://www.taptap.cn/moment/883417318233736070?group_id=330015",
+            "category": "limited_event",
+            "activityTags": [
+              "double-drop",
+              "material-reward"
+            ],
+            "scheduleKind": "fixed_window",
+            "timeZone": "Asia/Shanghai"
+          },
+          {
+            "remoteKey": "ww:event:4.0:solaris-return-invitation",
+            "title": "索拉里斯回归邀约",
+            "startsAt": "2026-12-22T11:00:00+08:00",
+            "endsAt": "2027-02-01T23:59:00+08:00",
+            "sourceUrl": "https://www.taptap.cn/moment/883417318233736070?group_id=330015",
+            "category": "limited_event",
+            "activityTags": [
+              "web-event",
+              "quest"
+            ],
+            "scheduleKind": "fixed_window",
+            "timeZone": "Asia/Shanghai"
+          },
+          {
+            "remoteKey": "map-catalog:wuthering-waves:region:buffalo-mountains",
+            "title": "布法罗山脉",
+            "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+            "category": "exploration",
+            "mapNodeKind": "region"
+          },
+          {
+            "remoteKey": "map-catalog:wuthering-waves:subregion:buffalo-lawless-zone",
+            "title": "无法地带",
+            "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+            "category": "exploration",
+            "mapNodeKind": "subregion",
+            "parentRemoteKey": "map-catalog:wuthering-waves:region:buffalo-mountains",
+            "parentTitle": "布法罗山脉"
+          },
+          {
+            "remoteKey": "map-catalog:wuthering-waves:subregion:buffalo-abandoned-plains",
+            "title": "荒弃平原",
+            "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+            "category": "exploration",
+            "mapNodeKind": "subregion",
+            "parentRemoteKey": "map-catalog:wuthering-waves:region:buffalo-mountains",
+            "parentTitle": "布法罗山脉"
+          },
+          {
+            "remoteKey": "map-catalog:wuthering-waves:subregion:buffalo-salt-coral-spring",
+            "title": "大盐瑚泉",
+            "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+            "category": "exploration",
+            "mapNodeKind": "subregion",
+            "parentRemoteKey": "map-catalog:wuthering-waves:region:buffalo-mountains",
+            "parentTitle": "布法罗山脉"
+          },
+          {
+            "remoteKey": "map-catalog:wuthering-waves:subregion:buffalo-southern-buffalo-range",
+            "title": "布法罗南脉",
+            "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+            "category": "exploration",
+            "mapNodeKind": "subregion",
+            "parentRemoteKey": "map-catalog:wuthering-waves:region:buffalo-mountains",
+            "parentTitle": "布法罗山脉"
+          },
+          {
+            "remoteKey": "map-catalog:wuthering-waves:subregion:buffalo-under-mountain-spring",
+            "title": "穹泉山底",
+            "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+            "category": "exploration",
+            "mapNodeKind": "subregion",
+            "parentRemoteKey": "map-catalog:wuthering-waves:region:buffalo-mountains",
+            "parentTitle": "布法罗山脉"
+          },
+          {
+            "remoteKey": "map-catalog:wuthering-waves:subregion:buffalo-sea-in-sands",
+            "title": "沙中海渊",
+            "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+            "category": "exploration",
+            "mapNodeKind": "subregion",
+            "parentRemoteKey": "map-catalog:wuthering-waves:region:buffalo-mountains",
+            "parentTitle": "布法罗山脉"
+          },
+          {
+            "remoteKey": "map-catalog:wuthering-waves:subregion:buffalo-sunken-sea",
+            "title": "沉落海",
+            "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+            "category": "exploration",
+            "mapNodeKind": "subregion",
+            "parentRemoteKey": "map-catalog:wuthering-waves:region:buffalo-mountains",
+            "parentTitle": "布法罗山脉"
+          }
+        ]
+      }
+    ]
+  }
+}
