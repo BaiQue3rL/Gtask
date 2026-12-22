@@ -114,13 +114,13 @@ const cyclesContract: SyncSectionContract = {
       }, {
         field: 'weeklyRewards',
         when: '按周重置的独立抽卡奖励线',
-        meaning: '填 true，每周领齐抽卡资源后手动勾选。'
+        meaning: '填 true。本周有有效参与记录即完成，缺少可靠记录时可手动勾选。'
       }],
       forbiddenFields: ['completed', 'progressPercent', 'activityTags', 'recurrenceRule']
     }
   ],
   completionCriteria: [
-    '独立常驻挑战或共用积分每周重置且直接提供抽卡资源时，按奖励线收录一行，标记 weeklyRewards=true。排除日常、通行证、周本材料、商店和每周体力额度。按官方时区和锚点发布规则，领齐本周抽卡资源后才算完成。',
+    '独立常驻挑战或共用积分每周重置且直接提供抽卡资源时，按奖励线收录一行，标记 weeklyRewards=true。排除日常、通行证、周本材料、商店和每周体力额度。按官方时区和锚点发布规则。本周有有效参与记录即完成。',
     '没有新增模式、模式调整或官方排期规则变化时，提交空 items 并用 verifiedUnchangedTargets 标记 cycles；不得为了表示“已核查”而重写本期或下期窗口。',
     '先检查 sourceObservations。第一方挑战接口给出的起止时间可直接用于校正同一 modeKey 的既有模式；模式新增、改名、规则变化或观察冲突时再查公开资料。',
     '模式正例：原神“深境螺旋”“幻想真境剧诗”、星铁“混沌回忆”“虚构叙事”“末日幻影”、绝区零“式舆防卫战”“危局强袭战”等具有独立入口和重复周期的主要挑战。',

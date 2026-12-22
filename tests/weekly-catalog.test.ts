@@ -48,7 +48,7 @@ describe('published weekly challenges and Silver Palace', () => {
     expect(db.getChecklistItem(rows[0].id).completed).toBe(false)
   })
 
-  it('keeps weekly checks manual even for a unique same-name personal match', () => {
+  it('ignores unrelated battles without a current weekly track observation', () => {
     const row = db.listChecklistItems('star-rail').find(item => item.weeklyRewards)!
     const result = db.replacePersonalSnapshot('star-rail', 'cycles', 'miyoushe:' + 'a'.repeat(64),
       [{ category: 'endgame', title: row.title, remoteKey: row.remoteKey!, modeKey: row.modeKey,

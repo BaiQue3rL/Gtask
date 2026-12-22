@@ -5,7 +5,8 @@ import {
   parseWutheringWavesMatrix,
   parseWutheringWavesPersonalData,
   parseWutheringWavesSlash,
-  parseWutheringWavesTower
+  parseWutheringWavesTower,
+  parseWutheringWavesWeeklyJourney
 } from '../src/main/sync/wuthering-waves-personal-parser'
 import { WutheringWavesPersonalAdapter } from '../src/main/sync/wuthering-waves-personal-adapter'
 
@@ -209,6 +210,27 @@ describe('鸣潮个人进度解析', () => {
     })).toMatchObject({ completed: true })
   })
 
+  it.each([
+    [1, true], ['200', true], [0, false], ['0', false], [null, undefined], [undefined, undefined],
+    [-1, undefined], [' ', undefined], ['1/6000', undefined], [0.4, undefined], [true, undefined]
+  ] as const)('只看周度游历的有效累计值 %j', (cur, expected) => {
+    const row = parseWutheringWavesWeeklyJourney({
+      weeklyFrameData: { cur, total: 6000, status: 1 },
+      weeklyData: { cur: 3 }, weeklyRougeData: { cur: 6000 }
+    })
+    expect(row.modeKey).toBe('weekly-journey')
+    expect(row.completed).toBe(expected)
+    expect(row.startsAt).toBeUndefined()
+    expect(row.endsAt).toBeUndefined()
+  })
+
+  it('没有当周累计值时不以旧积分、周本次数或非法时间推断', () => {
+    expect(parseWutheringWavesWeeklyJourney({ weeklyData: { cur: 3 }, weeklyRougeData: { cur: 6000 } })
+      .completed).toBeUndefined()
+    expect(parseWutheringWavesWeeklyJourney({ weeklyFrameData: { cur: 1 }, serverTime: 'unknown' })
+      .completed).toBeUndefined()
+  })
+
   it('适配器按版块请求数据并保留部分成功结果', async () => {
     const order: string[] = []
     const progress: Array<{ message: string; current?: number | null; total?: number | null }> = []
@@ -228,6 +250,10 @@ describe('鸣潮个人进度解析', () => {
       getMatrix: async () => {
         order.push('matrix')
         return { endTime: 1787183999, modeDetails: [] }
+      },
+      getWeeklyJourney: async () => {
+        order.push('journey')
+        return { weeklyFrameData: { cur: 100 } }
       }
     })
 
@@ -236,18 +262,19 @@ describe('鸣潮个人进度解析', () => {
       'cycles',
       (update) => progress.push(update)
     )
-    expect(order).toEqual(['tower', 'slash', 'matrix'])
+    expect(order).toEqual(['tower', 'slash', 'matrix', 'journey'])
     expect(output.items).toEqual(expect.arrayContaining([
       expect.objectContaining({ category: 'endgame', modeKey: 'tower-of-adversity' }),
       expect.objectContaining({ category: 'endgame', modeKey: 'endstate-matrix' })
     ]))
     expect(output.snapshotCompleteness).toBe('partial')
     expect(output.scheduleObservations).toEqual([])
-    expect(output.message).toContain('部分成功 2/3')
+    expect(output.message).toContain('部分成功 3/4')
     expect(progress).toEqual(expect.arrayContaining([
-      expect.objectContaining({ message: '正在读取逆境深塔战绩', current: 1, total: 3 }),
-      expect.objectContaining({ message: '冥歌海墟战绩读取失败，继续下一项', current: 2, total: 3 }),
-      expect.objectContaining({ message: '正在读取终焉矩阵战绩', current: 3, total: 3 })
+      expect.objectContaining({ message: '正在读取逆境深塔战绩', current: 1, total: 4 }),
+      expect.objectContaining({ message: '冥歌海墟战绩读取失败，继续下一项', current: 2, total: 4 }),
+      expect.objectContaining({ message: '正在读取终焉矩阵战绩', current: 3, total: 4 }),
+      expect.objectContaining({ message: '正在读取周度游历进度', current: 4, total: 4 })
     ]))
     await expect(adapter.sync('genshin')).rejects.toThrow('不能用于其他游戏')
   })

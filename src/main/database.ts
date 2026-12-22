@@ -286,6 +286,13 @@ function personalProgressMatchesWindow(
   if (observedEnd <= baselineStart || observedStart >= baselineEnd) return false
   if (item.category === 'limited_event') return true
   const now = reference.getTime()
+  if (baseline.weeklyRewards) {
+    // A weekly track can combine several activities. Only the track's own current
+    // observation counts, never a title match, a previous week's result or a single unrelated battle.
+    const observedAt = Date.parse(item.cycleObservedAt ?? '')
+    return item.modeKey === baseline.modeKey && item.remoteKey === baseline.remoteKey &&
+      baselineStart <= observedAt && observedAt <= now && now < baselineEnd && !(observedEnd <= now)
+  }
   return !(baselineStart > now || (observedEnd <= now && baselineEnd > now))
 }
 
@@ -2894,7 +2901,7 @@ export class AppDatabase {
       const matchContext = this.createPersonalMatchContext(gameId)
       for (const item of items) {
         const baseline = this.findBaselineItemForPersonalProgress(gameId, item, reference, matchContext)
-        if (!baseline?.remoteKey || baseline.weeklyRewards || baseline.category !== item.category ||
+        if (!baseline?.remoteKey || baseline.category !== item.category ||
           !personalProgressMatchesWindow(item, baseline, reference)) {
           result.preserved += 1
           result.progress.unmatched += 1

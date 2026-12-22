@@ -10,6 +10,8 @@ export interface WutheringWavesPersonalPayload {
   tower?: unknown
   slash?: unknown
   matrix?: unknown
+  weeklyJourney?: unknown
+  weeklyRequestedAt?: number
 }
 
 export function parseWutheringWavesPersonalData(
@@ -20,6 +22,9 @@ export function parseWutheringWavesPersonalData(
   if (input.tower !== undefined) items.push(parseWutheringWavesTower(input.tower))
   if (input.slash !== undefined) items.push(parseWutheringWavesSlash(input.slash))
   if (input.matrix !== undefined) items.push(parseWutheringWavesMatrix(input.matrix))
+  if (input.weeklyJourney !== undefined) {
+    items.push(parseWutheringWavesWeeklyJourney(input.weeklyJourney, input.weeklyRequestedAt))
+  }
   if (items.length === 0) throw new Error('鸣潮个人数据没有可识别的探索或周期挑战')
   return items
 }
@@ -181,6 +186,34 @@ export function parseWutheringWavesMatrix(value: unknown): NormalizedSyncItem {
     '终焉矩阵',
     completed
   )
+}
+
+function widgetInteger(value: unknown): number | undefined {
+  if (typeof value === 'string' && !/^\d+$/u.test(value.trim())) return undefined
+  const number = finiteNumber(value)
+  return number !== null && Number.isSafeInteger(number) && number >= 0 ? number : undefined
+}
+
+export function parseWutheringWavesWeeklyJourney(
+  value: unknown,
+  requestedAt = Date.now()
+): NormalizedSyncItem {
+  const widget = requiredRecord(value, '周度游历')
+  // weeklyData counts boss rewards. weeklyRougeData is the older single-mode counter.
+  const points = isRecord(widget.weeklyFrameData) ? widgetInteger(widget.weeklyFrameData.cur) : undefined
+  const completed = hasChallengeRecordEvidence({ positiveValues: [points] })
+  // Only the widget documents serverTime as epoch seconds. Use the earlier of the role
+  // refresh and the widget observation, so a request that crosses reset cannot carry over.
+  let observedAt = requestedAt
+  if (widget.serverTime != null) {
+    const seconds = widgetInteger(widget.serverTime)
+    if (!seconds || seconds >= 1e10) return endgameItem('weekly-journey', '周度游历', undefined)
+    observedAt = Math.min(requestedAt, seconds * 1000)
+  }
+  return {
+    ...endgameItem('weekly-journey', '周度游历', completed),
+    cycleObservedAt: new Date(observedAt).toISOString()
+  }
 }
 
 function endgameItem(

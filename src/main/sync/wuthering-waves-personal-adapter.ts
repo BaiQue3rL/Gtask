@@ -18,6 +18,7 @@ export interface WutheringWavesCommunityClient {
   getTower: () => Promise<unknown>
   getSlash: () => Promise<unknown>
   getMatrix: () => Promise<unknown>
+  getWeeklyJourney: () => Promise<unknown>
 }
 
 export class WutheringWavesPersonalAdapter implements SyncAdapter {
@@ -31,8 +32,10 @@ export class WutheringWavesPersonalAdapter implements SyncAdapter {
     if (gameId !== 'wuthering-waves') {
       throw new Error('鸣潮个人数据适配器不能用于其他游戏')
     }
+    // The shared role refresh can run on the first request, before the weekly widget is read.
+    const weeklyRequestedAt = Date.now()
     const outcomes: PersonalRequestOutcome[] = []
-    const total = target === 'exploration' ? 1 : target === 'cycles' ? 3 : 4
+    const total = target === 'exploration' ? 1 : target === 'cycles' ? 4 : 5
     let current = 0
     const request = async (message: string, operation: () => Promise<unknown>): Promise<unknown> => {
       current += 1
@@ -60,11 +63,14 @@ export class WutheringWavesPersonalAdapter implements SyncAdapter {
     const matrix = ['all', 'cycles'].includes(target)
       ? await request('正在读取终焉矩阵战绩', () => this.client.getMatrix())
       : undefined
+    const weeklyJourney = ['all', 'cycles'].includes(target)
+      ? await request('正在读取周度游历进度', () => this.client.getWeeklyJourney())
+      : undefined
     assertAnyPersonalRequestSucceeded(outcomes)
     const suffix = personalPartialSuffix(outcomes)
-    const hasCycleData = [tower, slash, matrix].some((value) => value !== undefined)
+    const hasCycleData = [tower, slash, matrix, weeklyJourney].some((value) => value !== undefined)
     const cycleItems = hasCycleData
-      ? parseWutheringWavesPersonalData({ tower, slash, matrix })
+      ? parseWutheringWavesPersonalData({ tower, slash, matrix, weeklyJourney, weeklyRequestedAt })
       : []
     const explorationCandidates = exploration === undefined
       ? []
@@ -76,7 +82,8 @@ export class WutheringWavesPersonalAdapter implements SyncAdapter {
     const endpointByMode: Record<string, string> = {
       'tower-of-adversity': 'aki/roleBox/akiBox/towerDataDetail',
       'whimpering-wastes': 'aki/roleBox/akiBox/slashDetail',
-      'endstate-matrix': 'aki/roleBox/akiBox/newTowerDetail'
+      'endstate-matrix': 'aki/roleBox/akiBox/newTowerDetail',
+      'weekly-journey': 'gamer/widget/game3/refresh'
     }
     const items = [
       ...explorationItems,
@@ -88,7 +95,7 @@ export class WutheringWavesPersonalAdapter implements SyncAdapter {
       items,
       scheduleObservations: scheduleObservationsFromItems(items),
       snapshotCompleteness: outcomes.every((outcome) => outcome.succeeded) ? 'complete' : 'partial',
-      adapterVersion: 'wuthering-waves-personal-v1',
+      adapterVersion: 'wuthering-waves-personal-v2',
       message: (target === 'exploration'
         ? '鸣潮地图进度已同步'
         : target === 'cycles'

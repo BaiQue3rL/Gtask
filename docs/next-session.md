@@ -2,6 +2,10 @@
 
 最近更新于 2026-12-22（Asia/Shanghai）。同一事项以较新的记录为准。早期发布与安装记录见 [历史交接](history/next-session-through-2026-09-14.md)。
 
+## 2026-12-22 鸣潮周度游历同步
+
+1.3.1 将周常完成定义与深渊统一为本期有有效参与记录。鸣潮在角色刷新后读取库街区小组件的当周游历值，正值即完成，零值保留手动勾选。其他游戏的周常在没有可核实接口记录时继续手动记录。观察时间仅用于匹配已发布的周窗口，避免旧记录串周。接口资料见 [小组件请求和响应](https://github.com/TomyJan/Kuro-API-Collection/blob/master/API/gamer/widget/game3/getData.md)、[周度游历数据来源](https://github.com/miyako-md/game-manage/blob/main/docs/wuwa-data.md) 和 [当前进度字段](https://github.com/miyako-md/game-manage/blob/main/src/game_assistant/adapters/wuthering_waves/widget.py)。
+
 ## 2026-12-22 白银之城、每周挑战与关卡全开
 
 - 1.3.0 增加白银之城公共清单和手动记录。国服 1.0 版本结束采用暂定基准，暂无后续版本自动推算规则。头脑风暴采用实际首期和第二期例外窗口。仓库排期已配置，独立云任务的创建与启用须单独核实。

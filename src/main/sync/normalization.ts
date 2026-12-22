@@ -138,6 +138,9 @@ export function normalizeSyncItem(value: unknown): NormalizedSyncItem {
     timeZone: nullableString(value.timeZone, '同步时区'),
     modeKey: nullableString(value.modeKey, '同步模式标识'),
     recurrenceRule: null,
+    ...(value.cycleObservedAt !== undefined && {
+      cycleObservedAt: nullableDate(value.cycleObservedAt, '挑战记录读取时间') ?? undefined
+    }),
     sourceIdentity: optionalSourceIdentity(value.sourceIdentity)
   }
 }

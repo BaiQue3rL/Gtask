@@ -298,7 +298,10 @@ try {
       await page.getByText('每周', { exact: true }).first().waitFor()
       await page.screenshot({ path: join(root, 'silver-palace.png') })
     } else await page.locator('.page-version-remaining').waitFor({ state: 'visible' })
-    if (game.id === 'wuthering-waves') await page.screenshot({ path: join(root, 'waves.png') })
+    if (game.id === 'wuthering-waves') {
+      await page.getByTitle(/本周游历值大于 0/).waitFor()
+      await page.screenshot({ path: join(root, 'waves.png') })
+    }
   }
   checks.push('five-game navigation, catalog rendering and visible version countdown at narrow width')
   await page.getByTitle('崩坏：星穹铁道', { exact: true }).click()

@@ -37,6 +37,8 @@ export interface NormalizedSyncItem {
   timeZone?: string | null
   modeKey?: string | null
   recurrenceRule?: string | null
+  /** Personal observation only. Never publish this instant as a schedule boundary. */
+  cycleObservedAt?: string
   /** Stable identity supplied by an authenticated official endpoint. */
   sourceIdentity?: {
     provider: 'miyoushe' | 'kuro-community' | string
