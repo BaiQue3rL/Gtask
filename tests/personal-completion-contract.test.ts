@@ -22,9 +22,10 @@ function eventAdapters(zenless: unknown = calendars.zenless) {
     genshin: new GenshinPersonalAdapter({ getEventCalendar: async () => calendars.genshin,
       getProfile: unused, getSpiralAbyss: unused, getImaginariumTheater: unused, getStygianOnslaught: unused }),
     'star-rail': new StarRailPersonalAdapter({ getEventCalendar: async () => calendars['star-rail'],
-      getMemoryOfChaos: unused, getPureFiction: unused, getApocalypticShadow: unused, getAnomalyArbitration: unused }),
+      getMemoryOfChaos: unused, getPureFiction: unused, getApocalypticShadow: unused, getAnomalyArbitration: unused,
+      getWeeklyPoints: unused }),
     zenless: new ZenlessPersonalAdapter({ getZenlessEventCalendar: async () => zenless,
-      getShiyuDefense: unused, getDeadlyAssault: unused, getZenlessExploration: unused })
+      getShiyuDefense: unused, getDeadlyAssault: unused, getLabyrinthCommissions: unused, getZenlessExploration: unused })
   }
 }
 

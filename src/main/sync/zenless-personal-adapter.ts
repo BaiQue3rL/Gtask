@@ -22,6 +22,7 @@ export interface ZenlessBattleChronicleClient {
   readonly personalRole?: SyncAdapter['personalRole']
   getShiyuDefense: () => Promise<unknown>
   getDeadlyAssault: () => Promise<unknown>
+  getLabyrinthCommissions: () => Promise<unknown>
   getZenlessEventCalendar: () => Promise<unknown>
   getZenlessExploration: () => Promise<unknown>
 }
@@ -39,11 +40,12 @@ export class ZenlessPersonalAdapter implements SyncAdapter {
     if (gameId !== 'zenless') throw new Error('绝区零个人数据适配器不能用于其他游戏')
     // 保持顺序请求，降低同一平台短时间并发触发风控的概率。
     const outcomes: PersonalRequestOutcome[] = []
+    const weeklyRequestedAt = Date.now()
     const total = target === 'events' || target === 'exploration'
       ? 1
       : target === 'cycles'
-        ? 2
-        : 4
+        ? 3
+        : 5
     let current = 0
     const request = async (message: string, operation: () => Promise<unknown>): Promise<unknown> => {
       current += 1
@@ -65,6 +67,9 @@ export class ZenlessPersonalAdapter implements SyncAdapter {
     const deadlyAssault = ['all', 'cycles'].includes(target)
       ? await request('正在读取危局强袭战战绩', () => this.client.getDeadlyAssault())
       : undefined
+    const labyrinthCommissions = ['all', 'cycles'].includes(target)
+      ? await request('正在读取迷宫诡域周常委托', () => this.client.getLabyrinthCommissions())
+      : undefined
     const eventCalendar = ['all', 'events'].includes(target)
       ? await request('正在读取绝区零活动进度', () => this.client.getZenlessEventCalendar())
       : undefined
@@ -73,9 +78,9 @@ export class ZenlessPersonalAdapter implements SyncAdapter {
       : undefined
     assertAnyPersonalRequestSucceeded(outcomes)
     const suffix = personalPartialSuffix(outcomes)
-    const hasChecklistData = [shiyuDefense, deadlyAssault].some((value) => value !== undefined)
+    const hasChecklistData = [shiyuDefense, deadlyAssault, labyrinthCommissions].some((value) => value !== undefined)
     const cycleItems = hasChecklistData
-      ? parseZenlessPersonalData({ shiyuDefense, deadlyAssault })
+      ? parseZenlessPersonalData({ shiyuDefense, deadlyAssault, labyrinthCommissions, weeklyRequestedAt })
       : []
     const eventCandidates = eventCalendar === undefined
       ? []
@@ -103,14 +108,14 @@ export class ZenlessPersonalAdapter implements SyncAdapter {
       items,
       scheduleObservations: scheduleObservationsFromItems(items),
       snapshotCompleteness: outcomes.every((outcome) => outcome.succeeded) ? 'complete' : 'partial',
-      adapterVersion: 'zenless-personal-v3',
+      adapterVersion: 'zenless-personal-v4',
       message: (target === 'events'
         ? '绝区零活动进度已读取'
         : target === 'exploration'
           ? '绝区零区域探索进度已读取'
         : target === 'cycles'
-          ? '绝区零式舆防卫战和危局强袭战已同步'
-          : '绝区零两种周期战绩、活动与区域探索进度已读取') + suffix
+          ? '绝区零周期挑战记录已同步'
+          : '绝区零周期挑战、活动与区域探索进度已读取') + suffix
     }
   }
 }

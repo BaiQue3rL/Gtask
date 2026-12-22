@@ -1,4 +1,5 @@
-import { finiteNumber } from './numbers'
+import { finiteNumber, nonNegativeInteger } from './numbers'
+import type { NormalizedSyncItem } from './types'
 
 export interface ChallengeRecordEvidence {
   explicitFlags?: readonly unknown[]
@@ -24,4 +25,21 @@ export function hasChallengeRecordEvidence(
     evidence.positiveValues?.some((value) => finiteNumber(value) === 0)) return false
   // Missing/invalid fields are not an observation that the player did nothing.
   return undefined
+}
+
+/** A weekly counter measures participation. Only the published checklist defines its reset window. */
+export function weeklyChallengeItem(
+  modeKey: string,
+  title: string,
+  current: unknown,
+  observedAt = Date.now()
+): NormalizedSyncItem {
+  return {
+    category: 'endgame',
+    remoteKey: `endgame:${modeKey}`,
+    modeKey,
+    title,
+    completed: hasChallengeRecordEvidence({ positiveValues: [nonNegativeInteger(current)] }),
+    cycleObservedAt: new Date(observedAt).toISOString()
+  }
 }

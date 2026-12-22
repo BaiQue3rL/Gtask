@@ -2,6 +2,13 @@
 
 最近更新于 2026-12-22（Asia/Shanghai）。同一事项以较新的记录为准。早期发布与安装记录见 [历史交接](history/next-session-through-2026-09-14.md)。
 
+## 2026-12-22 统一每周挑战同步
+
+1.3.2 在星铁、绝区零、鸣潮的「周期」同步中共用每周参与判定。只要本周有有效进度即算完成。手动勾选受保护，跨周请求不能把上期进度写入新周。白银之城尚未接入个人战绩，希尔伯特旅馆按同一标准手动记录。原神当前没有符合收录范围的每周挑战。
+
+- 星铁用[实时便笺](https://github.com/Scighost/Starward/blob/7970990a251f7dfffe3920204dda12beaa3dbf5e/src/Starward.Core/GameRecord/StarRail/HyperionStarRailClient.cs)的[周期积分](https://github.com/PaiGramTeam/SIMNet/blob/cde9332a4285f5df9748c3f49b697ba7f34e246b/simnet/models/starrail/chronicle/notes.py)。4.2 起[两个入口共用一条积分线](https://www.taptap.cn/moment/795739048386760193)，旧单项积分和周期演算拟合值不计入。
+- 绝区零从[迷宫诡域摘要](https://github.com/seriaati/genshin.py/blob/1318ee0f81e844f8ea0394ed918b59ea6c3398f7/genshin/client/components/chronicle/zzz.py)中取[周常委托进度](https://github.com/seriaati/genshin.py/blob/master/genshin/models/zzz/chronicle/labyrinth.py)。不使用赛季任务或累计带出价值。
+
 ## 2026-12-22 鸣潮周度游历同步
 
 1.3.1 将周常完成定义与深渊统一为本期有有效参与记录。鸣潮在角色刷新后读取库街区小组件的当周游历值，正值即完成，零值保留手动勾选。其他游戏的周常在没有可核实接口记录时继续手动记录。观察时间仅用于匹配已发布的周窗口，避免旧记录串周。接口资料见 [小组件请求和响应](https://github.com/TomyJan/Kuro-API-Collection/blob/master/API/gamer/widget/game3/getData.md)、[周度游历数据来源](https://github.com/miyako-md/game-manage/blob/main/docs/wuwa-data.md) 和 [当前进度字段](https://github.com/miyako-md/game-manage/blob/main/src/game_assistant/adapters/wuthering_waves/widget.py)。

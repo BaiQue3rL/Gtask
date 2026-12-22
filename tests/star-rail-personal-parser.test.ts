@@ -227,19 +227,21 @@ describe('Star Rail personal parsing', () => {
       getPureFiction: async () => { order.push('fiction'); return payload.pureFiction },
       getApocalypticShadow: async () => { order.push('shadow'); return payload.apocalypticShadow },
       getAnomalyArbitration: async () => { order.push('arbitration'); return payload.anomalyArbitration },
+      getWeeklyPoints: async () => { order.push('weekly'); return { period_score: 1 } },
       getEventCalendar: async () => { order.push('events'); return payload.eventCalendar }
     }
     const adapter = new StarRailPersonalAdapter(client)
     const progress: Array<{ message: string; current?: number | null; total?: number | null }> = []
 
     const result = await adapter.sync('star-rail', 'all', (update) => progress.push(update))
-    expect(order).toEqual(['memory', 'fiction', 'shadow', 'arbitration', 'events'])
+    expect(order).toEqual(['memory', 'fiction', 'shadow', 'arbitration', 'weekly', 'events'])
     expect(progress.at(-1)).toMatchObject({
       message: '正在读取星铁活动进度',
-      current: 5,
-      total: 5
+      current: 6,
+      total: 6
     })
-    expect(result.items).toHaveLength(5)
+    expect(result.items).toHaveLength(6)
+    expect(result.items).toContainEqual(expect.objectContaining({ modeKey: 'weekly-points', completed: true }))
     expect(result.snapshotCompleteness).toBe('complete')
     order.length = 0
     const eventsOnly = await adapter.sync('star-rail', 'events')
@@ -260,6 +262,7 @@ describe('Star Rail personal parsing', () => {
       getPureFiction: async () => { throw new Error('虚构风控') },
       getApocalypticShadow: async () => { throw new Error('末日风控') },
       getAnomalyArbitration: async () => { throw new Error('仲裁风控') },
+      getWeeklyPoints: async () => ({ period_score: 0 }),
       getEventCalendar: async () => payload.eventCalendar
     })
     const progress: Array<{ message: string }> = []
@@ -268,7 +271,7 @@ describe('Star Rail personal parsing', () => {
       expect.objectContaining({ category: 'endgame', modeKey: 'memory-of-chaos' })
     ]))
     expect(partial.snapshotCompleteness).toBe('partial')
-    expect(partial.message).toContain('部分成功 1/4')
+    expect(partial.message).toContain('部分成功 2/5')
     expect(progress).toEqual(expect.arrayContaining([
       expect.objectContaining({ message: '虚构叙事战绩读取失败，继续下一项' }),
       expect.objectContaining({ message: '末日幻影战绩读取失败，继续下一项' }),

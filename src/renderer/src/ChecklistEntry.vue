@@ -26,9 +26,6 @@ const progressDescription = computed(() => {
     (official != null ? `，官方总探索度 ${official}%` : '')
 })
 const availability = computed(() => complete.value ? null : activityTiming(item.value, props.now))
-const weeklyHint = computed(() => item.value.gameId === 'wuthering-waves' && item.value.modeKey === 'weekly-journey'
-  ? '本周游历值大于 0 即可同步为已完成，也可手动勾选。换周自动重置。'
-  : '本周参与后手动勾选，换周自动重置。')
 const timing = computed(() => {
   const { startsAt, endsAt, category } = item.value
   const upcoming = startsAt && Date.parse(startsAt) > props.now
@@ -70,7 +67,7 @@ function activate(): void {
       </span>
       <span class="item-identity">
         <span class="item-title">{{ item.title }}</span>
-        <span v-if="item.weeklyRewards" class="activity-tag" :title="weeklyHint">每周</span>
+        <span v-if="item.weeklyRewards" class="activity-tag" title="本周有参与记录即算完成，也可手动勾选。换周自动重置。">每周</span>
         <span v-if="availability?.warning" class="activity-tag participation-warning"
           title="无法在最后一天一次完成，建议尽早参与">{{ availability.warning }}</span>
         <span v-if="item.activityTags.length" class="activity-tags">

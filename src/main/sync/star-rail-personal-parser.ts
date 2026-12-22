@@ -2,7 +2,7 @@ import {
   type NormalizedSyncItem,
   type PersonalEventProgressCandidate
 } from './types'
-import { hasChallengeRecordEvidence } from './challenge-record-evidence'
+import { hasChallengeRecordEvidence, weeklyChallengeItem } from './challenge-record-evidence'
 import { finiteNumber } from './numbers'
 import { readEventCalendarRecords, readEventCompletionEvidence } from './event-completion-evidence'
 
@@ -11,6 +11,8 @@ export interface StarRailPersonalPayload {
   pureFiction?: unknown
   apocalypticShadow?: unknown
   anomalyArbitration?: unknown
+  weeklyPoints?: unknown
+  weeklyRequestedAt?: number
 }
 
 interface ChallengeModeDefinition {
@@ -46,6 +48,12 @@ export function parseStarRailPersonalData(
   if (input.anomalyArbitration !== undefined) {
     const arbitration = parseAnomalyArbitration(input.anomalyArbitration)
     if (arbitration) items.push(arbitration)
+  }
+  if (input.weeklyPoints !== undefined) {
+    const note = requiredRecord(input.weeklyPoints, '周期积分')
+    // The shared 4.2+ counter replaces the two separate scores. Extra fitting EXP is unrelated.
+    items.push(weeklyChallengeItem('weekly-points', '周期积分（货币战争／模拟宇宙）',
+      note.period_score, input.weeklyRequestedAt))
   }
   if (items.length === 0) throw new Error('星铁个人数据没有可识别的周期玩法')
   return items

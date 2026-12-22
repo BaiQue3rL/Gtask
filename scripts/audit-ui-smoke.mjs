@@ -287,8 +287,10 @@ try {
   assert.ok(games.some(game => game.id === 'silver-palace'))
   for (const game of games) {
     await page.locator('.game-button').filter({ hasText: game.name }).click()
-    const titles = await page.evaluate(async (gameId) =>
-      (await window.gtask.listChecklistItems(gameId)).map((item) => item.title), game.id)
+    const { titles, weeklyCount } = await page.evaluate(async (gameId) => {
+      const items = await window.gtask.listChecklistItems(gameId)
+      return { titles: items.map(item => item.title), weeklyCount: items.filter(item => item.weeklyRewards).length }
+    }, game.id)
     await page.waitForFunction((allowed) => {
       const titles = [...document.querySelectorAll('.checklist-row .item-title')].map((item) => item.textContent)
       return titles.length > 0 && titles.every((title) => allowed.includes(title))
@@ -298,10 +300,9 @@ try {
       await page.getByText('每周', { exact: true }).first().waitFor()
       await page.screenshot({ path: join(root, 'silver-palace.png') })
     } else await page.locator('.page-version-remaining').waitFor({ state: 'visible' })
-    if (game.id === 'wuthering-waves') {
-      await page.getByTitle(/本周游历值大于 0/).waitFor()
-      await page.screenshot({ path: join(root, 'waves.png') })
-    }
+    const weekly = page.getByTitle(/本周有参与记录即算完成/)
+    assert.deepEqual(await weekly.allInnerTexts(), Array(weeklyCount).fill('每周'))
+    if (game.id === 'wuthering-waves') await page.screenshot({ path: join(root, 'waves.png') })
   }
   checks.push('five-game navigation, catalog rendering and visible version countdown at narrow width')
   await page.getByTitle('崩坏：星穹铁道', { exact: true }).click()

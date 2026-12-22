@@ -3,7 +3,7 @@ import {
   type PersonalEventProgressCandidate,
   type PersonalProgressCandidate
 } from './types'
-import { hasChallengeRecordEvidence } from './challenge-record-evidence'
+import { hasChallengeRecordEvidence, weeklyChallengeItem } from './challenge-record-evidence'
 import { finiteNumber } from './numbers'
 import { readEventCalendarRecords, readEventCompletionEvidence } from './event-completion-evidence'
 
@@ -209,10 +209,19 @@ export function parseZenlessDeadlyAssault(value: unknown): NormalizedSyncItem {
 export function parseZenlessPersonalData(input: {
   shiyuDefense?: unknown
   deadlyAssault?: unknown
+  labyrinthCommissions?: unknown
+  weeklyRequestedAt?: number
 }): NormalizedSyncItem[] {
   const items: NormalizedSyncItem[] = []
   if (input.shiyuDefense !== undefined) items.push(parseZenlessShiyuDefense(input.shiyuDefense))
   if (input.deadlyAssault !== undefined) items.push(parseZenlessDeadlyAssault(input.deadlyAssault))
+  if (input.labyrinthCommissions !== undefined) {
+    const summary = requiredRecord(input.labyrinthCommissions, '迷宫诡域')
+    // Only the weekly commissions count. Season quests and lifetime loot have separate windows.
+    const duty = summary.abyss_unlock !== false && isRecord(summary.abyss_duty)
+      ? summary.abyss_duty.cur_duty : undefined
+    items.push(weeklyChallengeItem('labyrinth-commissions', '迷宫诡域·周常委托', duty, input.weeklyRequestedAt))
+  }
   if (items.length === 0) throw new Error('绝区零个人数据没有可识别的周期玩法')
   return items
 }

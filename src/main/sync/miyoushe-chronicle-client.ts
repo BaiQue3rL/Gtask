@@ -118,6 +118,14 @@ class MiyousheChronicleClient {
     return normalizeDeadlyAssault(data)
   }
 
+  async getLabyrinthCommissions(): Promise<unknown> {
+    const account = await this.getAccount('nap_cn', '绝区零')
+    return await this.request(`${ZENLESS_RECORD_BASE}/zenkov_abstract_info`, {
+      uid: account.uid,
+      region: account.region
+    })
+  }
+
   async getZenlessEventCalendar(): Promise<unknown> {
     const account = await this.getAccount('nap_cn', '绝区零')
     return await this.request(`${ZENLESS_RECORD_BASE}/activity_calendar`, {
@@ -518,6 +526,14 @@ export class MiyousheStarRailClient extends MiyousheChronicleClient implements S
 
   async getApocalypticShadow(): Promise<unknown> {
     return await this.getChallenge('challenge_boss', { need_all: 'true' })
+  }
+
+  async getWeeklyPoints(): Promise<unknown> {
+    const account = await this.getAccount('hkrpg_cn', '崩坏：星穹铁道')
+    return await this.request(`${STAR_RAIL_RECORD_BASE}/note`, {
+      role_id: account.uid,
+      server: account.region
+    })
   }
 
   async getAnomalyArbitration(): Promise<unknown> {

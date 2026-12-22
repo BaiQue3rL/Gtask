@@ -2,8 +2,8 @@ import {
   type NormalizedSyncItem,
   type PersonalProgressCandidate
 } from './types'
-import { hasChallengeRecordEvidence } from './challenge-record-evidence'
-import { finiteNumber } from './numbers'
+import { hasChallengeRecordEvidence, weeklyChallengeItem } from './challenge-record-evidence'
+import { finiteNumber, nonNegativeInteger } from './numbers'
 
 export interface WutheringWavesPersonalPayload {
   exploration?: unknown
@@ -188,32 +188,22 @@ export function parseWutheringWavesMatrix(value: unknown): NormalizedSyncItem {
   )
 }
 
-function widgetInteger(value: unknown): number | undefined {
-  if (typeof value === 'string' && !/^\d+$/u.test(value.trim())) return undefined
-  const number = finiteNumber(value)
-  return number !== null && Number.isSafeInteger(number) && number >= 0 ? number : undefined
-}
-
 export function parseWutheringWavesWeeklyJourney(
   value: unknown,
   requestedAt = Date.now()
 ): NormalizedSyncItem {
   const widget = requiredRecord(value, '周度游历')
   // weeklyData counts boss rewards. weeklyRougeData is the older single-mode counter.
-  const points = isRecord(widget.weeklyFrameData) ? widgetInteger(widget.weeklyFrameData.cur) : undefined
-  const completed = hasChallengeRecordEvidence({ positiveValues: [points] })
+  const points = isRecord(widget.weeklyFrameData) ? widget.weeklyFrameData.cur : undefined
   // Only the widget documents serverTime as epoch seconds. Use the earlier of the role
   // refresh and the widget observation, so a request that crosses reset cannot carry over.
   let observedAt = requestedAt
   if (widget.serverTime != null) {
-    const seconds = widgetInteger(widget.serverTime)
+    const seconds = nonNegativeInteger(widget.serverTime)
     if (!seconds || seconds >= 1e10) return endgameItem('weekly-journey', '周度游历', undefined)
     observedAt = Math.min(requestedAt, seconds * 1000)
   }
-  return {
-    ...endgameItem('weekly-journey', '周度游历', completed),
-    cycleObservedAt: new Date(observedAt).toISOString()
-  }
+  return weeklyChallengeItem('weekly-journey', '周度游历', points, observedAt)
 }
 
 function endgameItem(

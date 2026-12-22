@@ -241,6 +241,10 @@ describe('绝区零个人战绩解析', () => {
           challenges: []
         }
       },
+      getLabyrinthCommissions: async () => {
+        order.push('weekly')
+        return { abyss_duty: { cur_duty: 1, max_duty: 4 } }
+      },
       getZenlessEventCalendar: async () => {
         order.push('events')
         return {
@@ -274,14 +278,16 @@ describe('绝区零个人战绩解析', () => {
     const progress: Array<{ message: string; current?: number | null; total?: number | null }> = []
 
     const output = await adapter.sync('zenless', 'all', (update) => progress.push(update))
-    expect(order).toEqual(['shiyu', 'deadly', 'events', 'exploration'])
+    expect(order).toEqual(['shiyu', 'deadly', 'weekly', 'events', 'exploration'])
     expect(progress).toEqual([
-      expect.objectContaining({ message: '正在读取式舆防卫战战绩', current: 1, total: 4 }),
-      expect.objectContaining({ message: '正在读取危局强袭战战绩', current: 2, total: 4 }),
-      expect.objectContaining({ message: '正在读取绝区零活动进度', current: 3, total: 4 }),
-      expect.objectContaining({ message: '正在读取绝区零区域探索进度', current: 4, total: 4 })
+      expect.objectContaining({ message: '正在读取式舆防卫战战绩', current: 1, total: 5 }),
+      expect.objectContaining({ message: '正在读取危局强袭战战绩', current: 2, total: 5 }),
+      expect.objectContaining({ message: '正在读取迷宫诡域周常委托', current: 3, total: 5 }),
+      expect.objectContaining({ message: '正在读取绝区零活动进度', current: 4, total: 5 }),
+      expect.objectContaining({ message: '正在读取绝区零区域探索进度', current: 5, total: 5 })
     ])
-    expect(output.items).toHaveLength(5)
+    expect(output.items).toHaveLength(6)
+    expect(output.items).toContainEqual(expect.objectContaining({ modeKey: 'labyrinth-commissions', completed: true }))
     expect(output.snapshotCompleteness).toBe('complete')
     order.length = 0
     const eventsOnly = await adapter.sync('zenless', 'events')
@@ -308,6 +314,7 @@ describe('绝区零个人战绩解析', () => {
         passed_fifth_floor: true
       }),
       getDeadlyAssault: async () => { throw new Error('危局接口失败') },
+      getLabyrinthCommissions: async () => ({ abyss_duty: { cur_duty: 0 } }),
       getZenlessEventCalendar: async () => ({ activity_list: [] }),
       getZenlessExploration: async () => ({ area_collections: [] })
     })
@@ -317,7 +324,7 @@ describe('绝区零个人战绩解析', () => {
       expect.objectContaining({ category: 'endgame', modeKey: 'shiyu-defense' })
     ]))
     expect(partial.snapshotCompleteness).toBe('partial')
-    expect(partial.message).toContain('部分成功 1/2')
+    expect(partial.message).toContain('部分成功 2/3')
     expect(progress).toEqual(expect.arrayContaining([
       expect.objectContaining({ message: '危局强袭战战绩读取失败，继续下一项' })
     ]))
