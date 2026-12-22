@@ -5,16 +5,16 @@ import { readBoundedJson, type BoundedResponse } from './bounded-response'
 import { createHash } from 'node:crypto'
 import { z } from 'zod'
 import { areValidActivityTags } from './activity-tags'
-import type { SoftwareUpdateSource } from '../shared/contracts'
+import { SUPPORTED_GAME_IDS, type SoftwareUpdateSource } from '../shared/contracts'
 import { findCycleMode } from './sync/cycle-catalog'
-import { deadlineReviewSchema, publishedScheduleSchema, scheduleArchiveSchema } from './published-schedules'
+import { availabilitySchema, validateItemTiming, deadlineReviewSchema, publishedScheduleSchema, scheduleArchiveSchema } from './published-schedules'
 
 export const DEFAULT_REMOTE_CATALOG_TIMEOUT_MS = 5_000
 export const MAX_REMOTE_CATALOG_BYTES = 1_000_000
 export const DEFAULT_GITEE_CATALOG_FEED_URL =
-  'https://gitee.com/l3rui/Gtask/raw/main/updates/catalog.json'
+  'https://gitee.com/l3rui/Gtask/raw/main/updates/v4/catalog.json'
 export const DEFAULT_GITHUB_CATALOG_FEED_URL =
-  'https://raw.githubusercontent.com/BaiQue3rL/Gtask/main/updates/catalog.json'
+  'https://raw.githubusercontent.com/BaiQue3rL/Gtask/main/updates/v4/catalog.json'
 
 const timestampSchema = z.string().refine(
   (value) => Number.isFinite(Date.parse(value)) && /(?:Z|[+-]\d{2}:?\d{2})$/i.test(value),
@@ -41,6 +41,7 @@ const eventItemSchema = z.object({
   startsAt: timestampSchema.nullable().optional(),
   endsAt: timestampSchema.nullable().optional(),
   deadlineReview: deadlineReviewSchema.optional(),
+  availability: availabilitySchema.optional(),
   activityTags: z.array(z.string().trim().min(1)).min(1).max(5),
   scheduleKind: z.literal('fixed_window').optional(),
   timeZone: z.string().trim().min(1).max(100).optional()
@@ -54,6 +55,7 @@ const cycleItemSchema = z.object({
   modeKey: z.string().trim().min(1).max(120),
   periodKey: z.string().trim().min(1).max(160),
   scheduleKind: z.enum(['fixed_window', 'remote_schedule']).optional(),
+  weeklyRewards: z.literal(true).optional(),
   resetRule: z.string().trim().min(1).max(200).optional(),
   resetWeekday: z.number().int().min(1).max(7).optional(),
   timeZone: z.string().trim().min(1).max(100).optional()
@@ -80,6 +82,8 @@ const remoteCatalogItemSchema = z.discriminatedUnion('category', [
   cycleItemSchema,
   explorationItemSchema
 ]).superRefine((item, context) => {
+  const issue = validateItemTiming(item)
+  if (issue) context.addIssue({ code: 'custom', message: issue })
   if (Date.parse(item.startsAt ?? '') >= Date.parse(item.endsAt ?? '')) {
     context.addIssue({ code: 'custom', message: '事项开始时间必须早于结束时间' })
   }
@@ -105,8 +109,13 @@ const versionWindowSchema = z.object({
 })
 
 const gameUpdateSchema = z.object({
-  gameId: z.enum(['genshin', 'star-rail', 'zenless', 'wuthering-waves']),
+  gameId: z.enum(SUPPORTED_GAME_IDS),
   versionWindow: versionWindowSchema.optional(),
+  coverage: z.object({
+    events: z.enum(['partial', 'complete']).optional(),
+    cycles: z.enum(['partial', 'complete']).optional(),
+    exploration: z.enum(['partial', 'complete']).optional()
+  }).strict().optional(),
   upserts: z.array(remoteCatalogItemSchema).max(2_000).default([]),
   archives: z.array(stableKeySchema).max(2_000).default([]),
   scheduleUpdates: z.array(publishedScheduleSchema).max(200).optional(),
@@ -171,13 +180,17 @@ const gameUpdateSchema = z.object({
 })
 
 const remoteCatalogFeedSchema = z.object({
-  schemaVersion: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+  schemaVersion: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]),
   revision: z.string().trim().regex(/^[A-Za-z0-9._:-]{1,100}$/),
   publishedAt: timestampSchema,
-  games: z.array(gameUpdateSchema).min(1).max(4)
+  games: z.array(gameUpdateSchema).min(1).max(SUPPORTED_GAME_IDS.length)
 }).strict().superRefine((feed, context) => {
   const gameIds = new Set<string>()
   for (const game of feed.games) {
+    if (feed.schemaVersion < 4 && (game.gameId === 'silver-palace' || game.coverage ||
+      game.upserts.some(item => 'availability' in item || 'weeklyRewards' in item))) {
+      context.addIssue({ code: 'custom', message: '新游戏、周奖励与活动开放进度需要清单协议 v4' })
+    }
     if (feed.schemaVersion === 1 && (game.scheduleUpdates || game.scheduleArchives)) {
       context.addIssue({ code: 'custom', message: '排期规则和例外需要清单协议 v2' })
     }
@@ -299,11 +312,12 @@ export class JsonRemoteCatalogProvider implements RemoteCatalogProvider {
     if (!this.configured) throw new Error('远程清单源未配置')
     const endpoint = new URL(this.endpoint)
     if (endpoint.protocol !== 'https:') throw new Error('远程清单源必须使用 HTTPS')
-    const response = await this.fetcher(endpoint.toString(), {
-      method: 'GET',
-      headers: { Accept: 'application/json' },
-      signal
-    })
+    const get = (url: string) => this.fetcher(url, { method: 'GET', headers: { Accept: 'application/json' }, signal })
+    let response = await get(endpoint.toString())
+    // During rollout a provider may still host only the older four-game feed.
+    if (response.status === 404 && [DEFAULT_GITEE_CATALOG_FEED_URL, DEFAULT_GITHUB_CATALOG_FEED_URL].includes(this.endpoint)) {
+      response = await get(this.endpoint.replace('/v4/catalog.json', '/catalog.json'))
+    }
     if (!response.ok) throw new Error(`远程清单源返回 HTTP ${response.status}`)
     return parseRemoteCatalogFeed(await readBoundedJson(response, MAX_REMOTE_CATALOG_BYTES, signal))
   }

@@ -162,7 +162,7 @@ describe('createDailyBackup', () => {
     await expect(
       restoreBackup(database, databasePath, backupDirectory, '..\\source.sqlite')
     ).rejects.toThrow('备份文件名不合法')
-    expect(database.listGames()).toHaveLength(4)
+    expect(database.listGames()).toHaveLength(5)
   })
 
   it('恢复时包含备份库中已提交但尚未写回主文件的事项', async () => {
@@ -213,7 +213,7 @@ describe('createDailyBackup', () => {
     await expect(
       restoreBackup(database, databasePath, backupDirectory, basename(backupPath))
     ).rejects.toThrow('来自更高版本')
-    expect(database.listGames()).toHaveLength(4)
+    expect(database.listGames()).toHaveLength(5)
     expect(listBackups(backupDirectory).map((backup) => backup.kind)).not.toContain('pre_restore')
   })
 })

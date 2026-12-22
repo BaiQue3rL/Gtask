@@ -5,11 +5,11 @@ import {
   getBundledMapCatalogCounts,
   getBundledMapCatalogVerifiedAt
 } from '../src/main/sync/map-catalog'
-import { SUPPORTED_GAME_IDS } from '../src/shared/contracts'
+import { LEGACY_SEED_GAME_IDS } from '../src/main/sync/baseline-catalog'
 
 describe('bundled map catalog', () => {
   it('uses exactly two levels and gives every second-level region one valid parent', () => {
-    for (const gameId of SUPPORTED_GAME_IDS) {
+    for (const gameId of LEGACY_SEED_GAME_IDS) {
       const catalog = getBundledMapCatalog(gameId)
       const regions = catalog.filter((item) => item.mapNodeKind === 'region')
       const subregions = catalog.filter((item) => item.mapNodeKind === 'subregion')
@@ -40,14 +40,14 @@ describe('bundled map catalog', () => {
     // 玄元境 is an instance without independent exploration progress.
     expect(getBundledMapCatalog('wuthering-waves').some((item) => item.title === '玄元境'))
       .toBe(false)
-    for (const gameId of SUPPORTED_GAME_IDS) {
+    for (const gameId of LEGACY_SEED_GAME_IDS) {
       expect(getBundledMapCatalog(gameId)).toEqual(getBundledMapCatalog(gameId))
       expect(Number.isNaN(Date.parse(getBundledMapCatalogVerifiedAt(gameId)))).toBe(false)
     }
   })
 
   it('keeps the reviewed first-level catalog and representative parent bindings', () => {
-    const rootTitles = (gameId: (typeof SUPPORTED_GAME_IDS)[number]) =>
+    const rootTitles = (gameId: (typeof LEGACY_SEED_GAME_IDS)[number]) =>
       getBundledMapCatalog(gameId)
         .filter((item) => item.mapNodeKind === 'region')
         .map((item) => item.title)

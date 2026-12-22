@@ -48,12 +48,14 @@ import {
 } from './activity-tags'
 import { completePublicCycleCatalog, findCycleMode } from './sync/cycle-catalog'
 import { rollPublishedCycles } from './cycle-rollover'
-import { PUBLIC_TIME_SCHEMA_SQL, deadlineReviewSchema, type DeadlineReview, type PublishedSchedule } from './published-schedules'
+import { supportsGameAccount } from '../shared/contracts'
+import { PUBLIC_TIME_SCHEMA_SQL, validateItemTiming, deadlineReviewSchema, type DeadlineReview, type PublishedSchedule } from './published-schedules'
 import { getBundledMapCatalog, getBundledMapCatalogVerifiedAt } from './sync/map-catalog'
 import {
   BUNDLED_BASELINE_VERIFIED_AT,
   getBundledActivityCatalog,
   getDefaultVersionCadenceDays,
+  LEGACY_SEED_GAME_IDS,
   getBundledVersionWindow
 } from './sync/baseline-catalog'
 import {
@@ -67,6 +69,12 @@ import {
   type SyncMergeResult
 } from './sync/types'
 import { parseRemoteCatalogFeed, type RemoteCatalogFeed } from './remote-catalog-update'
+
+const ITEM_TIMING_SQL = `CASE WHEN source = 'public_schedule' AND category IN ('limited_event', 'endgame')
+  THEN (SELECT payload_json FROM public_time_records t
+    WHERE t.game_id = checklist_items.game_id AND t.record_key = checklist_items.remote_key
+      AND t.kind = 'item_timing' AND t.retired = 0)
+  END AS itemTimingJson`
 
 const DEFAULT_GAMES: GameSummary[] = [
   {
@@ -99,6 +107,14 @@ const DEFAULT_GAMES: GameSummary[] = [
     shortName: '鸣潮',
     accent: '#59d7e7',
     sortOrder: 40,
+    enabled: true
+  },
+  {
+    id: 'silver-palace',
+    name: '白银之城',
+    shortName: '白银之城',
+    accent: '#eaa2a0',
+    sortOrder: 50,
     enabled: true
   }
 ]
@@ -178,6 +194,7 @@ const PERFORMANCE_SCHEMA_SQL = `
 `
 
 interface SyncMergeOptions {
+  replaceItemTiming?: boolean
   bundled?: boolean
   codexReviewed?: boolean
   identityPolicy?: 'heuristic' | 'remote-key-only'
@@ -518,7 +535,9 @@ export class AppDatabase {
         record.kind === 'version_rule' && Date.parse(record.effectiveFrom) <= reference.getTime()
       ).sort((a, b) => Date.parse(b.effectiveFrom) - Date.parse(a.effectiveFrom))[0]
       const anchor = rule && Date.parse(rule.effectiveFrom) >= previousEndsAt ? Date.parse(rule.effectiveFrom) : previousEndsAt
-      const cadenceMs = (rule?.cadenceDays ?? getDefaultVersionCadenceDays(row.gameId)) * DAY_MS
+      const cadence = rule?.cadenceDays ?? getDefaultVersionCadenceDays(row.gameId)
+      if (!cadence) continue
+      const cadenceMs = cadence * DAY_MS
       const elapsedPeriods = Math.floor(
         Math.max(0, reference.getTime() - anchor) / cadenceMs
       )
@@ -591,6 +610,7 @@ export class AppDatabase {
     settings: Pick<SyncSettings, 'autoSyncEnabled'>,
     reference = new Date()
   ): SyncSettings {
+    if (!supportsGameAccount(gameId) && settings.autoSyncEnabled) throw new Error('该游戏暂不支持账号同步')
     const result = this.database.prepare(`
       UPDATE sync_states
       SET auto_sync_enabled = ?, updated_at = ?
@@ -2165,6 +2185,8 @@ export class AppDatabase {
         category: item.category,
         title: item.title,
         activityTags: normalizeActivityTags(item.activityTags),
+        availability: item.availability,
+        weeklyRewards: item.weeklyRewards,
         source: item.source,
         remoteKey: item.remoteKey,
         sourceUrl: item.sourceUrl,
@@ -2345,6 +2367,7 @@ export class AppDatabase {
           completed,
           progress_percent AS progressPercent,
           ${REPORTED_MAP_PROGRESS_SQL},
+          ${ITEM_TIMING_SQL},
           parent_title AS parentTitle,
           map_node_kind AS mapNodeKind,
           parent_remote_key AS parentRemoteKey,
@@ -2418,6 +2441,7 @@ export class AppDatabase {
           completed,
           progress_percent AS progressPercent,
           ${REPORTED_MAP_PROGRESS_SQL},
+          ${ITEM_TIMING_SQL},
           parent_title AS parentTitle,
           map_node_kind AS mapNodeKind,
           parent_remote_key AS parentRemoteKey,
@@ -2828,6 +2852,7 @@ export class AppDatabase {
     observations?: ScheduleObservationInput[],
     previousAccountScope?: string
   ): PersonalSnapshotResult {
+    if (!supportsGameAccount(gameId)) throw new Error('该游戏暂不支持账号同步')
     assertAccountScope(accountScope)
     if (previousAccountScope) assertAccountScope(previousAccountScope)
     if (!adapterVersion.trim() || adapterVersion.length > 100) {
@@ -2869,7 +2894,7 @@ export class AppDatabase {
       const matchContext = this.createPersonalMatchContext(gameId)
       for (const item of items) {
         const baseline = this.findBaselineItemForPersonalProgress(gameId, item, reference, matchContext)
-        if (!baseline?.remoteKey || baseline.category !== item.category ||
+        if (!baseline?.remoteKey || baseline.weeklyRewards || baseline.category !== item.category ||
           !personalProgressMatchesWindow(item, baseline, reference)) {
           result.preserved += 1
           result.progress.unmatched += 1
@@ -3152,7 +3177,7 @@ export class AppDatabase {
         // Validate the resulting set as well as this delta, so separately
         // published overlapping exceptions cannot create an ambiguous clock.
         const records = this.listPublishedSchedules(game.gameId)
-        if (records.length) parseRemoteCatalogFeed({ schemaVersion: 2, revision: feed.revision, publishedAt: feed.publishedAt,
+        if (records.length) parseRemoteCatalogFeed({ schemaVersion: 4, revision: feed.revision, publishedAt: feed.publishedAt,
           games: [{ gameId: game.gameId, scheduleUpdates: records }] })
         if (game.versionWindow) {
           // Republishing another game advances publishedAt without changing this
@@ -3169,6 +3194,7 @@ export class AppDatabase {
             false,
             {
               codexReviewed: true,
+              replaceItemTiming: feed.schemaVersion >= 4,
               identityPolicy: 'remote-key-only'
             }
           )
@@ -3192,6 +3218,10 @@ export class AppDatabase {
         }
         this.recalculatePublicMapRegionProgress(game.gameId, reference)
         this.assertActiveMapReferences(game.gameId)
+        for (const target of ['events', 'cycles', 'exploration'] as const) {
+          const coverage = game.coverage?.[target]
+          if (coverage) this.recordCatalogCoverage(game.gameId, target, 'public_schedule', coverage)
+        }
       }
       result.expiredRemoved = this.pruneExpiredSystemItemsInTransaction(reference)
       this.rolloverExpiredVersionWindows(reference)
@@ -3215,7 +3245,7 @@ export class AppDatabase {
 
   listPublishedSchedules(gameId: GameId): PublishedSchedule[] {
     return (this.database.prepare(`SELECT payload_json AS payload FROM public_time_records
-      WHERE game_id = ? AND retired = 0 AND kind != 'deadline_review'`).all(gameId) as Array<{ payload: string }>)
+      WHERE game_id = ? AND retired = 0 AND kind NOT IN ('deadline_review', 'item_timing')`).all(gameId) as Array<{ payload: string }>)
       .map((row) => JSON.parse(row.payload) as PublishedSchedule)
   }
 
@@ -3296,6 +3326,8 @@ export class AppDatabase {
     assertPublicCatalogMergeSource(source)
     const result: SyncMergeResult = { added: 0, updated: 0, preserved: 0 }
     for (const item of items) {
+      const timingError = validateItemTiming(item)
+      if (timingError) throw new Error(timingError)
       if (item.category === 'limited_event') {
         if (item.deadlineReview) item.endsAt = null
         item.activityTags = normalizeActivityTags(item.activityTags ?? [])
@@ -3371,6 +3403,21 @@ export class AppDatabase {
         }
         this.recordPublicCatalogItemState(gameId, remoteKey,
           fillsMissingCycle && catalogState ? catalogState.verifiedAt : syncedAt)
+        const current = identity ? this.getChecklistItem(identity.id) : null
+        let timingChanged = false
+        if (item.category === 'limited_event' || item.category === 'endgame') {
+          const timing = { availability: item.availability, weeklyRewards: item.weeklyRewards }
+          if (item.availability || item.weeklyRewards) {
+            timingChanged = JSON.stringify(current?.availability) !== JSON.stringify(item.availability) ||
+              current?.weeklyRewards !== item.weeklyRewards
+            this.recordPublicTime(gameId, 'item_timing', remoteKey, timing, syncedAt)
+          } else if (options.replaceItemTiming && (current?.availability || current?.weeklyRewards)) {
+            timingChanged = true
+            this.database.prepare(`UPDATE public_time_records SET retired = 1, verified_at = ?
+              WHERE game_id = ? AND kind = 'item_timing' AND record_key = ? AND verified_at <= ?`)
+              .run(syncedAt, gameId, remoteKey, syncedAt)
+          }
+        }
         if (item.category === 'limited_event' && item.deadlineReview) {
           const review = deadlineReviewSchema.parse(item.deadlineReview)
           if (item.endsAt || Date.parse(review.checkedAt) > Date.parse(syncedAt) ||
@@ -3382,7 +3429,7 @@ export class AppDatabase {
           this.recordPublicTime(gameId, 'deadline_review', remoteKey, {}, syncedAt, true)
         }
 
-        if (!identity) {
+        if (!current) {
           const id = randomUUID()
           this.database
             .prepare(`
@@ -3430,7 +3477,6 @@ export class AppDatabase {
           continue
         }
 
-        const current = this.getChecklistItem(identity.id)
         const resolvedActivityTags = item.category === 'limited_event'
           ? item.activityTags === undefined
             ? current.activityTags
@@ -3456,6 +3502,7 @@ export class AppDatabase {
         const modeKey = item.modeKey === undefined ? current.modeKey : item.modeKey
         const sourceUrl = item.sourceUrl === undefined ? current.sourceUrl : item.sourceUrl
         const publicStructureUnchanged =
+          !timingChanged &&
           current.category === item.category &&
           current.title === item.title &&
           JSON.stringify(normalizeActivityTags(current.activityTags)) ===
@@ -4511,8 +4558,8 @@ export class AppDatabase {
     `)
 
     const insertSyncState = this.database.prepare(`
-      INSERT OR IGNORE INTO sync_states(game_id, status)
-      VALUES (?, 'idle')
+      INSERT OR IGNORE INTO sync_states(game_id, status, auto_sync_enabled)
+      VALUES (?, 'idle', ?)
     `)
 
     for (const game of DEFAULT_GAMES) {
@@ -4524,7 +4571,7 @@ export class AppDatabase {
         game.sortOrder,
         game.enabled ? 1 : 0
       )
-      insertSyncState.run(game.id)
+      insertSyncState.run(game.id, Number(supportsGameAccount(game.id)))
     }
   }
 
@@ -4589,8 +4636,7 @@ export class AppDatabase {
 
   private seedBundledBaselines(reference = new Date()): void {
     const bundledVerifiedAt = new Date(BUNDLED_BASELINE_VERIFIED_AT).toISOString()
-    for (const game of DEFAULT_GAMES) {
-      const gameId = game.id
+    for (const gameId of LEGACY_SEED_GAME_IDS) {
       const storedVersion = this.database.prepare(`
         SELECT last_synced_at AS lastSyncedAt
         FROM game_version_windows
@@ -4808,6 +4854,7 @@ export class AppDatabase {
           completed,
           progress_percent AS progressPercent,
           ${REPORTED_MAP_PROGRESS_SQL},
+          ${ITEM_TIMING_SQL},
           parent_title AS parentTitle,
           map_node_kind AS mapNodeKind,
           parent_remote_key AS parentRemoteKey,
@@ -4840,6 +4887,7 @@ export class AppDatabase {
   private mapChecklistItem(row: unknown): ChecklistItem {
     const item = row as Omit<ChecklistItem, 'activityTags' | 'completed' | 'manualCompletionLocked'> & {
       activityTagsJson: string
+      itemTimingJson: string | null
       completed: number
       manualCompletionLocked: number
     }
@@ -4852,10 +4900,13 @@ export class AppDatabase {
     } catch {
       activityTags = []
     }
-    const { activityTagsJson: _activityTagsJson, ...rest } = item
+    const { activityTagsJson: _activityTagsJson, itemTimingJson, ...rest } = item
+    const timing: Pick<ChecklistItem, 'availability' | 'weeklyRewards'> = itemTimingJson ? JSON.parse(itemTimingJson) : {}
 
     return {
       ...rest,
+      ...(timing.availability && { availability: timing.availability }),
+      ...(timing.weeklyRewards && { weeklyRewards: true }),
       activityTags: localizeActivityTags(activityTags, 'zh-CN'),
       completed: Boolean(item.completed),
       manualCompletionLocked: Boolean(item.manualCompletionLocked)

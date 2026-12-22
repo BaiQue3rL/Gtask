@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { ChecklistItem, ChecklistSection } from '../../shared/contracts'
+import { activityTiming, formatDuration } from './activity-availability'
 import { checklistDeadlineTone } from './checklist-deadline'
 import { isChecklistRowComplete, type ChecklistTreeRow } from './map-tree'
 
@@ -24,17 +25,14 @@ const progressDescription = computed(() => {
   return `已完成 ${summary.completed} 个，共收录并开放 ${summary.total} 个区域${unknown}` +
     (official != null ? `，官方总探索度 ${official}%` : '')
 })
+const availability = computed(() => complete.value ? null : activityTiming(item.value, props.now))
 const timing = computed(() => {
   const { startsAt, endsAt, category } = item.value
   const upcoming = startsAt && Date.parse(startsAt) > props.now
   const value = upcoming ? startsAt : endsAt
   if (!value) return category === 'limited_event' ? { text: '截止时间待确认', tone: '', title: '' } : null
   const diff = Date.parse(value) - props.now
-  const days = Math.floor(diff / 86_400_000)
-  const hours = Math.floor(diff % 86_400_000 / 3_600_000)
-  const minutes = Math.floor(diff % 3_600_000 / 60_000)
-  const duration = days > 0 ? `${days} 天 ${hours} 小时` : hours > 0 ? `${hours} 小时 ${minutes} 分钟`
-    : minutes > 0 ? `${minutes} 分钟` : '不足 1 分钟'
+  const duration = formatDuration(diff)
   return {
     text: diff <= 0 ? '已到期' : `${upcoming ? '距离开始' : '剩余'} ${duration}`,
     tone: complete.value ? '' : upcoming ? 'upcoming' : diff <= 0 ? 'expired' : checklistDeadlineTone(value, props.now),
@@ -69,6 +67,9 @@ function activate(): void {
       </span>
       <span class="item-identity">
         <span class="item-title">{{ item.title }}</span>
+        <span v-if="item.weeklyRewards" class="activity-tag" title="领完本周抽卡资源后手动勾选，换周自动重置">每周</span>
+        <span v-if="availability?.warning" class="activity-tag participation-warning"
+          title="无法在最后一天一次完成，建议尽早参与">{{ availability.warning }}</span>
         <span v-if="item.activityTags.length" class="activity-tags">
           <span v-for="tag in item.activityTags" :key="tag" class="activity-tag">{{ tag }}</span>
         </span>
@@ -76,7 +77,11 @@ function activate(): void {
       <span v-if="row.mapSummary" class="item-map-summary" :title="progressDescription" :aria-label="progressDescription">{{ row.mapSummary.completed }}/{{ row.mapSummary.total }}</span>
       <span v-else-if="isMap && row.displayProgressPercent !== null" class="item-progress">{{ row.displayProgressPercent }}%</span>
       <span v-else-if="isMap && !complete" class="item-map-reference">进度待确认</span>
-      <span v-else-if="timing" class="item-timing deadline" :class="timing.tone" :title="timing.title">{{ timing.text }}</span>
+      <span v-else-if="timing" class="item-timing">
+        <span class="deadline" :class="timing.tone" :title="timing.title">{{ timing.text }}</span>
+        <span v-if="availability?.text" class="open-timing" :class="{ opened: availability.opened }"
+          :title="availability.title">{{ availability.text }}</span>
+      </span>
     </component>
     <button v-if="section === 'custom'" class="more-button" type="button" aria-label="编辑" :aria-description="item.title"
       @click="emit('edit', item)">

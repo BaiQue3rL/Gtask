@@ -3,6 +3,33 @@ import type { ChecklistItem, GameId } from '../shared/contracts'
 import { findCycleMode, predictCycleWindow, type CycleModeDefinition, type CycleVersionWindow } from './sync/cycle-catalog'
 
 export const publicTimestamp = z.string().refine((value) => Number.isFinite(Date.parse(value)) && /(?:Z|[+-]\d{2}:?\d{2})$/i.test(value), '时间必须带时区')
+export const availabilitySchema = z.object({
+  fullyOpenAt: z.union([z.literal('phased'), z.iso.date(), z.iso.datetime({ offset: true })]).optional(),
+  participation: z.enum(['daily', 'multi_day']).optional()
+}).strict().refine(value => value.fullyOpenAt || value.participation, '需提供分阶段开放或参与限制')
+
+/** Date-only announcements refer to a China server calendar day, never a guessed reset hour. */
+export function validateItemTiming(item: {
+  category: string
+  startsAt?: string | null
+  endsAt?: string | null
+  availability?: z.infer<typeof availabilitySchema>
+  weeklyRewards?: true
+}): string | null {
+  if (item.weeklyRewards !== undefined && (item.category !== 'endgame' || item.weeklyRewards !== true)) {
+    return '周奖励标识仅适用于周期挑战'
+  }
+  if (!item.availability) return null
+  if (item.category !== 'limited_event') return '开放进度仅适用于限时活动'
+  const at = availabilitySchema.parse(item.availability).fullyOpenAt
+  if (!at || at === 'phased') return null
+  const byDay = at.length === 10
+  const open = Date.parse(byDay ? at + 'T00:00:00+08:00' : at)
+  if ((item.startsAt && open + (byDay ? 86_400_000 : 0) <= Date.parse(item.startsAt)) ||
+      (item.endsAt && open >= Date.parse(item.endsAt))) return '全部开放时间须在活动期间内'
+  return null
+}
+
 const https = z.string().url().refine((value) => new URL(value).protocol === 'https:')
 const key = z.string().trim().min(1).max(160)
 const intervalPolicy = z.object({ kind: z.literal('interval'), anchorStartsAt: publicTimestamp,
@@ -55,7 +82,7 @@ export function resolvePublishedCycle(
   records: PublishedSchedule[],
   reference: Date,
   versionWindow?: CycleVersionWindow | null
-): { definition: CycleModeDefinition; startsAt: string; endsAt: string; periodKey: string; sourceUrl: string | null; calibration: boolean } | null {
+): { definition: Pick<CycleModeDefinition, 'title' | 'remoteKey' | 'modeKey'>; startsAt: string; endsAt: string; periodKey: string; sourceUrl: string | null; calibration: boolean } | null {
   const now = reference.getTime()
   const rules = records.filter((record): record is Extract<PublishedSchedule, { kind: 'cycle_rule' }> =>
     record.kind === 'cycle_rule' && record.remoteKey === item.remoteKey
@@ -63,24 +90,28 @@ export function resolvePublishedCycle(
   let rule = rules.find((record) => Date.parse(record.effectiveFrom) <= now)
   let definition: CycleModeDefinition | null = rule ? { gameId, modeKey: rule.modeKey, remoteKey: rule.remoteKey,
     title: rule.title, aliases: [], prediction: rule.policy } : findCycleMode(gameId, { ...item, remoteKey: item.remoteKey ?? '' })
-  if (!definition) return null
   const exceptions = records.filter((record): record is Extract<PublishedSchedule, { kind: 'cycle_window' }> =>
     record.kind === 'cycle_window' && record.remoteKey === item.remoteKey
   )
+  // A launch schedule can publish an exceptional second period before the recurring cadence is known.
+  const identity = definition ?? (item.remoteKey && item.modeKey
+    ? { title: item.title, remoteKey: item.remoteKey, modeKey: item.modeKey } : null)
+  if (!identity) return null
   // An exception for the current identity can correct its boundary without a reset.
   const start = Date.parse(item.startsAt ?? '')
   const oldEnd = Date.parse(item.endsAt ?? '')
   const currentException = exceptions.find((record) =>
     record.periodKey === item.periodKey || Date.parse(record.nominalStartsAt) === start)
   if (currentException && Date.parse(currentException.endsAt) > now) {
-    return { ...currentException, definition, calibration: true }
+    return { ...currentException, definition: identity, calibration: true }
   }
   // A later nominal period can open before the previous predicted end.
   // Its actual published start is the reset boundary, even for an explicit old key.
   const active = exceptions.find(record => Date.parse(record.startsAt) <= now && Date.parse(record.endsAt) > now)
   if (active && Date.parse(active.nominalStartsAt) >= oldEnd) {
-    return { ...active, definition, calibration: false }
+    return { ...active, definition: identity, calibration: false }
   }
+  if (!definition) return null
   // Historical seeds can predict a still-open but obsolete interval before
   // the bundled publication is read. Only re-evaluate machine predictions.
   const unexpired = !currentException && oldEnd > now

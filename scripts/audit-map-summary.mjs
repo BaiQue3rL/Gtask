@@ -19,10 +19,11 @@ const databasePath = join(documents, 'Gtask/data/gtask.sqlite')
 writeFileSync(join(userData, 'software-update.json'), JSON.stringify({ autoCheckEnabled: false, updateSource: 'github' }))
 let childTitles
 let genshinTotal
-const publication = require(resolve('updates/catalog.json'))
+const publication = require(resolve('updates/v4/catalog.json'))
 const otherGames = [
   { id: 'star-rail', name: '崩坏：星穹铁道', title: '空间站「黑塔」' },
-  { id: 'wuthering-waves', name: '鸣潮', title: '瑝珑' }
+  { id: 'wuthering-waves', name: '鸣潮', title: '瑝珑' },
+  { id: 'silver-palace', name: '白银之城', title: '莫戈街' }
 ]
 function fixture(allDone = false, addChild = false) {
   assert.ok(databasePath.startsWith(root))
@@ -61,8 +62,7 @@ function fixture(allDone = false, addChild = false) {
       const rows = db.listChecklistItems(game.id, { category: 'exploration' })
       const parent = rows.find(item => item.title === game.title)
       game.children = rows.filter(item => item.parentRemoteKey === parent.remoteKey).map(item => item.title)
-      // Star Rail has no personal exploration adapter: exercise actual manual
-      // progress through the same public checklist API instead of inventing one.
+      // Exercise manual progress for games with and without personal exploration adapters.
       for (const child of rows.filter(item => item.parentRemoteKey === parent.remoteKey)) {
         db.setChecklistCompletion(child.id, child.title !== game.children.at(-1))
       }
@@ -78,7 +78,9 @@ let app
 let page
 const errors = []
 async function launch() {
-  app = await _electron.launch({ executablePath, env })
+  const entry = argument('--app')
+  const args = entry ? [resolve(entry), `--user-data-dir=${userData}`, `--gtask-development-documents-path=${documents}`] : []
+  app = await _electron.launch({ executablePath, args, env })
   const paths = await app.evaluate(({ app, session }) => {
     session.defaultSession.webRequest.onBeforeRequest({ urls: ['https://*/*', 'http://*/*'] }, (_, done) => done({ cancel: true }))
     return { userData: app.getPath('userData'), documents: app.getPath('documents') }
@@ -252,7 +254,7 @@ try {
     'official 100% with 7/13 children retains parent and six nested unfinished children',
     'parent has no bulk completion button', 'leaf manual actions update counts and filter',
     'unknown child stays visible without an invented percentage', 'restart retains counts and reference total',
-    'new catalog child reopens group without changing completed children', 'all four games use the same grouped completion UI',
+    'new catalog child reopens group without changing completed children', 'all games use the same grouped completion UI',
     '540 and 750 pixel layouts', 'standalone map has same-name leaf with distinct view identity and shared original progress',
     'self leaf manual completion, filtering and restart preserve a single database record',
     'virtualized same-name rows have unique keys and complete the original single record'], pageErrors: errors }

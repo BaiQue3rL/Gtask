@@ -1,4 +1,5 @@
 import type {
+  ActivityAvailability,
   ChecklistCategory,
   CredentialProvider,
   GameId,
@@ -27,6 +28,8 @@ export interface NormalizedSyncItem {
   startsAt?: string | null
   endsAt?: string | null
   deadlineReview?: DeadlineReview
+  availability?: ActivityAvailability
+  weeklyRewards?: true
   resetRule?: string | null
   periodKey?: string | null
   scheduleKind?: ScheduleKind | null

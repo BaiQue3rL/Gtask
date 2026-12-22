@@ -1,10 +1,12 @@
+import { supportsGameAccount } from '../../shared/contracts'
 import type {
   CredentialProvider,
   GameId,
   SyncResult
 } from '../../shared/contracts'
 
-export function personalCredentialProvider(gameId: GameId): CredentialProvider {
+export function personalCredentialProvider(gameId: GameId): CredentialProvider | null {
+  if (!supportsGameAccount(gameId)) return null
   return gameId === 'wuthering-waves' ? 'kuro-community' : 'miyoushe'
 }
 

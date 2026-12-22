@@ -5,7 +5,7 @@ import { DatabaseSync } from 'node:sqlite'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { AppDatabase } from '../src/main/database'
 import { areValidActivityTags } from '../src/main/activity-tags'
-import { SUPPORTED_GAME_IDS } from '../src/shared/contracts'
+import { LEGACY_SEED_GAME_IDS } from '../src/main/sync/baseline-catalog'
 import {
   BUNDLED_BASELINE_VERIFIED_AT,
   getBundledActivityCatalog,
@@ -28,12 +28,12 @@ afterEach(() => {
 })
 
 describe('bundled baseline catalog', () => {
-  it('seeds every built-in section for every supported game', () => {
+  it('keeps all sections of the historical compatibility seeds', () => {
     // Exercise the historical compatibility seeds before their published deadlines.
     vi.useFakeTimers()
     vi.setSystemTime(new Date('2026-08-27T12:30:00.000Z'))
     database = new AppDatabase(':memory:')
-    for (const gameId of SUPPORTED_GAME_IDS) {
+    for (const gameId of LEGACY_SEED_GAME_IDS) {
       const items = database.listChecklistItems(gameId)
       expect(items.some((item) => item.category === 'limited_event')).toBe(true)
       expect(items.some((item) => item.category === 'endgame')).toBe(true)
@@ -45,7 +45,7 @@ describe('bundled baseline catalog', () => {
 
   it('ships valid current version windows and activity identities', () => {
     expect(Number.isNaN(Date.parse(BUNDLED_BASELINE_VERIFIED_AT))).toBe(false)
-    for (const gameId of SUPPORTED_GAME_IDS) {
+    for (const gameId of LEGACY_SEED_GAME_IDS) {
       const window = getBundledVersionWindow(gameId)
       expect(Date.parse(window.startsAt)).toBeLessThan(Date.parse(window.endsAt))
       const activities = getBundledActivityCatalog(gameId)
@@ -89,7 +89,7 @@ describe('bundled baseline catalog', () => {
 
   it('seeds a concrete current time window for every recurring challenge', () => {
     database = new AppDatabase(':memory:')
-    for (const gameId of SUPPORTED_GAME_IDS) {
+    for (const gameId of LEGACY_SEED_GAME_IDS) {
       const cycles = database.listChecklistItems(gameId).filter(
         (item) => item.category === 'endgame'
       )
@@ -261,7 +261,7 @@ describe('bundled baseline catalog', () => {
     vi.setSystemTime(reference)
     database = new AppDatabase(':memory:')
 
-    for (const gameId of SUPPORTED_GAME_IDS) {
+    for (const gameId of LEGACY_SEED_GAME_IDS) {
       const definitions = CYCLE_MODE_CATALOG.filter((definition) => definition.gameId === gameId)
       const expiredObservations = definitions.map((definition) => {
         const currentWindow = predictCycleWindow(definition, reference)

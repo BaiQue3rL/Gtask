@@ -61,6 +61,10 @@ const eventsContract: SyncSectionContract = {
       field: 'timeZone',
       when: '来源使用本地时间或服务器时间而不是绝对时间戳时',
       meaning: '来源所采用的服务器时区；startsAt 和 endsAt 仍须换算成带偏移量的绝对时间。'
+    }, {
+      field: 'availability',
+      when: '存在分阶段开放或跨日参与限制',
+      meaning: 'fullyOpenAt 表示最后一次时间解锁，participation 表示无法一次完成的参与要求。'
     }],
     forbiddenFields: ['completed', 'progressPercent', 'recurrenceRule']
   }],
@@ -73,6 +77,7 @@ const eventsContract: SyncSectionContract = {
     '同一活动的预告页、规则页、玩法页和奖励页只是同一活动的不同资料，不得分别建项；标题应使用活动容器的官方本地化总名称。',
     '官方明确活动在版本期间持续开放或随版本结束时，Agent 采用对应游戏、服务器和时区的版本结束基准填写 endsAt；可结合官方日期与稳定停服时刻，或复用已发布的版本周期和锚点，记录 nominal_maintenance 及依据。下一版精确维护公告尚未发布本身不构成 deadlineReview 缺口；后续官方例外覆盖同一活动。不能把每日重置、卡池截止或另一游戏的时刻当作该基准。',
     '按当前半场收录尚未开始且起止时间可靠的活动，跨半场仍开放的活动继续保留。已确认开放的限时活动先入库。',
+    '核对最后一次开放和能否补做。分段活动提供 availability.fullyOpenAt（带时区时刻、国服日期或时间待定的 phased）。每日机会不补用 participation=daily，累计登录或需多日用 multi_day。两者独立，保留已核实字段，缺证不猜。',
     '缺准确截止时，根据规则、公告日期和已核实档期暂定 endsAt，记录估算依据并安排到期前复查。确认已开放但没有可用估算时，使用 deadlineReview；只有开放观察时可用观察时点确保活动可见并注明依据。沿原稳定键校准，确认后结束补查。',
     `玩法标签是活动必填字段。提交 ${MIN_AI_ACTIVITY_TAGS} 至 ${MAX_AI_ACTIVITY_TAGS} 个符合 requestContext.outputLocale 的准确标签；不能同义重复、用泛化词凑数或为了覆盖词表而硬贴。`,
     '由 Agent 根据现有可靠资料判断玩法标签。活动已确认可收录而玩法尚未明确时可提交 unknown。现有标签目录无法表达已确认的新玩法时可注册 custom.* 标签。',
@@ -106,11 +111,16 @@ const cyclesContract: SyncSectionContract = {
         field: 'timeZone',
         when: '来源使用服务器本地时间时',
         meaning: '来源服务器时区；提交的起止时间仍须是绝对时间。'
+      }, {
+        field: 'weeklyRewards',
+        when: '按周重置的独立抽卡奖励线',
+        meaning: '填 true，每周领齐抽卡资源后手动勾选。'
       }],
       forbiddenFields: ['completed', 'progressPercent', 'activityTags', 'recurrenceRule']
     }
   ],
   completionCriteria: [
+    '独立常驻挑战或共用积分每周重置且直接提供抽卡资源时，按奖励线收录一行，标记 weeklyRewards=true。排除日常、通行证、周本材料、商店和每周体力额度。按官方时区和锚点发布规则，领齐本周抽卡资源后才算完成。',
     '没有新增模式、模式调整或官方排期规则变化时，提交空 items 并用 verifiedUnchangedTargets 标记 cycles；不得为了表示“已核查”而重写本期或下期窗口。',
     '先检查 sourceObservations。第一方挑战接口给出的起止时间可直接用于校正同一 modeKey 的既有模式；模式新增、改名、规则变化或观察冲突时再查公开资料。',
     '模式正例：原神“深境螺旋”“幻想真境剧诗”、星铁“混沌回忆”“虚构叙事”“末日幻影”、绝区零“式舆防卫战”“危局强袭战”等具有独立入口和重复周期的主要挑战。',

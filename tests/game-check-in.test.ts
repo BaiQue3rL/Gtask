@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
-import { SUPPORTED_GAME_IDS, type CredentialProvider } from '../src/shared/contracts'
+import { ACCOUNT_GAME_IDS, type CredentialProvider } from '../src/shared/contracts'
 import { CheckInService, readCheckInSettings, writeCheckInSettings } from '../src/main/check-in/service'
 import { CHECK_IN_SWITCH, executeCheckInSwitch } from '../src/main/check-in/command'
 import { encodeKuroCommunityCredential } from '../src/main/sync/kuro-community-credential'
@@ -17,7 +17,7 @@ const kuro = encodeKuroCommunityCredential({
   token, did: 'test-device', roleId: '98765', serverId: 'test-server', bat: 'not-for-check-in'
 })
 const cookie = 'cookie_token_v2=test-session'
-const all = { gameIds: [...SUPPORTED_GAME_IDS], allowLocalTools: true }
+const all = { gameIds: [...ACCOUNT_GAME_IDS], allowLocalTools: true }
 const mi = (data: unknown, retcode = 0) => Response.json({ retcode, data })
 const ku = (data: unknown, code = 200) => Response.json({ code, success: code === 200, data })
 let directory: string
@@ -43,6 +43,14 @@ function fixture(handler: (url: URL, init: RequestInit) => Response | Promise<Re
 }
 
 describe('game item check-in', () => {
+  it('excludes manual-only games before requesting any account credentials', async () => {
+    const { service, requests } = fixture(() => { throw new Error('unexpected network request') })
+    expect(writeCheckInSettings(directory, { ...all, gameIds: [...all.gameIds, 'silver-palace'] })).toEqual(all)
+    await expect(service.run('check-in', 'manual', 'silver-palace')).rejects.toThrow(/暂不支持签到/)
+    expect(vault.read).not.toHaveBeenCalled()
+    expect(requests).toEqual([])
+  })
+
   it('denies unattended reads and writes before vault access by default, after damage and after revocation', async () => {
     const { service, requests } = fixture(() => mi({}))
     expect(readCheckInSettings(directory)).toEqual({ ...all, allowLocalTools: false })

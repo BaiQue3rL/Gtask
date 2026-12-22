@@ -397,7 +397,7 @@ test('cloud publication cannot change software, permissions, workflows or produc
     '.github/workflows/verify.yml', 'automation/cloud-baseline/plan.mjs', 'catalog-research/cloud/../outside.json']) {
     assert.throws(() => assertCloudPublicationPaths([{ status: 'M', path }]))
   }
-  assertCloudPublicationPaths([{ status: 'M', path: 'updates/catalog.json' }, { status: 'M', path: 'automation/cloud-baseline/state.json' },
+  assertCloudPublicationPaths([{ status: 'M', path: 'updates/v4/catalog.json' }, { status: 'M', path: 'updates/catalog.json' }, { status: 'M', path: 'automation/cloud-baseline/state.json' },
     { status: 'A', path: 'catalog-research/cloud/fixture.json' }])
   assert.throws(() => assertCloudPublicationPaths([{ status: 'D', path: 'updates/catalog.json' }]))
 })

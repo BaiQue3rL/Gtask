@@ -57,7 +57,7 @@ async function launch() {
       timings.games = await page.evaluate(async () => (await window.gtask.listGames()).length)
       timings.listMs = elapsed()
     }),
-    page.locator('.game-button').nth(3).waitFor().then(() => { timings.renderMs = elapsed() })
+    page.locator('.game-button').nth(4).waitFor().then(() => { timings.renderMs = elapsed() })
   ])
   return page
 }
@@ -149,6 +149,8 @@ async function checkGameRewards(page, resize) {
   await page.getByRole('heading', { name: '登录信息' }).waitFor()
   await button('游戏与同步').click()
   assert.equal(await permission.isChecked(), false)
+  await page.locator('.game-preference-row').filter({ hasText: '白银之城' }).getByText('手动记录').waitFor()
+  assert.equal(await page.getByRole('checkbox', { name: /参与签到 白银之城|自动同步 白银之城/ }).count(), 0)
   for (const width of [530, 620, 721, 736]) {
     await resize(width, 860)
     assert.equal(await page.locator('.game-preference-table').evaluate(el => el.scrollWidth - el.clientWidth), 0)
@@ -282,7 +284,7 @@ async function checkLoginRecovery(page) {
 try {
   let page = await launch()
   const games = await page.evaluate(() => window.gtask.listGames())
-  assert.ok(games.length >= 4)
+  assert.ok(games.some(game => game.id === 'silver-palace'))
   for (const game of games) {
     await page.locator('.game-button').filter({ hasText: game.name }).click()
     const titles = await page.evaluate(async (gameId) =>
@@ -291,9 +293,14 @@ try {
       const titles = [...document.querySelectorAll('.checklist-row .item-title')].map((item) => item.textContent)
       return titles.length > 0 && titles.every((title) => allowed.includes(title))
     }, titles)
-    await page.locator('.page-version-remaining').waitFor({ state: 'visible' })
+    if (game.id === 'silver-palace') {
+      assert.equal(await page.locator('.section-sync-button').count(), 0)
+      await page.getByText('每周', { exact: true }).first().waitFor()
+      await page.screenshot({ path: join(root, 'silver-palace.png') })
+    } else await page.locator('.page-version-remaining').waitFor({ state: 'visible' })
+    if (game.id === 'wuthering-waves') await page.screenshot({ path: join(root, 'waves.png') })
   }
-  checks.push('four-game navigation, catalog rendering and visible version countdown at narrow width')
+  checks.push('five-game navigation, catalog rendering and visible version countdown at narrow width')
   await page.getByTitle('崩坏：星穹铁道', { exact: true }).click()
   await page.getByRole('heading', { name: '崩坏：星穹铁道' }).waitFor()
   const resize = async (width, height) => {
@@ -446,7 +453,9 @@ try {
           endsAt: new Date(Date.now() + 7 * 86400000).toISOString(),
           scheduleKind: 'fixed_window',
           ...(category === 'endgame' ? { modeKey: `ui-audit-${future}`, periodKey: `ui-audit-${future}` } : {}),
-          ...(category === 'limited_event' ? { activityTags: ['combat'] } : {}),
+          ...(category === 'limited_event' ? { activityTags: ['combat'], availability: {
+            fullyOpenAt: new Date(Date.now() + 3 * 86400000).toISOString(), participation: 'daily'
+          } } : {}),
           ...(category === 'exploration' ? { mapNodeKind: 'region' } : {})
         }))))
       database.createChecklistItem({ gameId: game.id, category: 'custom', title: `显示测试-${game.id}-自定义`,
@@ -455,6 +464,11 @@ try {
   } finally { database.close() }
   await page.reload()
   await page.locator('.checklist-row').filter({ hasText: '审计限时例外' }).getByText('截止时间待确认', { exact: true }).waitFor()
+  const staged = page.locator('.checklist-row').filter({ hasText: '显示测试-genshin-limited_event-已开启' })
+  await staged.getByText('需每日参与').waitFor()
+  await staged.getByText(/天.*后关卡全开/).waitFor()
+  assert.match(await staged.locator('.deadline').innerText(), /剩余/)
+  checks.push('independent final-stage time, daily participation and expiry')
   checks.push('published v2 missing deadline renders without a fabricated countdown')
   await page.screenshot({ path: join(root, 'deadline-exception.png'), fullPage: true })
   const fixtureState = () => page.evaluate(async () => {
@@ -485,13 +499,13 @@ try {
     await assertVisibility(enabled)
   }
   assert.deepEqual(await fixtureState(), beforeVisibility)
-  checks.push('four games: future events/cycles follow off-on-off; open events/cycles/maps and custom rows stay; stored data unchanged')
+  checks.push('All games support future events/cycles follow off-on-off; open events/cycles/maps and custom rows stay; stored data unchanged')
   await app.close()
   app = undefined
   page = await launch()
   assert.equal(await page.evaluate(() => localStorage.getItem('gtask.show-upcoming-baseline-items.v1')), 'false')
   await assertVisibility(false)
-  checks.push('restart retains disabled upcoming preference and hides future cycles in all four games')
+  checks.push('restart retains disabled upcoming preference and hides future cycles in all games')
   await page.getByTitle('原神', { exact: true }).click()
   const custom = '显示测试-genshin-自定义'
   const readCustom = () => page.evaluate(async () => (await window.gtask.listChecklistItems('genshin'))

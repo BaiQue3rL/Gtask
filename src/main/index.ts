@@ -1,6 +1,6 @@
 import { SingleFlight } from './single-flight'
 import { persistUpdateCache } from './update-cache'
-import bundledCatalogPublication from '../../updates/catalog.json'
+import bundledCatalogPublication from '../../updates/v4/catalog.json'
 import { appendFileSync, cpSync, mkdirSync } from 'node:fs'
 import { arch, cpus, release, totalmem } from 'node:os'
 import { dirname, join } from 'node:path'

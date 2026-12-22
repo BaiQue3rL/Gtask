@@ -68,7 +68,9 @@ import {
 import genshinIcon from './assets/games/genshin.jpg'
 import starRailIcon from './assets/games/star-rail.jpg'
 import zenlessIcon from './assets/games/zenless.jpg'
-import wutheringWavesIcon from './assets/games/wuthering-waves.jpg'
+import wutheringWavesIcon from './assets/games/wuthering-waves.png'
+import silverPalaceIcon from './assets/games/silver-palace.png'
+import { supportsGameAccount } from '../../shared/contracts'
 import appIcon from '../../../build/brand-mark.svg'
 
 interface ChecklistPanel {
@@ -109,7 +111,8 @@ const gameIcons: Record<GameId, string> = {
   genshin: genshinIcon,
   'star-rail': starRailIcon,
   zenless: zenlessIcon,
-  'wuthering-waves': wutheringWavesIcon
+  'wuthering-waves': wutheringWavesIcon,
+  'silver-palace': silverPalaceIcon
 }
 const hiddenGameIds = ref<GameId[]>(readHiddenGameIds(window.localStorage))
 const panelOrders = ref(readPanelOrders(window.localStorage))
@@ -267,7 +270,7 @@ const removeChecklistListener = window.gtask.onChecklistChanged(() => {
 })
 const removeSyncProgressListener = window.gtask.onSyncProgress(requests.update)
 const nextClockRenderAt = computed(() => nextChecklistClockUpdate([
-  ...items.value.flatMap((item) => [item.startsAt, item.endsAt]),
+  ...items.value.flatMap((item) => [item.startsAt, item.endsAt, item.availability?.fullyOpenAt ?? null]),
   ...gameVersionSummaries.value.map((game) => game.nextStartsAt ?? game.endsAt),
   remoteCatalogManualRetryAt.value
 ], clockNow.value))
@@ -592,8 +595,9 @@ async function ensurePersonalSyncCredential(
   target: PersonalSyncTarget | 'all',
   interactive = true
 ): Promise<boolean> {
-  credentialStatuses.value = await window.gtask.listCredentialStatuses()
   const provider = credentialProviderForGame(gameId)
+  if (!provider) return false
+  credentialStatuses.value = await window.gtask.listCredentialStatuses()
   const credential = credentialStatuses.value.find((status) => status.provider === provider)
   if (credential?.stored) return true
   if (interactive && gameId === selectedGameId.value) {
@@ -639,7 +643,7 @@ async function runStartupAutoSync(): Promise<void> {
   if (startupAutoSyncStarted) return
   startupAutoSyncStarted = true
   const enabledGames = games.value.filter(
-    (game) => syncSettingsByGame.value[game.id]?.autoSyncEnabled
+    (game) => supportsGameAccount(game.id) && syncSettingsByGame.value[game.id]?.autoSyncEnabled
   )
   if (enabledGames.length === 0 || !claimStartupAutoSync(window.localStorage)) return
   for (const game of enabledGames) {
@@ -852,7 +856,8 @@ function beginPendingPersonalLogin(): void {
   const intent = pendingPersonalSyncIntent.value
   if (!intent) return
   pendingPersonalSyncIntent.value = null
-  login.value = { provider: credentialProviderForGame(intent.gameId), intent }
+  const provider = credentialProviderForGame(intent.gameId)
+  if (provider) login.value = { provider, intent }
 }
 
 async function finishLogin(confirmed: boolean): Promise<void> {
@@ -1244,7 +1249,7 @@ function showError(error: unknown): void {
         </button>
       </nav>
       <div class="sidebar-footer">
-        <CheckInAction :games="games" :icons="gameIcons" @settings="openSettings" />
+        <CheckInAction :games="games.filter(game => supportsGameAccount(game.id))" :icons="gameIcons" @settings="openSettings" />
         <button type="button" title="回收站" @click="recycleBinOpen = true">
           <span class="sidebar-action-label">
             <svg class="sidebar-action-icon sidebar-action-icon-recycle" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/></svg>
@@ -1531,7 +1536,8 @@ function showError(error: unknown): void {
                     >
                     <span class="toggle-switch" aria-hidden="true"><span class="toggle-switch-thumb"></span></span>
                   </label>
-                  <label class="preference-toggle">
+                  <span v-if="!supportsGameAccount(game.id)" class="manual-game-note">手动记录</span>
+                  <label v-else class="preference-toggle">
                     <input
                       class="toggle-switch-input"
                       type="checkbox"
@@ -1541,7 +1547,7 @@ function showError(error: unknown): void {
                     >
                     <span class="toggle-switch" aria-hidden="true"><span class="toggle-switch-thumb"></span></span>
                   </label>
-                  <label class="preference-toggle">
+                  <label v-if="supportsGameAccount(game.id)" class="preference-toggle">
                     <input
                       class="toggle-switch-input" type="checkbox"
                       :checked="checkInSettings?.gameIds.includes(game.id) ?? false"

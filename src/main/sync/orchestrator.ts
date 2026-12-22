@@ -23,7 +23,8 @@ const PERSONAL_PLATFORM_NAMES: Record<GameId, string> = {
   genshin: '米游社',
   'star-rail': '米游社',
   zenless: '米游社',
-  'wuthering-waves': '库街区'
+  'wuthering-waves': '库街区',
+  'silver-palace': '白银之城'
 }
 
 export class SyncOrchestrator {

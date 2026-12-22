@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import {
-  SUPPORTED_GAME_IDS, type CheckInMode, type CheckInReport, type CheckInResult,
+  ACCOUNT_GAME_IDS, supportsGameAccount, type AccountGameId, type CheckInMode, type CheckInReport, type CheckInResult,
   type CheckInSettings, type CredentialProvider, type GameId
 } from '../../shared/contracts'
 import { writeFileAtomically } from '../atomic-file'
@@ -17,12 +17,12 @@ function parseSettings(value: unknown): CheckInSettings {
     throw new Error('签到设置格式不正确')
   }
   const ids = input.gameIds.map(parseGameId)
-  return { gameIds: SUPPORTED_GAME_IDS.filter(id => ids.includes(id)), allowLocalTools: input.allowLocalTools }
+  return { gameIds: ACCOUNT_GAME_IDS.filter(id => ids.includes(id)), allowLocalTools: input.allowLocalTools }
 }
 
 export function readCheckInSettings(directory: string): CheckInSettings {
   const path = join(directory, 'check-in.json')
-  if (!existsSync(path)) return { gameIds: [...SUPPORTED_GAME_IDS], allowLocalTools: false }
+  if (!existsSync(path)) return { gameIds: [...ACCOUNT_GAME_IDS], allowLocalTools: false }
   try {
     return parseSettings(JSON.parse(readFileSync(path, 'utf8')))
   } catch {
@@ -78,7 +78,8 @@ export class CheckInService {
   async run(mode: CheckInMode, source: 'manual' | 'local', gameId?: GameId): Promise<CheckInReport> {
     const settings = readCheckInSettings(this.directory)
     if (source === 'local' && !settings.allowLocalTools) throw new CheckInCommandError('请在设置的「游戏与同步」中开启「允许本机工具签到」')
-    const targets = gameId ? [parseGameId(gameId)] : settings.gameIds
+    if (gameId && !supportsGameAccount(parseGameId(gameId))) throw new CheckInCommandError('该游戏暂不支持签到')
+    const targets = (gameId ? [gameId] : settings.gameIds).filter(supportsGameAccount)
     if (!targets.length) throw new CheckInCommandError('请先在管理游戏中选择参与签到的游戏')
 
     // A private, empty SQLite file provides a crash-safe process lock. Never
@@ -97,12 +98,12 @@ export class CheckInService {
     }
   }
 
-  private async checkGames(targets: GameId[], mode: CheckInMode, source: 'manual' | 'local') {
+  private async checkGames(targets: AccountGameId[], mode: CheckInMode, source: 'manual' | 'local') {
     const sessions = new Map<CredentialProvider, CredentialPayload | null>()
     const stopped = new Map<CredentialProvider, CheckInOutput>()
     const results: CheckInResult[] = []
     let roles: ReturnType<typeof miyousheRoles> | undefined
-    const providerFor = (id: GameId) => id === 'wuthering-waves' ? 'kuro-community' : 'miyoushe'
+    const providerFor = (id: AccountGameId) => id === 'wuthering-waves' ? 'kuro-community' : 'miyoushe'
     const readSession = (provider: CredentialProvider) => {
       try {
         return this.vault.read(provider)

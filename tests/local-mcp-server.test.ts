@@ -84,7 +84,7 @@ describe('本地 MCP server', () => {
     expect(JSON.stringify(await connected.callTool({ name: 'check_in', arguments: {} }))).not.toContain('sensitive')
   })
 
-  it('公布读写工具并通过协议读取四游戏清单', async () => {
+  it('公布读写工具并通过协议读取全部游戏清单', async () => {
     const connected = await connect()
     const tools = await connected.listTools()
     expect(tools.tools.map((tool) => tool.name)).toEqual([
@@ -131,7 +131,8 @@ describe('本地 MCP server', () => {
         { game: { id: 'genshin' } },
         { game: { id: 'star-rail' } },
         { game: { id: 'zenless' } },
-        { game: { id: 'wuthering-waves' } }
+        { game: { id: 'wuthering-waves' } },
+        { game: { id: 'silver-palace' } }
       ]
     })
 

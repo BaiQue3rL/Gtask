@@ -388,7 +388,7 @@ export function assertCloudPublicationPaths(changes) {
   assert(Array.isArray(changes) && changes.length > 0, 'Empty publication')
   for (const { status, path } of changes) {
     assert(['A', 'M'].includes(status), 'Cloud maintenance cannot delete or rename files')
-    assert(path === 'updates/catalog.json' || path === 'automation/cloud-baseline/state.json' ||
+    assert(path === 'updates/catalog.json' || path === 'updates/v4/catalog.json' || path === 'automation/cloud-baseline/state.json' ||
       /^catalog-research\/cloud\/[a-zA-Z0-9_-]+\.json$/.test(path), `Outside cloud publication scope: ${path}`)
   }
 }
@@ -442,6 +442,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       assert(scopedGame, 'Automated publication requires a game-scoped branch or --game')
       const prior = atRef(action[1], 'automation/cloud-baseline/state.json')
       const revision = assertCloudGamePublication(scopedGame, prior, state,
+        atRef(action[1], 'updates/v4/catalog.json'), JSON.parse(readFileSync(new URL('../../updates/v4/catalog.json', import.meta.url), 'utf8')))
+      assertCloudGamePublication(scopedGame, prior, state,
         atRef(action[1], 'updates/catalog.json'), JSON.parse(readFileSync(new URL('../../updates/catalog.json', import.meta.url), 'utf8')))
       verifyCloudResearchDelivery(scopedGame, prior, state, changes.filter(change => change.path.startsWith('catalog-research/cloud/'))
         .map(({ path }) => ({ path, document: JSON.parse(readFileSync(path, 'utf8')) })), revision)

@@ -1,0 +1,2616 @@
+{
+  "schemaVersion": 4,
+  "revision": "20261222-gtask-1.3.0-cn",
+  "publishedAt": "2026-12-22T10:31:11.082Z",
+  "games": [
+    {
+      "gameId": "genshin",
+      "upserts": [
+        {
+          "remoteKey": "event:7.0:seasonal-training",
+          "title": "砺行修远",
+          "startsAt": "2026-08-10T04:00:00+08:00",
+          "endsAt": "2026-11-02T03:59:59+08:00",
+          "sourceUrl": "https://ys.mihoyo.com/main/news/detail/165613",
+          "category": "limited_event",
+          "activityTags": [
+            "quest",
+            "material-reward"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:7.0:sprout-mutual-aid-snowfield",
+          "title": "新芽相助·初探雪原",
+          "startsAt": "2026-08-12T11:00:00+08:00",
+          "endsAt": "2026-08-24T03:59:59+08:00",
+          "sourceUrl": "https://ys.mihoyo.com/main/news/detail/165629",
+          "category": "limited_event",
+          "activityTags": [
+            "exploration",
+            "photography",
+            "collection"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:7.0:forge-realm-strategic-battle",
+          "title": "铸境研炼·奕思巧战",
+          "startsAt": "2026-08-11T23:00:00Z",
+          "endsAt": "2026-09-22T23:00:00Z",
+          "sourceUrl": "https://ys.mihoyo.com/main/news/detail/165634",
+          "category": "limited_event",
+          "activityTags": [
+            "card",
+            "challenge"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:7.0:frontier-challenger-championship",
+          "title": "险境征者竞锋大赛",
+          "startsAt": "2026-08-28T10:00:00+08:00",
+          "endsAt": "2026-09-14T03:59:59+08:00",
+          "sourceUrl": "https://wiki.biligame.com/ys/%E3%80%8C%E9%99%A9%E5%A2%83%E5%BE%81%E8%80%85%E7%AB%9E%E9%94%8B%E5%A4%A7%E8%B5%9B%E3%80%8D",
+          "category": "limited_event",
+          "activityTags": [
+            "racing",
+            "combat",
+            "puzzle",
+            "shooting"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "web-event:7.0:snezhnaya-travel-handbook",
+          "title": "至冬漫游手册",
+          "startsAt": "2026-08-12T14:00:00+08:00",
+          "endsAt": "2026-08-25T23:59:59+08:00",
+          "sourceUrl": "https://ys.mihoyo.com/main/news/detail/165696",
+          "category": "limited_event",
+          "activityTags": [
+            "web-event",
+            "quest"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "endgame:stygian-onslaught",
+          "title": "幽境危战",
+          "startsAt": "2026-08-19T10:00:00+08:00",
+          "endsAt": "2026-09-22T04:00:00+08:00",
+          "sourceUrl": "https://ys.mihoyo.com/main/news/detail/165630",
+          "category": "endgame",
+          "modeKey": "stygian-onslaught",
+          "periodKey": "genshin:stygian-onslaught:2026-08-19",
+          "scheduleKind": "remote_schedule",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "map-catalog:genshin:region:414719b0efe139ee12c9",
+          "title": "至冬",
+          "sourceUrl": "https://ys.mihoyo.com/main/news/detail/165682",
+          "category": "exploration",
+          "mapNodeKind": "region"
+        },
+        {
+          "remoteKey": "map-catalog:genshin:subregion:966d5a84a8df97be95fa",
+          "title": "古兽冰原",
+          "sourceUrl": "https://ys.mihoyo.com/main/news/detail/165682",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:genshin:region:414719b0efe139ee12c9",
+          "parentTitle": "至冬"
+        },
+        {
+          "remoteKey": "map-catalog:genshin:subregion:f96b05e8ce3e7dcd302f",
+          "title": "白桦雪葬地",
+          "sourceUrl": "https://ys.mihoyo.com/main/news/detail/165682",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:genshin:region:414719b0efe139ee12c9",
+          "parentTitle": "至冬"
+        },
+        {
+          "remoteKey": "map-catalog:genshin:subregion:a95bf7d90dd03042b6ab",
+          "title": "永凝冻土",
+          "sourceUrl": "https://ys.mihoyo.com/main/news/detail/165682",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:genshin:region:414719b0efe139ee12c9",
+          "parentTitle": "至冬"
+        },
+        {
+          "remoteKey": "map-catalog:genshin:subregion:a34445f05d0911c8b815",
+          "title": "焰羽谷",
+          "sourceUrl": "https://ys.mihoyo.com/main/news/detail/165682",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:genshin:region:414719b0efe139ee12c9",
+          "parentTitle": "至冬"
+        },
+        {
+          "remoteKey": "map-catalog:genshin:subregion:7ca6fa77db78fc351386",
+          "title": "霜殛寒峰",
+          "sourceUrl": "https://ys.mihoyo.com/main/news/detail/165682",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:genshin:region:414719b0efe139ee12c9",
+          "parentTitle": "至冬"
+        },
+        {
+          "remoteKey": "event:7.0:overflowing-abundance",
+          "title": "盛材移涌",
+          "startsAt": "2026-09-14T04:00:00+08:00",
+          "endsAt": "2026-09-21T03:59:59+08:00",
+          "sourceUrl": "https://wiki.biligame.com/ys/%E3%80%8C%E7%9B%9B%E6%9D%90%E7%A7%BB%E6%B6%8C%E3%80%8D",
+          "category": "limited_event",
+          "activityTags": [
+            "double-drop"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:7.1:moonchase-festival",
+          "title": "银翎溯月，玄鸟结璘",
+          "startsAt": "2026-09-24T02:00:00.000Z",
+          "endsAt": "2026-10-11T19:59:59.000Z",
+          "sourceUrl": "https://www.taptap.cn/moment/851171335571768168",
+          "category": "limited_event",
+          "activityTags": [
+            "combat",
+            "shooting",
+            "collection",
+            "festival"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:7.1:forging-realm",
+          "title": "铸境研炼·巧策进斗",
+          "startsAt": "2026-09-22T23:00:00.000Z",
+          "endsAt": "2026-11-03T23:00:00.000Z",
+          "sourceUrl": "https://www.taptap.cn/moment/850785708992889226",
+          "category": "limited_event",
+          "activityTags": [
+            "card",
+            "challenge"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:7.1:anniversary-login",
+          "title": "耀星烁熠·累计登录",
+          "startsAt": "2026-10-01T04:00:00+08:00",
+          "endsAt": "2026-10-19T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/850784339179343138",
+          "category": "limited_event",
+          "activityTags": [
+            "sign-in"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:7.1:carefree-snowball-fight",
+          "title": "无忧无虑大雪仗",
+          "startsAt": "2026-10-21T10:00:00+08:00",
+          "endsAt": "2026-11-02T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/861196152035348213?group_id=201765",
+          "category": "limited_event",
+          "activityTags": [
+            "shooting",
+            "challenge"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:7.1:heated-battle-auto-chess",
+          "title": "「七圣召唤」热斗模式：自行巧局",
+          "startsAt": "2026-10-10T10:00:00+08:00",
+          "endsAt": "2026-10-26T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/857211203124986045?group_id=201765",
+          "category": "limited_event",
+          "activityTags": [
+            "card"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:7.1:overflowing-abundance-artifacts",
+          "title": "祝圣移涌",
+          "startsAt": "2026-10-26T04:00:00+08:00",
+          "endsAt": "2026-11-02T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/858661606224038474?group_id=201765",
+          "category": "limited_event",
+          "activityTags": [
+            "combat",
+            "double-drop"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:7.0:godless-tundra-exploration-rewards",
+          "title": "「无神怜爱的冻土」区域探索限时奖励",
+          "startsAt": "2026-08-12T11:00:00+08:00",
+          "endsAt": "2026-11-03T14:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/835831203461334278",
+          "category": "limited_event",
+          "activityTags": [
+            "exploration",
+            "quest"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:7.1:standard-character-invitation",
+          "title": "巡历雪境，凝铸锋锐",
+          "startsAt": "2026-09-23T11:00:00+08:00",
+          "endsAt": "2026-11-03T14:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/850788740455467399",
+          "category": "limited_event",
+          "activityTags": [
+            "unknown"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:7.1:limited-character-invitation",
+          "title": "桌上剧团·冒险的前夜会",
+          "startsAt": "2026-09-23T11:00:00+08:00",
+          "endsAt": "2026-11-03T14:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/850789386164372042",
+          "category": "limited_event",
+          "activityTags": [
+            "unknown"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:7.2:hour-of-ruin-quest-rewards",
+          "title": "「坏灭肇始之时」魔神任务限时奖励",
+          "startsAt": "2026-11-04T11:00:00+08:00",
+          "endsAt": "2026-12-15T14:59:00+08:00",
+          "sourceUrl": "https://www.miyoushe.com/ys/article/79287286",
+          "category": "limited_event",
+          "activityTags": [
+            "quest",
+            "story"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:7.2:crystal-forest-exploration-rewards",
+          "title": "「晶石如林生长之地」区域探索限时奖励",
+          "startsAt": "2026-11-04T11:00:00+08:00",
+          "endsAt": "2027-01-26T14:59:00+08:00",
+          "sourceUrl": "https://www.miyoushe.com/ys/article/79287284",
+          "category": "limited_event",
+          "activityTags": [
+            "exploration",
+            "quest"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:7.2:myriad-melodies-rewards",
+          "title": "「相遇·悠久旅途之暇」千音雅集限时奖励",
+          "startsAt": "2026-11-04T11:00:00+08:00",
+          "endsAt": "2026-12-15T14:59:00+08:00",
+          "sourceUrl": "https://www.miyoushe.com/ys/article/79287281",
+          "category": "limited_event",
+          "activityTags": [
+            "rhythm"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:2026-11:seasonal-training",
+          "title": "砺行修远",
+          "startsAt": "2026-11-02T04:00:00+08:00",
+          "endsAt": "2027-01-25T03:59:00+08:00",
+          "sourceUrl": "https://www.miyoushe.com/ys/article/79232315",
+          "category": "limited_event",
+          "activityTags": [
+            "quest",
+            "material-reward"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:7.2:grand-defense",
+          "title": "全域镇卫·逆捍谬罚",
+          "startsAt": "2026-11-04T11:00:00+08:00",
+          "endsAt": "2026-12-16T06:00:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/866271965436971946?group_id=201765",
+          "category": "limited_event",
+          "activityTags": [
+            "combat",
+            "challenge",
+            "shooting"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:7.2:forging-realm",
+          "title": "铸境研炼·无量疾战",
+          "startsAt": "2026-11-04T11:00:00+08:00",
+          "endsAt": "2026-12-16T06:00:00+08:00",
+          "sourceUrl": "https://ys.mihoyo.com/main/news/detail/167205",
+          "category": "limited_event",
+          "activityTags": [
+            "card",
+            "challenge"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "map-catalog:genshin:subregion:1d07c6c9703eacd2356c",
+          "title": "新基捷城",
+          "sourceUrl": "https://ys.mihoyo.com/main/news/detail/167205",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:genshin:region:414719b0efe139ee12c9",
+          "parentTitle": "至冬"
+        },
+        {
+          "remoteKey": "map-catalog:genshin:subregion:e507fc243bf34da4104e",
+          "title": "如翼之峰",
+          "sourceUrl": "https://ys.mihoyo.com/main/news/detail/167205",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:genshin:region:414719b0efe139ee12c9",
+          "parentTitle": "至冬"
+        },
+        {
+          "remoteKey": "event:7.2:pressure-block-crush",
+          "title": "压力方块粉碎计划",
+          "startsAt": "2026-11-20T10:00:00+08:00",
+          "endsAt": "2026-11-30T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/871886252599672947?group_id=201765",
+          "category": "limited_event",
+          "activityTags": [
+            "puzzle"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:7.2:heated-battle-qice-jingchi",
+          "title": "「七圣召唤」热斗模式：奇策竞驰",
+          "startsAt": "2026-11-21T10:00:00+08:00",
+          "endsAt": "2026-12-07T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/872238992341340157?group_id=201765",
+          "category": "limited_event",
+          "activityTags": [
+            "card"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:7.2:frames-of-resilience",
+          "title": "厉影定格录",
+          "startsAt": "2026-11-27T10:00:00+08:00",
+          "endsAt": "2026-12-07T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/872242613523056958?group_id=201765",
+          "category": "limited_event",
+          "activityTags": [
+            "photography"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:7.2:ley-line-overflow",
+          "title": "地脉移涌",
+          "startsAt": "2026-12-07T04:00:00+08:00",
+          "endsAt": "2026-12-14T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/872242613523056958?group_id=201765",
+          "category": "limited_event",
+          "activityTags": [
+            "double-drop",
+            "ley-line"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "web-event:7.2:long-night",
+          "title": "长夜",
+          "startsAt": "2026-12-04T12:14:56+08:00",
+          "endsAt": "2026-12-15T23:59:00+08:00",
+          "sourceUrl": "https://act.mihoyo.com/ys/event/ys73preview7dlgjw/index.html?game_biz=hk4e_cn",
+          "category": "limited_event",
+          "activityTags": [
+            "web-event",
+            "collection"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:7.3:the-world-she-loves-quest-rewards",
+          "title": "「她所眷爱的世界」魔神任务限时奖励",
+          "startsAt": "2026-12-16T11:00:00+08:00",
+          "endsAt": "2027-01-26T14:59:00+08:00",
+          "sourceUrl": "https://ys.mihoyo.com/main/m/news/detail/168334",
+          "category": "limited_event",
+          "activityTags": [
+            "quest",
+            "story"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:7.3:forging-realm",
+          "title": "铸境研炼·奕思巧战",
+          "startsAt": "2026-12-16T11:00:00+08:00",
+          "endsAt": "2027-01-27T06:00:00+08:00",
+          "sourceUrl": "https://www.miyoushe.com/ys/article/80247756",
+          "category": "limited_event",
+          "activityTags": [
+            "card",
+            "challenge"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:7.3:spot-the-differences",
+          "title": "详寻殊异之理",
+          "startsAt": "2026-12-18T10:00:00+08:00",
+          "endsAt": "2026-12-28T03:59:00+08:00",
+          "sourceUrl": "https://www.miyoushe.com/zzz/article/80299010",
+          "category": "limited_event",
+          "availability": {
+            "fullyOpenAt": "2026-12-22"
+          },
+          "activityTags": [
+            "puzzle",
+            "challenge"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:7.3:song-of-wind-and-flowers",
+          "title": "风之歌与花之名",
+          "startsAt": "2026-12-31T10:00:00+08:00",
+          "endsAt": "2027-01-18T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/881485098325641776?group_id=201765",
+          "category": "limited_event",
+          "activityTags": [
+            "festival",
+            "challenge"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        }
+      ],
+      "archives": [
+        "hot-update-test:genshin:events:v1",
+        "hot-update-test:genshin:cycles:v1",
+        "hot-update-test:genshin:exploration:v1",
+        "endgame:spiral-abyss:2026-08-16",
+        "endgame:imaginarium-theater:2026-09-01",
+        "event:7.1:qixing-festival-web",
+        "event:7.1:qiyi-treasure-qingnuan",
+        "event:7.1:youshang-yaoxing-changhuai",
+        "event:7.2:qiyi-treasure-hechi",
+        "event:7.2:milliastra-creation-contest",
+        "event:7.2:milliastra-fuyin-season"
+      ]
+    },
+    {
+      "gameId": "star-rail",
+      "versionWindow": {
+        "periodKey": "predicted:star-rail:version:2026-09-27T22:00:00.000Z",
+        "startsAt": "2026-09-28T06:00:00+08:00",
+        "endsAt": "2026-11-11T06:00:00+08:00",
+        "timeZone": "Asia/Shanghai",
+        "sourceUrl": "https://hsr.hoyoverse.com/de-de/news/166468",
+        "confidence": 1
+      },
+      "upserts": [
+        {
+          "remoteKey": "event:4.5:minuscule-great-adventure",
+          "title": "方寸大冒险",
+          "startsAt": "2026-09-12T12:00:00+08:00",
+          "endsAt": "2026-09-28T03:59:59+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/841375445998898274",
+          "category": "limited_event",
+          "activityTags": [
+            "combat",
+            "challenge"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:4.5:overdrive-whirlwind-grand-prix",
+          "title": "超限：狂飙大奖赛",
+          "startsAt": "2026-08-26T11:00:00+08:00",
+          "endsAt": "2026-09-28T03:59:59+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/841375445998898274",
+          "category": "limited_event",
+          "activityTags": [
+            "racing",
+            "management"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:4.5:gift-of-odyssey",
+          "title": "巡星之礼",
+          "startsAt": "2026-08-26T11:00:00+08:00",
+          "endsAt": "2026-09-28T03:59:59+08:00",
+          "sourceUrl": "https://wiki.biligame.com/sr/%E3%80%8C%E5%B7%A1%E6%98%9F%E4%B9%8B%E7%A4%BC%E3%80%8D%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AD%E6%9C%9F",
+          "category": "limited_event",
+          "activityTags": [
+            "sign-in"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:4.5:planar-fissure",
+          "title": "位面分裂",
+          "startsAt": "2026-09-07T04:00:00+08:00",
+          "endsAt": "2026-09-21T03:59:59+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/838381735841369581",
+          "category": "limited_event",
+          "activityTags": [
+            "double-drop"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "endgame:anomaly-arbitration",
+          "title": "异相仲裁",
+          "startsAt": "2026-08-25T23:00:00.000Z",
+          "endsAt": "2026-09-27T22:00:00.000Z",
+          "sourceUrl": "https://news.4399.com/bhxqtd/zixun/m/1014938.html",
+          "category": "endgame",
+          "modeKey": "anomaly-arbitration",
+          "periodKey": "predicted:star-rail:anomaly-arbitration:2026-08-25T22:00:00.000Z",
+          "scheduleKind": "remote_schedule",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "endgame:apocalyptic-shadow",
+          "title": "末日幻影",
+          "startsAt": "2026-08-30T20:00:00.000Z",
+          "endsAt": "2026-10-04T20:00:00.000Z",
+          "sourceUrl": "https://news.4399.com/bhxqtd/zixun/m/1014938.html",
+          "category": "endgame",
+          "modeKey": "apocalyptic-shadow",
+          "periodKey": "predicted:star-rail:apocalyptic-shadow:2026-08-30T20:00:00.000Z",
+          "scheduleKind": "remote_schedule",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:4.4:fate-contract",
+          "title": "命运契约•再启",
+          "startsAt": "2026-07-24T12:00:00+08:00",
+          "endsAt": "2026-11-11T06:00:00+08:00",
+          "sourceUrl": "https://weibo.com/ttarticle/p/show?id=2309405320837623840933",
+          "category": "limited_event",
+          "activityTags": [
+            "sign-in"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:4.6:planar-fissure",
+          "title": "位面分裂",
+          "startsAt": "2026-10-12T04:00:00+08:00",
+          "endsAt": "2026-10-25T03:59:59+08:00",
+          "sourceUrl": "https://www.taptap.cn/game-event/12947",
+          "category": "limited_event",
+          "activityTags": [
+            "double-drop"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:4.6:garden-of-plenty",
+          "title": "花藏繁生",
+          "startsAt": "2026-10-30T04:00:00+08:00",
+          "endsAt": "2026-11-11T03:59:59+08:00",
+          "sourceUrl": "https://www.taptap.cn/game-event/12947",
+          "category": "limited_event",
+          "activityTags": [
+            "double-drop"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:4.6:interastral-peace-gala",
+          "title": "星际和平盛典：一镜到底",
+          "startsAt": "2026-10-21T12:00:00+08:00",
+          "endsAt": "2026-11-11T03:59:59+08:00",
+          "sourceUrl": "https://hsr.hoyoverse.com/de-de/news/166468",
+          "category": "limited_event",
+          "activityTags": [
+            "combat"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:4.6:wishpower",
+          "title": "镇伏「贪饕」，汇聚愿力",
+          "startsAt": "2026-09-28T11:00:00+08:00",
+          "endsAt": "2026-11-11T06:00:00+08:00",
+          "sourceUrl": "https://hsr.hoyoverse.com/zh-cn/news/166468",
+          "category": "limited_event",
+          "activityTags": [
+            "combat"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "map-catalog:star-rail:region:astropolis",
+          "title": "千星城",
+          "sourceUrl": "https://webstatic.mihoyo.com/sr/app/interactive-map/index.html#/map/943",
+          "category": "exploration",
+          "mapNodeKind": "region"
+        },
+        {
+          "remoteKey": "map-catalog:star-rail:subregion:astropolis-central-district",
+          "title": "千星城中心城区",
+          "sourceUrl": "https://webstatic.mihoyo.com/sr/app/interactive-map/index.html#/map/943",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:star-rail:region:astropolis",
+          "parentTitle": "千星城"
+        },
+        {
+          "remoteKey": "map-catalog:star-rail:subregion:lodestar-tower",
+          "title": "指针塔",
+          "sourceUrl": "https://webstatic.mihoyo.com/sr/app/interactive-map/index.html#/map/946",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:star-rail:region:astropolis",
+          "parentTitle": "千星城"
+        },
+        {
+          "remoteKey": "map-catalog:star-rail:subregion:skycall-aery",
+          "title": "空声院",
+          "sourceUrl": "https://webstatic.mihoyo.com/sr/app/interactive-map/index.html#/map/948",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:star-rail:region:astropolis",
+          "parentTitle": "千星城"
+        },
+        {
+          "remoteKey": "map-catalog:star-rail:subregion:life-sciences-institute",
+          "title": "生研院",
+          "sourceUrl": "https://webstatic.mihoyo.com/sr/app/interactive-map/index.html#/map/1014",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:star-rail:region:astropolis",
+          "parentTitle": "千星城"
+        },
+        {
+          "remoteKey": "event:4.6:aha-outwits-hoyoverse",
+          "title": "乐子神智取米哈游",
+          "startsAt": "2026-09-28T10:00:00+08:00",
+          "endsAt": "2026-11-11T06:00:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/853596636167801477",
+          "category": "limited_event",
+          "activityTags": [
+            "web-event"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:4.6:gift-of-odyssey",
+          "title": "巡星之礼",
+          "startsAt": "2026-09-28T11:00:00+08:00",
+          "endsAt": "2026-11-10T03:59:59+08:00",
+          "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000451.000096124.html",
+          "category": "limited_event",
+          "activityTags": [
+            "sign-in"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:4.6:love-ghosts-robots",
+          "title": "爱，幽灵与机器人",
+          "startsAt": "2026-09-28T11:00:00+08:00",
+          "endsAt": "2026-11-11T03:59:59+08:00",
+          "sourceUrl": "https://hsr.hoyoverse.com/zh-cn/news/166468",
+          "category": "limited_event",
+          "activityTags": [
+            "management",
+            "story"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:4.7:relic-recon",
+          "title": "奇库寻遗",
+          "startsAt": "2026-11-11T11:00:00+08:00",
+          "endsAt": "2026-12-23T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/869248465039788964?group_id=311675",
+          "category": "limited_event",
+          "activityTags": [
+            "quest",
+            "collection"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:4.7:interastral-peace-gala-path-to-fame",
+          "title": "星际和平盛典：成名之路",
+          "startsAt": "2026-11-11T11:00:00+08:00",
+          "endsAt": "2026-12-23T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/869233443618162970?group_id=311675",
+          "category": "limited_event",
+          "activityTags": [
+            "combat"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:4.7:fluffy-wanderer-kitchen-chaos",
+          "title": "剧场版绒绒号：欢闹厨房",
+          "startsAt": "2026-11-11T11:00:00+08:00",
+          "endsAt": "2026-12-23T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/867813797929160485?group_id=311675",
+          "category": "limited_event",
+          "activityTags": [
+            "management"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:4.7:aha-thinks-you-need-this",
+          "title": "阿哈觉得你需要",
+          "startsAt": "2026-11-11T11:00:00+08:00",
+          "endsAt": "2026-12-23T05:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/867813797929160485?group_id=311675",
+          "category": "limited_event",
+          "activityTags": [
+            "sign-in"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:4.7:magic-invitation",
+          "title": "魔术请柬",
+          "startsAt": "2026-11-11T11:00:00+08:00",
+          "endsAt": "2026-12-23T05:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/867813797929160485?group_id=311675",
+          "category": "limited_event",
+          "activityTags": [
+            "sign-in"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:4.7:fated-starveil",
+          "title": "奇缘星幕",
+          "startsAt": "2026-11-11T11:00:00+08:00",
+          "endsAt": "2026-12-23T05:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/867813797929160485?group_id=311675",
+          "category": "limited_event",
+          "activityTags": [
+            "sign-in"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:4.7:stellar-companions",
+          "title": "千星旅伴",
+          "startsAt": "2026-11-11T11:00:00+08:00",
+          "endsAt": "2026-12-23T05:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/867813797929160485?group_id=311675",
+          "category": "limited_event",
+          "activityTags": [
+            "sign-in"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:4.7:delivery-for-you",
+          "title": "快递请查收",
+          "startsAt": "2026-11-11T11:00:00+08:00",
+          "endsAt": "2026-12-23T05:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/867813797929160485?group_id=311675",
+          "category": "limited_event",
+          "activityTags": [
+            "sign-in"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:4.7:dont-leave-empty-handed",
+          "title": "散场也别空着手",
+          "startsAt": "2026-11-11T11:00:00+08:00",
+          "endsAt": "2026-12-23T05:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/867813797929160485?group_id=311675",
+          "category": "limited_event",
+          "activityTags": [
+            "sign-in"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:4.7:planar-fissure",
+          "title": "位面分裂",
+          "startsAt": "2026-11-23T04:00:00+08:00",
+          "endsAt": "2026-12-07T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/867813797929160485?group_id=311675",
+          "category": "limited_event",
+          "activityTags": [
+            "double-drop"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:4.7:ex-nihilo-music",
+          "title": "「无中生有」音乐活动",
+          "startsAt": "2026-11-12T12:00:00+08:00",
+          "endsAt": "2026-11-29T23:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/869911295674025985?group_id=311675",
+          "category": "limited_event",
+          "activityTags": [
+            "web-event"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "map-catalog:star-rail:subregion:dianxingchuan",
+          "title": "点星船",
+          "sourceUrl": "https://www.taptap.cn/moment/869248465039788964?group_id=311675",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:star-rail:region:406b67ad56fd72dd630b",
+          "parentTitle": "二相乐园"
+        },
+        {
+          "remoteKey": "map-catalog:star-rail:subregion:shunxihuanyu",
+          "title": "瞬息欢愉",
+          "sourceUrl": "https://www.taptap.cn/moment/869248465039788964?group_id=311675",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:star-rail:region:406b67ad56fd72dd630b",
+          "parentTitle": "二相乐园"
+        },
+        {
+          "remoteKey": "event:4.7:realm-of-the-strange",
+          "title": "异器盈界",
+          "startsAt": "2026-12-11T04:00:00+08:00",
+          "endsAt": "2026-12-23T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/867813797929160485?group_id=311675",
+          "category": "limited_event",
+          "activityTags": [
+            "double-drop"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "endgame:weekly-points",
+          "title": "周期积分（货币战争／模拟宇宙）",
+          "startsAt": "2026-12-21T04:00:00+08:00",
+          "endsAt": "2026-12-28T04:00:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/795235602436984376",
+          "category": "endgame",
+          "modeKey": "weekly-points",
+          "periodKey": "weekly-points:2026-12-21",
+          "scheduleKind": "remote_schedule",
+          "weeklyRewards": true,
+          "timeZone": "Asia/Shanghai"
+        }
+      ],
+      "archives": [
+        "hot-update-test:star-rail:events:v1",
+        "hot-update-test:star-rail:cycles:v1",
+        "hot-update-test:star-rail:exploration:v1"
+      ],
+      "scheduleUpdates": [
+        {
+          "key": "star-rail:memory-of-chaos:star-rail:memory-of-chaos:1035",
+          "sourceUrl": "https://hsr.hoyoverse.com/de-de/news/166468",
+          "kind": "cycle_window",
+          "remoteKey": "endgame:memory-of-chaos",
+          "modeKey": "memory-of-chaos",
+          "periodKey": "star-rail:memory-of-chaos:1035",
+          "nominalStartsAt": "2026-09-28T04:00:00+08:00",
+          "startsAt": "2026-09-28T06:00:00+08:00",
+          "endsAt": "2026-11-02T04:00:00+08:00"
+        },
+        {
+          "key": "star-rail:pure-fiction:predicted:star-rail:pure-fiction:2026-09-13T20:00:00.000Z",
+          "sourceUrl": "https://www.taptap.cn/moment/841375445998898274",
+          "kind": "cycle_window",
+          "remoteKey": "endgame:pure-fiction",
+          "modeKey": "pure-fiction",
+          "periodKey": "predicted:star-rail:pure-fiction:2026-09-13T20:00:00.000Z",
+          "nominalStartsAt": "2026-09-14T04:00:00+08:00",
+          "startsAt": "2026-09-14T04:00:00+08:00",
+          "endsAt": "2026-10-19T04:00:00+08:00"
+        },
+        {
+          "key": "star-rail:anomaly-arbitration:star-rail:anomaly-arbitration:10",
+          "sourceUrl": "https://hsr.hoyoverse.com/de-de/news/166468",
+          "kind": "cycle_window",
+          "remoteKey": "endgame:anomaly-arbitration",
+          "modeKey": "anomaly-arbitration",
+          "periodKey": "star-rail:anomaly-arbitration:10",
+          "nominalStartsAt": "2026-09-28T06:00:00+08:00",
+          "startsAt": "2026-09-28T07:00:00+08:00",
+          "endsAt": "2026-11-11T06:00:00+08:00"
+        },
+        {
+          "key": "star-rail:memory-of-chaos:4.6-anchor",
+          "sourceUrl": "https://hsr.hoyoverse.com/de-de/news/166468",
+          "kind": "cycle_rule",
+          "remoteKey": "endgame:memory-of-chaos",
+          "modeKey": "memory-of-chaos",
+          "title": "混沌回忆",
+          "effectiveFrom": "2026-11-02T04:00:00+08:00",
+          "policy": {
+            "kind": "interval",
+            "anchorStartsAt": "2026-11-02T04:00:00+08:00",
+            "cadenceDays": 42,
+            "durationDays": 42
+          }
+        },
+        {
+          "key": "star-rail:pure-fiction:4.6-anchor",
+          "sourceUrl": "https://hsr.hoyoverse.com/de-de/news/166468",
+          "kind": "cycle_rule",
+          "remoteKey": "endgame:pure-fiction",
+          "modeKey": "pure-fiction",
+          "title": "虚构叙事",
+          "effectiveFrom": "2026-10-19T04:00:00+08:00",
+          "policy": {
+            "kind": "interval",
+            "anchorStartsAt": "2026-10-19T04:00:00+08:00",
+            "cadenceDays": 42,
+            "durationDays": 42
+          }
+        },
+        {
+          "key": "star-rail:apocalyptic-shadow:4.6-anchor",
+          "sourceUrl": "https://hsr.hoyoverse.com/de-de/news/166468",
+          "kind": "cycle_rule",
+          "remoteKey": "endgame:apocalyptic-shadow",
+          "modeKey": "apocalyptic-shadow",
+          "title": "末日幻影",
+          "effectiveFrom": "2026-10-05T04:00:00+08:00",
+          "policy": {
+            "kind": "interval",
+            "anchorStartsAt": "2026-10-05T04:00:00+08:00",
+            "cadenceDays": 42,
+            "durationDays": 42
+          }
+        },
+        {
+          "key": "star-rail:anomaly-arbitration:4.6-anchor",
+          "sourceUrl": "https://hsr.hoyoverse.com/de-de/news/166468",
+          "kind": "cycle_rule",
+          "remoteKey": "endgame:anomaly-arbitration",
+          "modeKey": "anomaly-arbitration",
+          "title": "异相仲裁",
+          "effectiveFrom": "2026-09-28T06:00:00+08:00",
+          "policy": {
+            "kind": "version-relative",
+            "startDayOffset": 0,
+            "hour": 6,
+            "timeZoneOffsetHours": 8,
+            "fallback": {
+              "kind": "interval",
+              "anchorStartsAt": "2026-11-11T06:00:00+08:00",
+              "cadenceDays": 42,
+              "durationDays": 42
+            }
+          }
+        },
+        {
+          "key": "weekly-points:weekly",
+          "sourceUrl": "https://www.taptap.cn/moment/795235602436984376",
+          "kind": "cycle_rule",
+          "remoteKey": "endgame:weekly-points",
+          "modeKey": "weekly-points",
+          "title": "周期积分（货币战争／模拟宇宙）",
+          "effectiveFrom": "2026-12-21T04:00:00+08:00",
+          "policy": {
+            "kind": "interval",
+            "anchorStartsAt": "2026-12-21T04:00:00+08:00",
+            "cadenceDays": 7,
+            "durationDays": 7
+          }
+        }
+      ]
+    },
+    {
+      "gameId": "zenless",
+      "upserts": [
+        {
+          "remoteKey": "event:3.1:return-to-ridu",
+          "title": "回归丽都：羽落重逢",
+          "startsAt": "2026-07-17T20:30:00+08:00",
+          "endsAt": "2026-09-09T05:59:59+08:00",
+          "sourceUrl": "https://zzz.mihoyo.com/news/165267?category=278",
+          "category": "limited_event",
+          "activityTags": [
+            "web-event"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.1:cloud-gift",
+          "title": "云端礼赠",
+          "startsAt": "2026-07-29T11:00:00+08:00",
+          "endsAt": "2026-09-08T03:59:59+08:00",
+          "sourceUrl": "https://wiki.biligame.com/zzz/%E3%80%8C%E4%BA%91%E7%AB%AF%E7%A4%BC%E8%B5%A0%E3%80%8D",
+          "category": "limited_event",
+          "activityTags": [
+            "sign-in"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.1:crispy-meal-plan",
+          "title": "咔滋酥脆出餐计划",
+          "startsAt": "2026-08-19T10:00:00+08:00",
+          "endsAt": "2026-09-07T03:59:59+08:00",
+          "sourceUrl": "https://www.sina.cn/news/detail/5332647255477173.html",
+          "category": "limited_event",
+          "activityTags": [
+            "management"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.1:combat-training-triple",
+          "title": "实战特训-三倍悬赏",
+          "startsAt": "2026-09-02T04:00:00+08:00",
+          "endsAt": "2026-09-07T03:59:59+08:00",
+          "sourceUrl": "https://www.sina.cn/news/detail/5337945315479062.html",
+          "category": "limited_event",
+          "activityTags": [
+            "combat",
+            "material-reward"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "endgame:shiyu-defense",
+          "title": "式舆防卫战",
+          "startsAt": "2026-09-04T04:00:00+08:00",
+          "endsAt": "2026-09-18T04:00:00+08:00",
+          "sourceUrl": "https://wikiwiki.jp/zenless/%E5%BC%8F%E8%BC%BF%E9%98%B2%E8%A1%9B%E6%88%A6",
+          "category": "endgame",
+          "modeKey": "shiyu-defense",
+          "periodKey": "zenless:shiyu-defense:2026-09-04",
+          "scheduleKind": "remote_schedule",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "endgame:deadly-assault",
+          "title": "危局强袭战",
+          "startsAt": "2026-11-20T04:00:00+08:00",
+          "endsAt": "2026-12-02T04:00:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/876883340051874263",
+          "category": "endgame",
+          "modeKey": "deadly-assault",
+          "periodKey": "predicted:zenless:deadly-assault:2026-11-19T20:00:00.000Z",
+          "scheduleKind": "remote_schedule",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.2:pinball-knight",
+          "title": "「弹球勇者」哐哐当！",
+          "startsAt": "2026-09-10T10:00:00+08:00",
+          "endsAt": "2026-10-18T19:59:59.000Z",
+          "sourceUrl": "https://zenless.hoyoverse.com/m/zh-cn/news/166000",
+          "category": "limited_event",
+          "activityTags": [
+            "combat",
+            "challenge"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.2:shadow-chase-showdown",
+          "title": "虚境逐影争锋",
+          "startsAt": "2026-09-16T10:00:00+08:00",
+          "endsAt": "2026-10-05T03:59:00+08:00",
+          "sourceUrl": "https://zenless.hoyoverse.com/m/zh-cn/news/166000",
+          "category": "limited_event",
+          "activityTags": [
+            "combat",
+            "challenge"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.2:surprise-screening-plan",
+          "title": "惊喜放映企划",
+          "startsAt": "2026-09-23T10:00:00+08:00",
+          "endsAt": "2026-10-19T19:59:59.000Z",
+          "sourceUrl": "https://zenless.hoyoverse.com/m/zh-cn/news/166000",
+          "category": "limited_event",
+          "activityTags": [
+            "sign-in"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.2:regional-patrol-bounty",
+          "title": "先遣赏金-区域巡防",
+          "startsAt": "2026-09-23T04:00:00+08:00",
+          "endsAt": "2026-09-28T03:59:00+08:00",
+          "sourceUrl": "https://zenless.hoyoverse.com/m/zh-cn/news/166000",
+          "category": "limited_event",
+          "activityTags": [
+            "combat",
+            "double-reward"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.2:orbie-parent-diary",
+          "title": "锵锵！球仔成长日记",
+          "startsAt": "2026-09-30T10:00:00+08:00",
+          "endsAt": "2026-10-18T19:59:59.000Z",
+          "sourceUrl": "https://zenless.hoyoverse.com/m/zh-cn/news/166000",
+          "category": "limited_event",
+          "activityTags": [
+            "management"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.2:boopons-from-above",
+          "title": "「嗯呢」从天降",
+          "startsAt": "2026-09-30T10:00:00+08:00",
+          "endsAt": "2026-10-20T03:59:00+08:00",
+          "sourceUrl": "https://zenless.hoyoverse.com/m/zh-cn/news/166000",
+          "category": "limited_event",
+          "activityTags": [
+            "sign-in"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.2:hobbling-crow-chronicles",
+          "title": "跛脚乌鸦奇探录",
+          "startsAt": "2026-10-03T10:00:00+08:00",
+          "endsAt": "2026-10-18T19:59:59.000Z",
+          "sourceUrl": "https://zenless.hoyoverse.com/m/zh-cn/news/166000",
+          "category": "limited_event",
+          "activityTags": [
+            "puzzle",
+            "quest"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.2:combat-simulation-bounty",
+          "title": "数据悬赏-实战模拟",
+          "startsAt": "2026-10-14T04:00:00+08:00",
+          "endsAt": "2026-10-19T03:59:00+08:00",
+          "sourceUrl": "https://zenless.hoyoverse.com/m/zh-cn/news/166000",
+          "category": "limited_event",
+          "activityTags": [
+            "combat",
+            "double-reward"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "map-catalog:zenless:subregion:7372102af1cb93aa3443",
+          "title": "[管制区]辉金研究所",
+          "sourceUrl": "https://zenless.hoyoverse.com/m/zh-cn/news/166000",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:zenless:region:e27477172b3cccb95766",
+          "parentTitle": "罗斯凯利法"
+        },
+        {
+          "remoteKey": "map-catalog:zenless:subregion:db10be5016e1854c34a7",
+          "title": "[管制区]隐礁中转站",
+          "sourceUrl": "https://zenless.hoyoverse.com/m/zh-cn/news/166000",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:zenless:region:e27477172b3cccb95766",
+          "parentTitle": "罗斯凯利法"
+        },
+        {
+          "remoteKey": "event:3.2:all-new-program",
+          "title": "全新放送",
+          "startsAt": "2026-09-09T11:00:00+08:00",
+          "endsAt": "2026-10-20T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/846338875205881053",
+          "category": "limited_event",
+          "activityTags": [
+            "sign-in"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.2:angels-cheering-operation",
+          "title": "天使应援大作战",
+          "startsAt": "2026-09-09T11:00:00+08:00",
+          "endsAt": "2026-11-30T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/845970778565380091",
+          "category": "limited_event",
+          "activityTags": [
+            "quest"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.2:potential-preview-fiery-hammer",
+          "title": "潜能预演·烈火重锤",
+          "startsAt": "2026-09-09T11:00:00+08:00",
+          "endsAt": "2026-10-21T06:00:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/846338342462163795",
+          "category": "limited_event",
+          "activityTags": [
+            "combat"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.3:haunted-house",
+          "title": "怪奇诡屋惊魂记",
+          "startsAt": "2026-10-22T10:00:00+08:00",
+          "endsAt": "2026-11-30T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/861568981209714673?group_id=330333",
+          "category": "limited_event",
+          "activityTags": [
+            "challenge"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.3:cyber-doctor",
+          "title": "赛博圣手，出诊!",
+          "startsAt": "2026-10-28T10:00:00+08:00",
+          "endsAt": "2026-11-16T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/861685253129898403?group_id=330333",
+          "category": "limited_event",
+          "activityTags": [
+            "quest"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.3:regional-patrol-bounty",
+          "title": "先遣赏金-区域巡防",
+          "startsAt": "2026-11-04T04:00:00+08:00",
+          "endsAt": "2026-11-09T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/861685253129898403?group_id=330333",
+          "category": "limited_event",
+          "activityTags": [
+            "combat",
+            "double-reward"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.3:boopons-from-above",
+          "title": "「嗯呢」从天降",
+          "startsAt": "2026-11-11T10:00:00+08:00",
+          "endsAt": "2026-12-01T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/861685253129898403?group_id=330333",
+          "category": "limited_event",
+          "activityTags": [
+            "sign-in"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.3:hobbling-crow-mystery",
+          "title": "跛脚乌鸦奇踪记",
+          "startsAt": "2026-11-11T10:00:00+08:00",
+          "endsAt": "2026-11-30T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/861685253129898403?group_id=330333",
+          "category": "limited_event",
+          "activityTags": [
+            "puzzle",
+            "quest"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.3:drifting-picture-album",
+          "title": "修复吧！漂流画集",
+          "startsAt": "2026-11-16T10:00:00+08:00",
+          "endsAt": "2026-11-30T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/861685253129898403?group_id=330333",
+          "category": "limited_event",
+          "activityTags": [
+            "puzzle"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.3:combat-simulation-bounty",
+          "title": "数据悬赏-实战模拟",
+          "startsAt": "2026-11-25T04:00:00+08:00",
+          "endsAt": "2026-11-30T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/861685253129898403?group_id=330333",
+          "category": "limited_event",
+          "activityTags": [
+            "combat",
+            "double-reward"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.3:all-new-program",
+          "title": "全新放送",
+          "startsAt": "2026-10-21T11:00:00+08:00",
+          "endsAt": "2026-12-01T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/861568099537652819?group_id=330333",
+          "category": "limited_event",
+          "activityTags": [
+            "sign-in"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "map-catalog:zenless:subregion:verum-city",
+          "title": "维尔乌姆城区",
+          "sourceUrl": "https://www.taptap.cn/moment/846454619398734794?group_id=330333",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:zenless:region:e27477172b3cccb95766",
+          "parentTitle": "罗斯凯利法"
+        },
+        {
+          "remoteKey": "map-catalog:zenless:subregion:ningxi-isle",
+          "title": "[管制区]宁息屿",
+          "sourceUrl": "https://www.taptap.cn/moment/861685253129898403?group_id=330333",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:zenless:region:e27477172b3cccb95766",
+          "parentTitle": "罗斯凯利法"
+        },
+        {
+          "remoteKey": "map-catalog:zenless:subregion:airspace-control-tower",
+          "title": "[管制区]空域总控塔",
+          "sourceUrl": "https://www.taptap.cn/moment/861685253129898403?group_id=330333",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:zenless:region:e27477172b3cccb95766",
+          "parentTitle": "罗斯凯利法"
+        },
+        {
+          "remoteKey": "event:3.4:special-visitor",
+          "title": "特别访客",
+          "startsAt": "2026-12-02T11:00:00+08:00",
+          "endsAt": "2027-02-24T05:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/876785297755475472?group_id=330333",
+          "category": "limited_event",
+          "activityTags": [
+            "sign-in"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.4:lost-in-a-theatrical-dream",
+          "title": "戏梦不知归处",
+          "startsAt": "2026-12-02T11:00:00+08:00",
+          "endsAt": "2027-01-12T03:59:00+08:00",
+          "sourceUrl": "https://zenless.hoyoverse.com/zh-cn/news/167527",
+          "category": "limited_event",
+          "activityTags": [
+            "story",
+            "quest"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.4:return-to-ridu",
+          "title": "回归丽都 梦现新生",
+          "startsAt": "2026-12-02T11:00:00+08:00",
+          "endsAt": "2027-01-13T05:59:59+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/877109478565087988?group_id=330333",
+          "category": "limited_event",
+          "activityTags": [
+            "web-event"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.4:premiere-rewards",
+          "title": "点映返礼",
+          "startsAt": "2026-12-02T11:00:00+08:00",
+          "endsAt": "2027-01-13T05:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/876424707224634761?group_id=330333",
+          "category": "limited_event",
+          "activityTags": [
+            "unknown"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.4:potential-preview-thunder",
+          "title": "潜能预演·惊雷飞羽",
+          "startsAt": "2026-12-02T11:00:00+08:00",
+          "endsAt": "2027-01-13T05:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/876788975702903065?group_id=330333",
+          "category": "limited_event",
+          "activityTags": [
+            "combat"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.4:all-new-program",
+          "title": "全新放送",
+          "startsAt": "2026-12-02T11:00:00+08:00",
+          "endsAt": "2027-01-12T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/876786314928718982?group_id=330333",
+          "category": "limited_event",
+          "availability": {
+            "participation": "multi_day"
+          },
+          "activityTags": [
+            "sign-in"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.4:tea-party",
+          "title": "畅所欲言茶话会！",
+          "startsAt": "2026-12-09T10:00:00+08:00",
+          "endsAt": "2027-01-04T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/876883340051874263",
+          "category": "limited_event",
+          "availability": {
+            "fullyOpenAt": "phased"
+          },
+          "activityTags": [
+            "quest"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.4:regional-patrol-bounty",
+          "title": "先遣赏金-区域巡防",
+          "startsAt": "2026-12-14T04:00:00+08:00",
+          "endsAt": "2026-12-19T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/876883340051874263",
+          "category": "limited_event",
+          "activityTags": [
+            "combat",
+            "double-reward"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.4:heartfelt-messages",
+          "title": "心意不可思议！",
+          "startsAt": "2026-12-16T10:00:00+08:00",
+          "endsAt": "2027-01-04T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/876883340051874263",
+          "category": "limited_event",
+          "availability": {
+            "participation": "multi_day"
+          },
+          "activityTags": [
+            "story"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.4:starbound-appointment",
+          "title": "星途赴约",
+          "startsAt": "2026-12-23T10:00:00+08:00",
+          "endsAt": "2027-01-12T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/876883340051874263",
+          "category": "limited_event",
+          "availability": {
+            "participation": "multi_day"
+          },
+          "activityTags": [
+            "sign-in"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.4:boopons-from-above",
+          "title": "「嗯呢」从天降",
+          "startsAt": "2026-12-23T10:00:00+08:00",
+          "endsAt": "2027-01-12T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/876883340051874263",
+          "category": "limited_event",
+          "availability": {
+            "participation": "multi_day"
+          },
+          "activityTags": [
+            "sign-in"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.4:full-volume-operation",
+          "title": "满格音浪大作战",
+          "startsAt": "2026-12-23T10:00:00+08:00",
+          "endsAt": "2027-01-12T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/884022711439853113?group_id=330333",
+          "category": "limited_event",
+          "availability": {
+            "fullyOpenAt": "2026-12-27"
+          },
+          "activityTags": [
+            "rhythm"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.4:auction-tycoon",
+          "title": "迷宫诡域：拍卖大亨",
+          "startsAt": "2026-12-02T11:00:00+08:00",
+          "endsAt": "2027-01-13T05:59:59+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/876883340051874263",
+          "category": "limited_event",
+          "activityTags": [
+            "management",
+            "challenge"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.4:opening-act-enter-the-knight",
+          "title": "启幕编演：骑士初临",
+          "startsAt": "2026-12-02T11:00:00+08:00",
+          "endsAt": "2027-01-13T05:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/876883340051874263",
+          "category": "limited_event",
+          "activityTags": [
+            "combat",
+            "challenge"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "map-catalog:zenless:subregion:tower-top-secret-room",
+          "title": "塔顶密室",
+          "sourceUrl": "https://www.taptap.cn/moment/876883340051874263",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:zenless:region:e27477172b3cccb95766",
+          "parentTitle": "罗斯凯利法"
+        },
+        {
+          "remoteKey": "event:3.4:finality-of-the-day-music",
+          "title": "「长日终尽」音乐活动",
+          "startsAt": "2026-12-01T12:00:00+08:00",
+          "endsAt": "2026-12-14T23:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/876778338281063947",
+          "category": "limited_event",
+          "activityTags": [
+            "web-event"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "endgame:labyrinth-commissions",
+          "title": "迷宫诡域·周常委托",
+          "startsAt": "2026-12-21T04:00:00+08:00",
+          "endsAt": "2026-12-28T04:00:00+08:00",
+          "sourceUrl": "https://www.139y.com/gl/7111482.html",
+          "category": "endgame",
+          "modeKey": "labyrinth-commissions",
+          "periodKey": "labyrinth-commissions:2026-12-21",
+          "scheduleKind": "remote_schedule",
+          "weeklyRewards": true,
+          "timeZone": "Asia/Shanghai"
+        }
+      ],
+      "archives": [
+        "hot-update-test:zenless:events:v1",
+        "hot-update-test:zenless:cycles:v1",
+        "hot-update-test:zenless:exploration:v1"
+      ],
+      "scheduleUpdates": [
+        {
+          "key": "deadly-assault:friday-cadence-from-3.4",
+          "sourceUrl": "https://www.taptap.cn/moment/876883340051874263",
+          "kind": "cycle_rule",
+          "remoteKey": "endgame:deadly-assault",
+          "modeKey": "deadly-assault",
+          "title": "危局强袭战",
+          "effectiveFrom": "2026-12-02T04:00:00+08:00",
+          "policy": {
+            "kind": "interval",
+            "anchorStartsAt": "2026-12-04T04:00:00+08:00",
+            "cadenceDays": 14,
+            "durationDays": 14
+          }
+        },
+        {
+          "key": "deadly-assault:3.4-period-1",
+          "sourceUrl": "https://www.taptap.cn/moment/876883340051874263",
+          "kind": "cycle_window",
+          "remoteKey": "endgame:deadly-assault",
+          "modeKey": "deadly-assault",
+          "periodKey": "zenless:deadly-assault:690511",
+          "nominalStartsAt": "2026-12-04T04:00:00+08:00",
+          "startsAt": "2026-12-02T04:00:00+08:00",
+          "endsAt": "2026-12-18T04:00:00+08:00"
+        },
+        {
+          "key": "labyrinth-commissions:weekly",
+          "sourceUrl": "https://www.139y.com/gl/7111482.html",
+          "kind": "cycle_rule",
+          "remoteKey": "endgame:labyrinth-commissions",
+          "modeKey": "labyrinth-commissions",
+          "title": "迷宫诡域·周常委托",
+          "effectiveFrom": "2026-12-21T04:00:00+08:00",
+          "policy": {
+            "kind": "interval",
+            "anchorStartsAt": "2026-12-21T04:00:00+08:00",
+            "cadenceDays": 7,
+            "durationDays": 7
+          }
+        }
+      ]
+    },
+    {
+      "gameId": "wuthering-waves",
+      "versionWindow": {
+        "periodKey": "predicted:wuthering-waves:version:2026-11-11T20:00:00.000Z",
+        "startsAt": "2026-11-12T11:00:00+08:00",
+        "endsAt": "2026-12-22T04:00:00+08:00",
+        "timeZone": "Asia/Shanghai",
+        "sourceUrl": "https://www.taptap.cn/moment/868821283758934283?group_id=330015",
+        "confidence": 0.85
+      },
+      "upserts": [
+        {
+          "remoteKey": "ww:event:3.6:qunsheng-gongzhen-moniyu",
+          "title": "群声共振模拟域",
+          "startsAt": "2026-08-22T10:00:00+08:00",
+          "endsAt": "2026-09-29T11:59:59+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/839214754839921356?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "combat",
+            "challenge"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:3.6:dier-suola-guiying-mizong",
+          "title": "第二索拉・诡影迷踪",
+          "startsAt": "2026-08-27T04:00:00+08:00",
+          "endsAt": "2026-09-14T03:59:59+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/841418821855084797",
+          "category": "limited_event",
+          "activityTags": [
+            "puzzle",
+            "photography",
+            "exploration"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:3.6:qingxian-ji-liunian",
+          "title": "清弦纪流年",
+          "startsAt": "2026-09-03T04:00:00+08:00",
+          "endsAt": "2026-09-21T03:59:59+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/839214754839921356?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "rhythm",
+            "story"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:3.6:ruomeng-rengyou-huisheng",
+          "title": "若梦仍有回声",
+          "startsAt": "2026-09-10T10:00:00+08:00",
+          "endsAt": "2026-09-29T03:59:59+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/839214754839921356?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "combat",
+            "challenge",
+            "co-op"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:3.6:chaoxi-miwen-wuyinge",
+          "title": "潮汐觅闻",
+          "startsAt": "2026-09-17T04:00:00+08:00",
+          "endsAt": "2026-09-29T03:59:59+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/839214754839921356?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "quest",
+            "exploration",
+            "collection",
+            "combat"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:3.6:yanyun-zengli",
+          "title": "烟云赠礼",
+          "startsAt": "2026-08-20T11:00:00+08:00",
+          "endsAt": "2026-09-29T03:59:59+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/839214754839921356?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "sign-in"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:3.6:echoing-realm",
+          "title": "回音盈域",
+          "startsAt": "2026-09-03T04:00:00+08:00",
+          "endsAt": "2026-09-10T03:59:59+08:00",
+          "sourceUrl": "https://wuwa.huijiwiki.com/wiki/%E9%A6%96%E9%A1%B5",
+          "category": "limited_event",
+          "activityTags": [
+            "double-drop",
+            "material-reward"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:3.6:tacet-field-double-drop",
+          "title": "声弦涤荡",
+          "startsAt": "2026-09-22T04:00:00+08:00",
+          "endsAt": "2026-09-29T03:59:59+08:00",
+          "sourceUrl": "https://wiki.biligame.com/wutheringwaves/%E9%A6%96%E9%A1%B5/%E6%B4%BB%E5%8A%A8%E6%97%A5%E5%8E%86",
+          "category": "limited_event",
+          "activityTags": [
+            "double-drop",
+            "material-reward"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:3.7:tuantuan-yongzhe-daluandou",
+          "title": "团团勇者大乱斗",
+          "startsAt": "2026-09-30T11:00:00+08:00",
+          "endsAt": "2026-11-11T11:59:59+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/853647253976386369?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "combat",
+            "challenge"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:3.7:menggou-xiazhong",
+          "title": "梦构匣中",
+          "startsAt": "2026-09-30T11:00:00+08:00",
+          "endsAt": "2026-11-11T03:59:59+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/853647253976386369?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "exploration",
+            "puzzle",
+            "combat",
+            "challenge",
+            "collection"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:3.7:chaoyue-zengli",
+          "title": "朝月赠礼",
+          "startsAt": "2026-09-30T11:00:00+08:00",
+          "endsAt": "2026-11-11T03:59:59+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/853647253976386369?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "sign-in"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:3.7:solaris-return-invitation",
+          "title": "索拉里斯回归邀约",
+          "startsAt": "2026-09-30T11:00:00+08:00",
+          "endsAt": "2026-11-11T23:59:59+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/853647253976386369?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "web-event",
+            "quest"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:3.7:tiangong-xunwu",
+          "title": "天工寻物",
+          "startsAt": "2026-10-08T04:00:00+08:00",
+          "endsAt": "2026-10-26T03:59:59+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/853647253976386369?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "combat",
+            "challenge"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:3.7:chaoyue-yuyong",
+          "title": "朝月鱼涌",
+          "startsAt": "2026-10-15T10:00:00+08:00",
+          "endsAt": "2026-11-01T09:59:59+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/853647253976386369?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "web-event",
+            "collection",
+            "challenge"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:3.7:echoing-realm",
+          "title": "回音盈域",
+          "startsAt": "2026-10-15T04:00:00+08:00",
+          "endsAt": "2026-10-22T03:59:59+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/853647253976386369?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "double-drop",
+            "material-reward"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:3.7:wuyin-xiaochu",
+          "title": "无音消除",
+          "startsAt": "2026-10-22T10:00:00+08:00",
+          "endsAt": "2026-11-09T03:59:59+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/853647253976386369?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "puzzle",
+            "challenge"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:3.7:pinglan-tingyu-zhili",
+          "title": "凭栏听雨之礼",
+          "startsAt": "2026-10-22T10:00:00+08:00",
+          "endsAt": "2026-11-11T03:59:59+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/853647253976386369?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "sign-in"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:3.7:tachao-tanli-xuanfang-dijie",
+          "title": "踏潮探历・玄方地界",
+          "startsAt": "2026-10-29T04:00:00+08:00",
+          "endsAt": "2026-11-11T03:59:59+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/853647253976386369?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "exploration",
+            "quest"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:3.7:tacet-field-double-drop",
+          "title": "声弦涤荡",
+          "startsAt": "2026-11-04T04:00:00+08:00",
+          "endsAt": "2026-11-11T03:59:59+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/853647253976386369?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "double-drop",
+            "material-reward"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "map-catalog:wuthering-waves:subregion:1aa2be50a8f6bec9153b",
+          "title": "梦枢天罗",
+          "sourceUrl": "https://www.kurobbs.com/mc/map/",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:wuthering-waves:region:46d939ba62197e5a32ca",
+          "parentTitle": "瑝珑"
+        },
+        {
+          "remoteKey": "map-catalog:wuthering-waves:subregion:timeslip-ruins",
+          "title": "时隙废都",
+          "sourceUrl": "https://www.kurobbs.com/mc/map/",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:wuthering-waves:region:2c98904a996835946465"
+        },
+        {
+          "remoteKey": "ww:event:3.8:second-solaris-unnamed-dream",
+          "title": "第二索拉：未名之梦",
+          "startsAt": "2026-11-12T11:00:00+08:00",
+          "endsAt": "2026-12-21T11:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/868821283758934283?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "story",
+            "quest"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:3.8:past-dream-gift",
+          "title": "昔梦赠礼",
+          "startsAt": "2026-11-12T11:00:00+08:00",
+          "endsAt": "2026-12-21T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/868821283758934283?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "sign-in"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:3.8:lahai-roi-blocks-reversal",
+          "title": "拉海洛方块・逆转",
+          "startsAt": "2026-11-19T04:00:00+08:00",
+          "endsAt": "2026-12-03T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/868821283758934283?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "puzzle"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:3.8:echoing-realm",
+          "title": "回音盈域",
+          "startsAt": "2026-11-26T04:00:00+08:00",
+          "endsAt": "2026-12-03T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/868821283758934283?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "double-drop",
+            "material-reward"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "endgame:endstate-matrix",
+          "title": "终焉矩阵",
+          "startsAt": "2026-11-18T20:00:00.000Z",
+          "endsAt": "2026-12-22T04:00:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/869645690047825113",
+          "category": "endgame",
+          "modeKey": "endstate-matrix",
+          "periodKey": "predicted:wuthering-waves:endstate-matrix:2026-11-18T20:00:00.000Z",
+          "scheduleKind": "remote_schedule",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:3.8:wuwu-project-preparation",
+          "title": "呜呜企划・整备",
+          "startsAt": "2026-12-03T10:00:00+08:00",
+          "endsAt": "2026-12-17T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/877230405411930153?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "quest"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:3.8:dreamland-wonders",
+          "title": "梦野寻奇",
+          "startsAt": "2026-12-03T10:00:00+08:00",
+          "endsAt": "2026-12-21T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/877240099648045201?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "combat",
+            "challenge"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:3.8:where-the-wind-leads",
+          "title": "风之所向",
+          "startsAt": "2026-12-07T04:00:00+08:00",
+          "endsAt": "2026-12-21T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/877255037158424612?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "sign-in"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:3.8:tacet-field-double-drop",
+          "title": "声弦涤荡",
+          "startsAt": "2026-12-14T04:00:00+08:00",
+          "endsAt": "2026-12-21T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/877255037158424612?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "double-drop",
+            "material-reward"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:3.8:new-federation-preregistration",
+          "title": "新联邦预约",
+          "startsAt": "2026-11-18T14:00:00+08:00",
+          "endsAt": "2026-12-22T03:59:00+08:00",
+          "sourceUrl": "https://newfederation.kurogames-global.com/",
+          "category": "limited_event",
+          "activityTags": [
+            "web-event"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:3.8:new-federation-encounters",
+          "title": "新联邦风闻录",
+          "startsAt": "2026-12-12T14:00:00+08:00",
+          "endsAt": "2027-01-22T19:00:00+08:00",
+          "sourceUrl": "https://newfederation.kurogames-global.com/",
+          "category": "limited_event",
+          "availability": {
+            "participation": "multi_day"
+          },
+          "activityTags": [
+            "web-event",
+            "sign-in"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:4.0:block-duel-game-of-fate",
+          "title": "方块对决・命运博弈",
+          "startsAt": "2026-12-22T11:00:00+08:00",
+          "endsAt": "2027-02-01T11:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "puzzle",
+            "challenge"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:4.0:new-federation-opening-invitation",
+          "title": "新联邦・启幕邀约",
+          "startsAt": "2026-12-22T11:00:00+08:00",
+          "endsAt": "2027-02-01T11:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/883417318233736070?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "quest",
+            "story"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:4.0:wilderness-gift",
+          "title": "旷野赠礼",
+          "startsAt": "2026-12-22T11:00:00+08:00",
+          "endsAt": "2027-02-01T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+          "category": "limited_event",
+          "availability": {
+            "participation": "multi_day"
+          },
+          "activityTags": [
+            "sign-in"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:4.0:traces-of-the-past",
+          "title": "昔影寻踪",
+          "startsAt": "2026-12-31T04:00:00+08:00",
+          "endsAt": "2027-01-14T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "exploration",
+            "photography",
+            "puzzle"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:4.0:echoing-realm",
+          "title": "回音盈域",
+          "startsAt": "2027-01-07T04:00:00+08:00",
+          "endsAt": "2027-01-14T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/883417318233736070?group_id=330015",
+          "category": "limited_event",
+          "availability": {
+            "participation": "daily"
+          },
+          "activityTags": [
+            "double-drop",
+            "material-reward"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "ww:event:4.0:solaris-return-invitation",
+          "title": "索拉里斯回归邀约",
+          "startsAt": "2026-12-22T11:00:00+08:00",
+          "endsAt": "2027-02-01T23:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/883417318233736070?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "web-event",
+            "quest"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "map-catalog:wuthering-waves:region:buffalo-mountains",
+          "title": "布法罗山脉",
+          "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+          "category": "exploration",
+          "mapNodeKind": "region"
+        },
+        {
+          "remoteKey": "map-catalog:wuthering-waves:subregion:buffalo-lawless-zone",
+          "title": "无法地带",
+          "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:wuthering-waves:region:buffalo-mountains",
+          "parentTitle": "布法罗山脉"
+        },
+        {
+          "remoteKey": "map-catalog:wuthering-waves:subregion:buffalo-abandoned-plains",
+          "title": "荒弃平原",
+          "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:wuthering-waves:region:buffalo-mountains",
+          "parentTitle": "布法罗山脉"
+        },
+        {
+          "remoteKey": "map-catalog:wuthering-waves:subregion:buffalo-salt-coral-spring",
+          "title": "大盐瑚泉",
+          "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:wuthering-waves:region:buffalo-mountains",
+          "parentTitle": "布法罗山脉"
+        },
+        {
+          "remoteKey": "map-catalog:wuthering-waves:subregion:buffalo-southern-buffalo-range",
+          "title": "布法罗南脉",
+          "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:wuthering-waves:region:buffalo-mountains",
+          "parentTitle": "布法罗山脉"
+        },
+        {
+          "remoteKey": "map-catalog:wuthering-waves:subregion:buffalo-under-mountain-spring",
+          "title": "穹泉山底",
+          "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:wuthering-waves:region:buffalo-mountains",
+          "parentTitle": "布法罗山脉"
+        },
+        {
+          "remoteKey": "map-catalog:wuthering-waves:subregion:buffalo-sea-in-sands",
+          "title": "沙中海渊",
+          "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:wuthering-waves:region:buffalo-mountains",
+          "parentTitle": "布法罗山脉"
+        },
+        {
+          "remoteKey": "map-catalog:wuthering-waves:subregion:buffalo-sunken-sea",
+          "title": "沉落海",
+          "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:wuthering-waves:region:buffalo-mountains",
+          "parentTitle": "布法罗山脉"
+        },
+        {
+          "remoteKey": "endgame:weekly-journey",
+          "title": "周度游历",
+          "startsAt": "2026-12-21T04:00:00+08:00",
+          "endsAt": "2026-12-28T04:00:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/812806954857530196",
+          "category": "endgame",
+          "modeKey": "weekly-journey",
+          "periodKey": "weekly-journey:2026-12-21",
+          "scheduleKind": "remote_schedule",
+          "weeklyRewards": true,
+          "timeZone": "Asia/Shanghai"
+        }
+      ],
+      "archives": [
+        "hot-update-test:wuthering-waves:events:v1",
+        "hot-update-test:wuthering-waves:cycles:v1",
+        "hot-update-test:wuthering-waves:exploration:v1"
+      ],
+      "scheduleUpdates": [
+        {
+          "key": "endstate-matrix:3.8-in-danger",
+          "sourceUrl": "https://www.taptap.cn/moment/869645690047825113",
+          "kind": "cycle_window",
+          "remoteKey": "endgame:endstate-matrix",
+          "modeKey": "endstate-matrix",
+          "periodKey": "predicted:wuthering-waves:endstate-matrix:2026-11-18T20:00:00.000Z",
+          "nominalStartsAt": "2026-11-18T20:00:00.000Z",
+          "startsAt": "2026-11-18T20:00:00.000Z",
+          "endsAt": "2026-12-22T04:00:00+08:00"
+        },
+        {
+          "key": "weekly-journey:weekly",
+          "sourceUrl": "https://www.taptap.cn/moment/812806954857530196",
+          "kind": "cycle_rule",
+          "remoteKey": "endgame:weekly-journey",
+          "modeKey": "weekly-journey",
+          "title": "周度游历",
+          "effectiveFrom": "2026-12-21T04:00:00+08:00",
+          "policy": {
+            "kind": "interval",
+            "anchorStartsAt": "2026-12-21T04:00:00+08:00",
+            "cadenceDays": 7,
+            "durationDays": 7
+          }
+        }
+      ]
+    },
+    {
+      "gameId": "silver-palace",
+      "versionWindow": {
+        "periodKey": "silver-palace:version:1.0",
+        "startsAt": "2026-12-14T11:00:00+08:00",
+        "endsAt": "2027-01-25T06:00:00+08:00",
+        "timeZone": "Asia/Shanghai",
+        "sourceUrl": "https://silverpalace.leyuansu.com/zh-cn/newsDetail?id=26",
+        "confidence": 0.8
+      },
+      "coverage": {
+        "events": "partial",
+        "cycles": "partial",
+        "exploration": "complete"
+      },
+      "upserts": [
+        {
+          "remoteKey": "endgame:hilbert-hotel",
+          "title": "希尔伯特旅馆·周功绩",
+          "startsAt": "2026-12-21T04:00:00+08:00",
+          "endsAt": "2026-12-28T04:00:00+08:00",
+          "sourceUrl": "https://silverpalace.life/zh-hans/database/rules/",
+          "category": "endgame",
+          "modeKey": "hilbert-hotel",
+          "periodKey": "hilbert-hotel:2026-12-21",
+          "scheduleKind": "remote_schedule",
+          "weeklyRewards": true,
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:1.0:opening-sign-in",
+          "title": "开幕签到",
+          "startsAt": "2026-12-14T11:00:00+08:00",
+          "endsAt": "2027-01-25T06:00:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/881292019828261222?group_id=955839",
+          "category": "limited_event",
+          "availability": {
+            "participation": "multi_day"
+          },
+          "activityTags": [
+            "sign-in"
+          ]
+        },
+        {
+          "remoteKey": "endgame:brainstorm",
+          "title": "假想实验·头脑风暴",
+          "startsAt": "2026-12-14T04:00:00+08:00",
+          "endsAt": "2027-01-11T04:00:00+08:00",
+          "sourceUrl": "https://sp.csxylic.com/abyss/2000/",
+          "category": "endgame",
+          "modeKey": "brainstorm",
+          "periodKey": "brainstorm:launch",
+          "scheduleKind": "remote_schedule",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "map-catalog:silver-palace:region:d598c5a48c4db45cd9db",
+          "title": "莫戈街",
+          "sourceUrl": "https://silverpalace.life/zh-hans/database/exploration/",
+          "category": "exploration",
+          "mapNodeKind": "region"
+        },
+        {
+          "remoteKey": "map-catalog:silver-palace:subregion:beba8e385ba0b4899f56",
+          "title": "临河区",
+          "sourceUrl": "https://silverpalace.life/zh-hans/database/exploration/",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:silver-palace:region:d598c5a48c4db45cd9db",
+          "parentTitle": "莫戈街"
+        },
+        {
+          "remoteKey": "map-catalog:silver-palace:subregion:b5819d93de3acfa38414",
+          "title": "福荣区",
+          "sourceUrl": "https://silverpalace.life/zh-hans/database/exploration/",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:silver-palace:region:d598c5a48c4db45cd9db",
+          "parentTitle": "莫戈街"
+        },
+        {
+          "remoteKey": "map-catalog:silver-palace:subregion:5818e2020c682007ca9c",
+          "title": "丰草区",
+          "sourceUrl": "https://silverpalace.life/zh-hans/database/exploration/",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:silver-palace:region:d598c5a48c4db45cd9db",
+          "parentTitle": "莫戈街"
+        },
+        {
+          "remoteKey": "map-catalog:silver-palace:subregion:a8195211fd1322ffbb35",
+          "title": "桥前区",
+          "sourceUrl": "https://silverpalace.life/zh-hans/database/exploration/",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:silver-palace:region:d598c5a48c4db45cd9db",
+          "parentTitle": "莫戈街"
+        },
+        {
+          "remoteKey": "map-catalog:silver-palace:region:46dd853f0b08447719e7",
+          "title": "四冠街",
+          "sourceUrl": "https://silverpalace.life/zh-hans/database/exploration/",
+          "category": "exploration",
+          "mapNodeKind": "region"
+        },
+        {
+          "remoteKey": "map-catalog:silver-palace:subregion:1d05b3e88b9789eb1a52",
+          "title": "布客区",
+          "sourceUrl": "https://silverpalace.life/zh-hans/database/exploration/",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:silver-palace:region:46dd853f0b08447719e7",
+          "parentTitle": "四冠街"
+        },
+        {
+          "remoteKey": "map-catalog:silver-palace:subregion:6d7cd9e1b93d6cb8c4e3",
+          "title": "哨区",
+          "sourceUrl": "https://silverpalace.life/zh-hans/database/exploration/",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:silver-palace:region:46dd853f0b08447719e7",
+          "parentTitle": "四冠街"
+        },
+        {
+          "remoteKey": "map-catalog:silver-palace:subregion:ef8cfcad0d51dde1133a",
+          "title": "金融区",
+          "sourceUrl": "https://silverpalace.life/zh-hans/database/exploration/",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:silver-palace:region:46dd853f0b08447719e7",
+          "parentTitle": "四冠街"
+        },
+        {
+          "remoteKey": "map-catalog:silver-palace:subregion:dc68e6d2369fd46fb886",
+          "title": "首冠区",
+          "sourceUrl": "https://silverpalace.life/zh-hans/database/exploration/",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:silver-palace:region:46dd853f0b08447719e7",
+          "parentTitle": "四冠街"
+        },
+        {
+          "remoteKey": "map-catalog:silver-palace:subregion:8245a35e811fc04411cf",
+          "title": "公司分部",
+          "sourceUrl": "https://silverpalace.life/zh-hans/database/exploration/",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:silver-palace:region:46dd853f0b08447719e7",
+          "parentTitle": "四冠街"
+        },
+        {
+          "remoteKey": "map-catalog:silver-palace:subregion:bfdd64e4b75f3d191b4c",
+          "title": "中心环塔",
+          "sourceUrl": "https://silverpalace.life/zh-hans/database/exploration/",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:silver-palace:region:46dd853f0b08447719e7",
+          "parentTitle": "四冠街"
+        },
+        {
+          "remoteKey": "map-catalog:silver-palace:region:9fa2bf5828dd23eb0657",
+          "title": "白日大道",
+          "sourceUrl": "https://silverpalace.life/zh-hans/database/exploration/",
+          "category": "exploration",
+          "mapNodeKind": "region"
+        },
+        {
+          "remoteKey": "map-catalog:silver-palace:subregion:6b73c47365d681cf5539",
+          "title": "教堂北区",
+          "sourceUrl": "https://silverpalace.life/zh-hans/database/exploration/",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:silver-palace:region:9fa2bf5828dd23eb0657",
+          "parentTitle": "白日大道"
+        },
+        {
+          "remoteKey": "map-catalog:silver-palace:subregion:084ee04e406ff0808927",
+          "title": "教堂南区",
+          "sourceUrl": "https://silverpalace.life/zh-hans/database/exploration/",
+          "category": "exploration",
+          "mapNodeKind": "subregion",
+          "parentRemoteKey": "map-catalog:silver-palace:region:9fa2bf5828dd23eb0657",
+          "parentTitle": "白日大道"
+        }
+      ],
+      "archives": [],
+      "scheduleUpdates": [
+        {
+          "key": "hilbert-hotel:weekly",
+          "sourceUrl": "https://silverpalace.life/zh-hans/database/rules/",
+          "kind": "cycle_rule",
+          "remoteKey": "endgame:hilbert-hotel",
+          "modeKey": "hilbert-hotel",
+          "title": "希尔伯特旅馆·周功绩",
+          "effectiveFrom": "2026-12-21T04:00:00+08:00",
+          "policy": {
+            "kind": "interval",
+            "anchorStartsAt": "2026-12-21T04:00:00+08:00",
+            "cadenceDays": 7,
+            "durationDays": 7
+          }
+        },
+        {
+          "key": "brainstorm:launch-shortened",
+          "sourceUrl": "https://sp.csxylic.com/abyss/3000/",
+          "kind": "cycle_window",
+          "remoteKey": "endgame:brainstorm",
+          "modeKey": "brainstorm",
+          "periodKey": "brainstorm:3000",
+          "nominalStartsAt": "2027-01-11T04:00:00+08:00",
+          "startsAt": "2027-01-11T04:00:00+08:00",
+          "endsAt": "2027-01-25T06:00:00+08:00"
+        }
+      ]
+    }
+  ]
+}

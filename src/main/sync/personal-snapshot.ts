@@ -7,7 +7,8 @@ const CYCLE_TITLE_PATTERNS: Record<GameId, RegExp[]> = {
   genshin: [/深境螺旋/u, /幻想真境剧诗/u, /幽境危战/u],
   'star-rail': [/混沌回忆/u, /忘却之庭/u, /虚构叙事/u, /末日幻影/u, /异相仲裁/u],
   zenless: [/式舆防卫战/u, /危局强袭战/u],
-  'wuthering-waves': [/逆境深塔/u, /冥歌海墟/u, /终焉矩阵/u, /千道门扉/u]
+  'wuthering-waves': [/逆境深塔/u, /冥歌海墟/u, /终焉矩阵/u, /千道门扉/u],
+  'silver-palace': []
 }
 
 export function withPersonalIdentity(

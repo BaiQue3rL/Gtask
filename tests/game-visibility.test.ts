@@ -15,8 +15,8 @@ describe('游戏显示偏好', () => {
   })
 
   it('即使存储值损坏也至少保留一款游戏可见', () => {
-    expect(normalizeHiddenGameIds(['genshin', 'star-rail', 'zenless', 'wuthering-waves']))
-      .toEqual(['star-rail', 'zenless', 'wuthering-waves'])
+    expect(normalizeHiddenGameIds(['genshin', 'star-rail', 'zenless', 'wuthering-waves', 'silver-palace']))
+      .toEqual(['star-rail', 'zenless', 'wuthering-waves', 'silver-palace'])
     expect(readHiddenGameIds({ getItem: () => '{broken' })).toEqual([])
   })
 

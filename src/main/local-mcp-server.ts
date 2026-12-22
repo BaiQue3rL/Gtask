@@ -15,7 +15,7 @@ import {
 } from '../shared/contracts'
 import type { AppDatabase } from './database'
 import { CheckInCommandError, type CheckInCommand } from './check-in/command'
-import { deadlineReviewSchema } from './published-schedules'
+import { availabilitySchema, deadlineReviewSchema } from './published-schedules'
 import {
   ACTIVITY_TAG_DIMENSIONS,
   ACTIVITY_TAG_TAXONOMY_VERSION,
@@ -113,6 +113,8 @@ const publicScheduleItemSchema = z.object({
   endsAt: isoDateSchema.nullable().optional()
     .describe('新增活动必须提供完整结束时间；旧版 deadlineReview 仅保留读取兼容'),
   deadlineReview: deadlineReviewSchema.optional(),
+  availability: availabilitySchema.optional(),
+  weeklyRewards: z.literal(true).optional(),
   resetRule: z.string().max(200).nullable().optional(),
   periodKey: z.string().max(200).nullable().optional(),
   scheduleKind: scheduleKindSchema.nullable().optional(),

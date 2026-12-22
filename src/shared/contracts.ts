@@ -1,4 +1,16 @@
-export const SUPPORTED_GAME_IDS = ['genshin', 'star-rail', 'zenless', 'wuthering-waves'] as const
+export const ACCOUNT_GAME_IDS = ['genshin', 'star-rail', 'zenless', 'wuthering-waves'] as const
+export const SUPPORTED_GAME_IDS = [...ACCOUNT_GAME_IDS, 'silver-palace'] as const
+export type AccountGameId = (typeof ACCOUNT_GAME_IDS)[number]
+export function supportsGameAccount(id: GameId): id is AccountGameId {
+  return ACCOUNT_GAME_IDS.some(game => game === id)
+}
+
+export interface ActivityAvailability {
+  /** ISO instant, server calendar date, or a confirmed phased release with no known final day. */
+  fullyOpenAt?: string
+  participation?: 'daily' | 'multi_day'
+}
+
 export const GTASK_MCP_PROTOCOL_VERSION = '2026-08-27.1'
 
 export type GameId = (typeof SUPPORTED_GAME_IDS)[number]
@@ -256,6 +268,8 @@ export interface AiScheduleMatchCandidate {
   category: ChecklistCategory
   title: string
   activityTags: string[]
+  availability?: ActivityAvailability
+  weeklyRewards?: true
   source: ChecklistSource
   remoteKey: string | null
   sourceUrl: string | null
@@ -455,6 +469,8 @@ export interface ChecklistItem {
   category: ChecklistCategory
   title: string
   activityTags: string[]
+  availability?: ActivityAvailability
+  weeklyRewards?: true
   completed: boolean
   progressPercent: number | null
   /** Proven personal progress; null for unobserved or locally derived values. */

@@ -7,7 +7,8 @@
     "genshin",
     "star-rail",
     "zenless",
-    "wuthering-waves"
+    "wuthering-waves",
+    "silver-palace"
   ],
   "dateTriggers": [
     {
@@ -92,6 +93,28 @@
         "https://www.taptap.cn/moment/877105911565388181?group_id=330333"
       ],
       "checkedAt": "2026-12-02T10:06:49.227Z"
+    },
+    {
+      "gameId": "silver-palace",
+      "periodKey": "1.0",
+      "node": "first_half_end",
+      "date": "2027-01-04",
+      "sources": [
+        "https://silverpalace.leyuansu.com/zh-cn/newsDetail?id=26",
+        "https://www.taptap.cn/moment/880767406656456062?group_id=955839"
+      ],
+      "checkedAt": "2026-12-22T10:28:44.426Z"
+    },
+    {
+      "gameId": "silver-palace",
+      "periodKey": "1.0",
+      "node": "version_end",
+      "date": "2027-01-25",
+      "sources": [
+        "https://silverpalace.leyuansu.com/zh-cn/newsDetail?id=26",
+        "https://www.taptap.cn/moment/880767406656456062?group_id=955839"
+      ],
+      "checkedAt": "2026-12-22T10:28:44.426Z"
     }
   ],
   "periods": [
@@ -271,6 +294,20 @@
         "https://img2-tc.tapimg.com/moment/etag/tc_1797674864423_f02a7cd6422f1ae8.jpg/_tap_ugc.jpg"
       ],
       "checkedAt": "2026-12-22T10:06:24Z"
+    },
+    {
+      "gameId": "silver-palace",
+      "periodKey": "1.0",
+      "startsAt": "2026-12-14T11:00:00+08:00",
+      "endsAt": null,
+      "firstHalfEndsAt": null,
+      "versionSources": [
+        "https://www.taptap.cn/moment/880178663713145952",
+        "https://silverpalace.leyuansu.com/zh-cn/newsDetail?id=26",
+        "https://www.taptap.cn/moment/880767406656456062?group_id=955839"
+      ],
+      "firstHalfSources": [],
+      "checkedAt": "2026-12-22T10:28:44.426Z"
     }
   ],
   "scheduleGaps": [
@@ -569,6 +606,28 @@
         "https://www.taptap.cn/moment/883417318233736070?group_id=330015",
         "https://www.taptap.cn/moment/855043392944475746",
         "https://www.taptap.cn/moment/881850168310235697?group_id=330015"
+      ]
+    },
+    {
+      "gameId": "silver-palace",
+      "key": "1.0-travel-guide-20261223",
+      "targets": [
+        "events",
+        "version",
+        "cycles"
+      ],
+      "remoteKeys": [
+        "event:1.0:opening-sign-in",
+        "endgame:brainstorm"
+      ],
+      "reviewAt": "2026-12-23T18:00:00+08:00",
+      "checkedAt": "2026-12-22T10:28:44.426Z",
+      "reason": "上半场短途旅行指南有日期但缺少可靠时分。复核活动公告、开幕签到和版本边界，确认头脑风暴第二期后的规则。",
+      "sources": [
+        "https://silverpalace.leyuansu.com/zh-cn/newsDetail?id=26",
+        "https://www.taptap.cn/moment/880767406656456062?group_id=955839",
+        "https://silverpalace.life/zh-hans/events/",
+        "https://sp.csxylic.com/abyss/3000/"
       ]
     }
   ]
