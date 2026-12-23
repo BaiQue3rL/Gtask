@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "gameId": "wuthering-waves",
+  "nodeKeys": [
+    "wuthering-waves/follow-up/4.0-return-invitation-notices-20261223"
+  ],
+  "baseMainSha": "dccaa08af223f9e2c9f5c76d7c1f787872a5d94b",
+  "checkedAt": "2026-12-23T10:05:49Z",
+  "scope": "国服4.0回归邀约独立规则与本批增补公告，12月22日已核版本/地图/周期资料复用",
+  "auditComplete": true,
+  "unresolvedDecisionCount": 0,
+  "catalogChanged": true,
+  "catalogRevision": "2026-12-23.wuthering-waves-4.0-annual-report",
+  "catalogSha256": "ead616280303cc1a536dd77801f02e5a3aa61ab20c569ff3fd0ae969e08648e4",
+  "sources": [
+    "https://www.taptap.cn/moment/884761171947687183?group_id=330015",
+    "https://www.taptap.cn/moment/884518481834279906?group_id=330015",
+    "https://www.sina.cn/news/detail/5379001027921388.html",
+    "https://www.bilibili.com/blackboard/era/FvDL3KseNCEtHQCj.html",
+    "https://www.taptap.cn/app/234280/topic?type=official",
+    "https://www.taptap.cn/app/234280/topic?page=2&type=official",
+    "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+    "https://www.taptap.cn/moment/883417318233736070?group_id=330015"
+  ],
+  "priorEvidence": [
+    "catalog-research/cloud/wuthering-waves-3-8-version-end-20261222.json"
+  ],
+  "pending": [],
+  "decisions": [
+    {
+      "key": "ww:event:4.0:solaris-return-invitation",
+      "target": "events",
+      "status": "resolved",
+      "previousValue": {
+        "remoteKey": "ww:event:4.0:solaris-return-invitation",
+        "title": "索拉里斯回归邀约",
+        "startsAt": "2026-12-22T11:00:00+08:00",
+        "endsAt": "2027-02-01T23:59:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/883417318233736070?group_id=330015",
+        "category": "limited_event",
+        "activityTags": [
+          "web-event",
+          "quest"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai"
+      },
+      "adoptedValue": {
+        "remoteKey": "ww:event:4.0:solaris-return-invitation",
+        "title": "索拉里斯回归邀约",
+        "startsAt": "2026-12-22T11:00:00+08:00",
+        "endsAt": "2027-02-01T23:59:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/883417318233736070?group_id=330015",
+        "category": "limited_event",
+        "activityTags": [
+          "web-event",
+          "quest"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai"
+      },
+      "timeBasis": "official_exact_minute",
+      "sources": [
+        "https://www.taptap.cn/moment/884761171947687183?group_id=330015",
+        "https://www.taptap.cn/moment/883417318233736070?group_id=330015",
+        "https://www.taptap.cn/moment/884388036517824123?group_id=330015"
+      ],
+      "reason": "现行独立网页公告明确4.0更新后至2027年2月1日23:59，联觉等级≥8；与此前暂定截止完全一致，证据由暂定变确认，不重复发布同键。独立邀请任务最多3人，绑定回流奖励另计，领奖邮件30天不延长活动时间。"
+    },
+    {
+      "key": "ww:event:4.0:bilibili-2026-annual-report",
+      "target": "events",
+      "status": "resolved",
+      "previousValue": null,
+      "adoptedValue": {
+        "remoteKey": "ww:event:4.0:bilibili-2026-annual-report",
+        "title": "《鸣潮》B站年度报告",
+        "startsAt": "2026-12-22T19:00:00+08:00",
+        "endsAt": "2027-02-01T23:59:59+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/884518481834279906?group_id=330015",
+        "category": "limited_event",
+        "activityTags": [
+          "web-event"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai"
+      },
+      "timeBasis": "official_announcement_observation",
+      "sources": [
+        "https://www.taptap.cn/moment/884518481834279906?group_id=330015",
+        "https://www.sina.cn/news/detail/5379001027921388.html",
+        "https://www.bilibili.com/blackboard/era/FvDL3KseNCEtHQCj.html"
+      ],
+      "reason": "12月22日官方微博19:00宣布即刻起，截止2月1日23:59:59，TapTap官方同一独立B站年度报告及星声奖励。使用已确认开放的公告发布时间作显示起点，而非实测网页开放。活动参与为查看个人年度回忆领取游戏道具；非抽奖或创作征集。官方链接指B站活动页，未访问个人账号或假定个人领码资格。"
+    },
+    {
+      "key": "same-batch-exclusions",
+      "status": "excluded",
+      "sources": [
+        "https://www.taptap.cn/app/234280/topic?type=official",
+        "https://www.taptap.cn/app/234280/topic?page=2&type=official"
+      ],
+      "reason": "iPhone联动定制头像为兑换码，Apple授权店活动为线下预约，TapTap创作激励/评论抽奖为外部征集，跨晚、OST、角色宣传、游戏邮件不建独立公共活动；旧版有效项目及后续半场仍按既有裁决。"
+    },
+    {
+      "key": "cycle-version-map-audit",
+      "status": "resolved",
+      "sources": [
+        "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+        "https://www.taptap.cn/moment/883417318233736070?group_id=330015",
+        "https://www.taptap.cn/app/234280/topic?type=official",
+        "https://www.taptap.cn/app/234280/topic?page=2&type=official"
+      ],
+      "reason": "与12月22日完整版本说明及官方日历的当前周期、版期、地图覆盖衔接，最新公告未见更正。旧灵魂列车父级及3.7矩阵窗口缺口不在本次定向范围，沿原pending保留，不据本轮改为完成。"
+    }
+  ],
+  "announcementReview": {
+    "checkedAt": "2026-12-23T10:05:49Z",
+    "games": [
+      {
+        "gameId": "wuthering-waves",
+        "coverage": "complete",
+        "checkedSources": [
+          "https://www.taptap.cn/moment/884761171947687183?group_id=330015",
+          "https://www.taptap.cn/moment/884518481834279906?group_id=330015",
+          "https://www.sina.cn/news/detail/5379001027921388.html",
+          "https://www.bilibili.com/blackboard/era/FvDL3KseNCEtHQCj.html",
+          "https://www.taptap.cn/app/234280/topic?type=official",
+          "https://www.taptap.cn/app/234280/topic?page=2&type=official",
+          "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+          "https://www.taptap.cn/moment/883417318233736070?group_id=330015"
+        ],
+        "evidencePath": "catalog-research/cloud/wuthering-waves-4-0-return-invitation-notices-20261223.json",
+        "pending": [],
+        "eventNotices": {
+          "since": "2026-12-22T03:00:00.000Z",
+          "sources": [
+            "https://www.taptap.cn/app/234280/topic?type=official",
+            "https://www.taptap.cn/app/234280/topic?page=2&type=official",
+            "https://www.taptap.cn/moment/884761171947687183?group_id=330015",
+            "https://www.taptap.cn/moment/884518481834279906?group_id=330015",
+            "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+            "https://www.taptap.cn/moment/883417318233736070?group_id=330015"
+          ],
+          "status": "covered",
+          "reason": "从23日最新公告向前查至22日版本内容说明，与昨日已核范围重叠；回归邀约补证完成并发现B站年度报告，现阶段无未覆盖的已知本半场公告批次，后续正常节点复核。",
+          "nextReviewKey": null
+        }
+      }
+    ]
+  },
+  "delta": {
+    "schemaVersion": 3,
+    "revision": "2026-12-23.wuthering-waves-4.0-annual-report",
+    "publishedAt": "2026-12-23T10:05:49Z",
+    "games": [
+      {
+        "gameId": "wuthering-waves",
+        "upserts": [
+          {
+            "remoteKey": "ww:event:4.0:bilibili-2026-annual-report",
+            "title": "《鸣潮》B站年度报告",
+            "startsAt": "2026-12-22T19:00:00+08:00",
+            "endsAt": "2027-02-01T23:59:59+08:00",
+            "sourceUrl": "https://www.taptap.cn/moment/884518481834279906?group_id=330015",
+            "category": "limited_event",
+            "activityTags": [
+              "web-event"
+            ],
+            "scheduleKind": "fixed_window",
+            "timeZone": "Asia/Shanghai"
+          }
+        ],
+        "archives": []
+      }
+    ]
+  }
+}

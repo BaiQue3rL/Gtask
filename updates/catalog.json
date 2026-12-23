@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "revision": "2026-12-23.star-rail-4.8-first-half",
-  "publishedAt": "2026-12-23T10:01:13Z",
+  "revision": "2026-12-23.wuthering-waves-4.0-annual-report",
+  "publishedAt": "2026-12-23T10:05:49Z",
   "games": [
     {
       "gameId": "genshin",
@@ -2339,6 +2339,19 @@
           "mapNodeKind": "subregion",
           "parentRemoteKey": "map-catalog:wuthering-waves:region:buffalo-mountains",
           "parentTitle": "布法罗山脉"
+        },
+        {
+          "remoteKey": "ww:event:4.0:bilibili-2026-annual-report",
+          "title": "《鸣潮》B站年度报告",
+          "startsAt": "2026-12-22T19:00:00+08:00",
+          "endsAt": "2027-02-01T23:59:59+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/884518481834279906?group_id=330015",
+          "category": "limited_event",
+          "activityTags": [
+            "web-event"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
         }
       ],
       "archives": [

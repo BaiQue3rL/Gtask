@@ -587,24 +587,6 @@
       ]
     },
     {
-      "gameId": "wuthering-waves",
-      "key": "4.0-return-invitation-notices-20261223",
-      "targets": [
-        "events"
-      ],
-      "remoteKeys": [
-        "ww:event:4.0:solaris-return-invitation"
-      ],
-      "reviewAt": "2026-12-23T18:00:00+08:00",
-      "checkedAt": "2026-12-22T10:06:24Z",
-      "reason": "回归邀约当前版本日历确认日期，独立网页规则未见时分；往期3.7开放后两日公布独立公告，次日定向核对及同批活动。",
-      "sources": [
-        "https://www.taptap.cn/moment/883417318233736070?group_id=330015",
-        "https://www.taptap.cn/moment/855043392944475746",
-        "https://www.taptap.cn/moment/881850168310235697?group_id=330015"
-      ]
-    },
-    {
       "gameId": "star-rail",
       "key": "4.8-planar-fissure-notices-20270104",
       "targets": [
