@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "revision": "2026-12-23.wuthering-waves-4.0-annual-report",
-  "publishedAt": "2026-12-23T10:05:49Z",
+  "revision": "2026-12-23.zenless-3.4-rhythm-event",
+  "publishedAt": "2026-12-23T10:09:33Z",
   "games": [
     {
       "gameId": "genshin",
@@ -1647,10 +1647,10 @@
           "title": "满格音浪大作战",
           "startsAt": "2026-12-23T10:00:00+08:00",
           "endsAt": "2027-01-12T03:59:00+08:00",
-          "sourceUrl": "https://www.taptap.cn/moment/876883340051874263",
+          "sourceUrl": "https://www.taptap.cn/moment/884022711439853113?group_id=330333",
           "category": "limited_event",
           "activityTags": [
-            "unknown"
+            "rhythm"
           ],
           "scheduleKind": "fixed_window",
           "timeZone": "Asia/Shanghai"

@@ -567,26 +567,6 @@
   ],
   "followUps": [
     {
-      "gameId": "zenless",
-      "key": "3.4-dec23-events-20261223",
-      "targets": [
-        "events"
-      ],
-      "remoteKeys": [
-        "event:3.4:starbound-appointment",
-        "event:3.4:boopons-from-above",
-        "event:3.4:full-volume-operation"
-      ],
-      "reviewAt": "2026-12-23T18:00:00+08:00",
-      "checkedAt": "2026-12-02T10:06:49.227Z",
-      "reason": "官方上期总览及更新公告确认12月23日另有三项活动同批开启；届时核对独立公告、玩法字段和同批新增活动。",
-      "sources": [
-        "https://www.taptap.cn/app/234493/topic?type=official",
-        "https://www.taptap.cn/moment/876883340051874263",
-        "https://www.taptap.cn/moment/877105911565388181?group_id=330333"
-      ]
-    },
-    {
       "gameId": "star-rail",
       "key": "4.8-planar-fissure-notices-20270104",
       "targets": [

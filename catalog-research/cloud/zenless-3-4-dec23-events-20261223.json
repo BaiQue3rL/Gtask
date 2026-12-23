@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "gameId": "zenless",
+  "nodeKeys": [
+    "zenless/follow-up/3.4-dec23-events-20261223"
+  ],
+  "baseMainSha": "797f2f8409a2deac00e4a43be9fc639bcbfc3dd9",
+  "checkedAt": "2026-12-23T10:09:33Z",
+  "scope": "绝区零3.4上半12月23日同批三个独立活动、现行公告及既有历史缺口复核",
+  "auditComplete": false,
+  "unresolvedDecisionCount": 3,
+  "catalogChanged": true,
+  "catalogRevision": "2026-12-23.zenless-3.4-rhythm-event",
+  "catalogSha256": "eaa90bf29c808c274525e2d4a095c69866193de1ce4176a9d78269de46f1cdac",
+  "sources": [
+    "https://www.taptap.cn/moment/884021402435324812?group_id=330333",
+    "https://www.taptap.cn/moment/884019858600103501?group_id=330333",
+    "https://www.taptap.cn/moment/884022711439853113?group_id=330333",
+    "https://www.taptap.cn/app/234493/topic?type=official",
+    "https://www.taptap.cn/app/234493/topic?page=2&type=official",
+    "https://www.taptap.cn/moment/876883340051874263?group_id=330333",
+    "https://www.taptap.cn/moment/877105911565388181?group_id=330333",
+    "https://zzz.mihoyo.com/news/167393",
+    "https://zenless.hoyoverse.com/zh-cn/news/167400",
+    "https://www.taptap.cn/moment/881485924389620510?group_id=330333",
+    "https://www.taptap.cn/moment/880399225332958301?group_id=330333"
+  ],
+  "priorEvidence": [
+    "catalog-research/cloud/zenless-3-4-first-half-20261202.json",
+    "catalog-research/cloud/zenless-3-4-heartfelt-messages-notices-20261214.json",
+    "catalog-research/cloud/zenless-3-4-regional-patrol-notices-20261212.json"
+  ],
+  "pending": [
+    "「决战于黎明之前」480菲林游戏内签到未取得独立国服时段或3.4开服后可参与证据；不使用网页预约结束时间，不新增无理由轮询。",
+    "拟境湮灭战的适用国服重置锚点、开启间隔与开放时长仍沿既有历史缺口。",
+    "1月1日下半日期确定，整体下半精确切换时分仍待独立公告。"
+  ],
+  "decisions": [
+    {
+      "key": "event:3.4:starbound-appointment",
+      "target": "events",
+      "status": "resolved",
+      "previousValue": {
+        "remoteKey": "event:3.4:starbound-appointment",
+        "title": "星途赴约",
+        "startsAt": "2026-12-23T10:00:00+08:00",
+        "endsAt": "2027-01-12T03:59:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/876883340051874263",
+        "category": "limited_event",
+        "activityTags": [
+          "sign-in"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai"
+      },
+      "adoptedValue": {
+        "remoteKey": "event:3.4:starbound-appointment",
+        "title": "星途赴约",
+        "startsAt": "2026-12-23T10:00:00+08:00",
+        "endsAt": "2027-01-12T03:59:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/876883340051874263",
+        "category": "limited_event",
+        "activityTags": [
+          "sign-in"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai"
+      },
+      "timeBasis": "official_exact_minute",
+      "sources": [
+        "https://www.taptap.cn/moment/884021402435324812?group_id=330333",
+        "https://www.taptap.cn/moment/876883340051874263?group_id=330333"
+      ],
+      "reason": "本轮已开，独立公告确认12月23日10:00至1月12日03:59；累计7日登录，菲林240及帕姆趴趴。既有身份、标签及起止不变。"
+    },
+    {
+      "key": "event:3.4:boopons-from-above",
+      "target": "events",
+      "status": "resolved",
+      "previousValue": {
+        "remoteKey": "event:3.4:boopons-from-above",
+        "title": "「嗯呢」从天降",
+        "startsAt": "2026-12-23T10:00:00+08:00",
+        "endsAt": "2027-01-12T03:59:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/876883340051874263",
+        "category": "limited_event",
+        "activityTags": [
+          "sign-in"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai"
+      },
+      "adoptedValue": {
+        "remoteKey": "event:3.4:boopons-from-above",
+        "title": "「嗯呢」从天降",
+        "startsAt": "2026-12-23T10:00:00+08:00",
+        "endsAt": "2027-01-12T03:59:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/876883340051874263",
+        "category": "limited_event",
+        "activityTags": [
+          "sign-in"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai"
+      },
+      "timeBasis": "official_exact_minute",
+      "sources": [
+        "https://www.taptap.cn/moment/884019858600103501?group_id=330333",
+        "https://www.taptap.cn/moment/876883340051874263?group_id=330333"
+      ],
+      "reason": "本轮已开，独立公告确认同一时段累计登录7天获邦布券10；沿用原键，不重复建行。"
+    },
+    {
+      "key": "event:3.4:full-volume-operation",
+      "target": "events",
+      "status": "resolved",
+      "previousValue": {
+        "remoteKey": "event:3.4:full-volume-operation",
+        "title": "满格音浪大作战",
+        "startsAt": "2026-12-23T10:00:00+08:00",
+        "endsAt": "2027-01-12T03:59:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/876883340051874263",
+        "category": "limited_event",
+        "activityTags": [
+          "unknown"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai"
+      },
+      "adoptedValue": {
+        "remoteKey": "event:3.4:full-volume-operation",
+        "title": "满格音浪大作战",
+        "startsAt": "2026-12-23T10:00:00+08:00",
+        "endsAt": "2027-01-12T03:59:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/884022711439853113?group_id=330333",
+        "category": "limited_event",
+        "activityTags": [
+          "rhythm"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai"
+      },
+      "timeBasis": "official_exact_minute",
+      "sources": [
+        "https://www.taptap.cn/moment/884022711439853113?group_id=330333",
+        "https://www.taptap.cn/moment/876883340051874263?group_id=330333"
+      ],
+      "reason": "国服独立规则给出逐天解锁5首歌，简单/困难节奏演奏，unknown可确定为rhythm；12月23日10:00至1月12日03:59保持，使用独立玩法公告证据。"
+    },
+    {
+      "key": "event:3.4:before-dawn-check-in",
+      "target": "events",
+      "status": "pending",
+      "sources": [
+        "https://zzz.mihoyo.com/news/167393",
+        "https://zenless.hoyoverse.com/zh-cn/news/167400",
+        "https://www.taptap.cn/moment/877105911565388181?group_id=330333"
+      ],
+      "reason": "「决战于黎明之前」480菲林游戏内签到未取得独立国服时段或3.4开服后可参与证据；不使用网页预约结束时间，不新增无理由轮询。"
+    },
+    {
+      "key": "previous-schedule-gaps",
+      "target": "cycles",
+      "status": "pending",
+      "sources": [
+        "https://www.taptap.cn/moment/876883340051874263?group_id=330333",
+        "https://zenless.hoyoverse.com/zh-cn/news/167400"
+      ],
+      "reason": "保留旧拟境湮灭战周期及1月1日确切下半切换时分义务。当前独立活动公告无其他版本、周期或地图更正；不以其他游戏节点推算。"
+    },
+    {
+      "key": "other-notices",
+      "status": "excluded",
+      "sources": [
+        "https://www.taptap.cn/app/234493/topic?type=official",
+        "https://www.taptap.cn/app/234493/topic?page=2&type=official"
+      ],
+      "reason": "最新生日、EP单曲普通上架及角色动态无新独立限时游戏事项。12月14日心意不可思议和区域巡防已有证据，当期仍有效者保留，后者12月19日自然结束。此前公告补查衔接已覆盖版本起点。"
+    }
+  ],
+  "announcementReview": {
+    "checkedAt": "2026-12-23T10:09:33Z",
+    "games": [
+      {
+        "gameId": "zenless",
+        "coverage": "partial",
+        "checkedSources": [
+          "https://www.taptap.cn/moment/884021402435324812?group_id=330333",
+          "https://www.taptap.cn/moment/884019858600103501?group_id=330333",
+          "https://www.taptap.cn/moment/884022711439853113?group_id=330333",
+          "https://www.taptap.cn/app/234493/topic?type=official",
+          "https://www.taptap.cn/app/234493/topic?page=2&type=official",
+          "https://www.taptap.cn/moment/876883340051874263?group_id=330333",
+          "https://www.taptap.cn/moment/877105911565388181?group_id=330333",
+          "https://zzz.mihoyo.com/news/167393",
+          "https://zenless.hoyoverse.com/zh-cn/news/167400",
+          "https://www.taptap.cn/moment/881485924389620510?group_id=330333",
+          "https://www.taptap.cn/moment/880399225332958301?group_id=330333"
+        ],
+        "evidencePath": "catalog-research/cloud/zenless-3-4-dec23-events-20261223.json",
+        "pending": [
+          "「决战于黎明之前」480菲林游戏内签到未取得独立国服时段或3.4开服后可参与证据；不使用网页预约结束时间，不新增无理由轮询。",
+          "拟境湮灭战的适用国服重置锚点、开启间隔与开放时长仍沿既有历史缺口。",
+          "1月1日下半日期确定，整体下半精确切换时分仍待独立公告。"
+        ],
+        "eventNotices": {
+          "since": "2026-12-02T03:00:00.000Z",
+          "sources": [
+            "https://www.taptap.cn/app/234493/topic?type=official",
+            "https://www.taptap.cn/app/234493/topic?page=2&type=official",
+            "https://www.taptap.cn/moment/884021402435324812?group_id=330333",
+            "https://www.taptap.cn/moment/884019858600103501?group_id=330333",
+            "https://www.taptap.cn/moment/884022711439853113?group_id=330333",
+            "https://www.taptap.cn/moment/876883340051874263?group_id=330333",
+            "https://www.taptap.cn/moment/877105911565388181?group_id=330333"
+          ],
+          "status": "covered",
+          "reason": "官方列表由23日最新动态向前到14日/11日独立公告与前次审核重叠，复用12月2日版本及此前公告回执；三项补查全部确认，当前上半已知批次无新增待补公告，历史缺口保持，不再造定时回查。1月1日按下半节点核对。",
+          "nextReviewKey": null
+        }
+      }
+    ]
+  },
+  "delta": {
+    "schemaVersion": 3,
+    "revision": "2026-12-23.zenless-3.4-rhythm-event",
+    "publishedAt": "2026-12-23T10:09:33Z",
+    "games": [
+      {
+        "gameId": "zenless",
+        "upserts": [
+          {
+            "remoteKey": "event:3.4:full-volume-operation",
+            "title": "满格音浪大作战",
+            "startsAt": "2026-12-23T10:00:00+08:00",
+            "endsAt": "2027-01-12T03:59:00+08:00",
+            "sourceUrl": "https://www.taptap.cn/moment/884022711439853113?group_id=330333",
+            "category": "limited_event",
+            "activityTags": [
+              "rhythm"
+            ],
+            "scheduleKind": "fixed_window",
+            "timeZone": "Asia/Shanghai"
+          }
+        ],
+        "archives": []
+      }
+    ]
+  }
+}
