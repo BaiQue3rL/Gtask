@@ -271,6 +271,21 @@
         "https://img2-tc.tapimg.com/moment/etag/tc_1797674864423_f02a7cd6422f1ae8.jpg/_tap_ugc.jpg"
       ],
       "checkedAt": "2026-12-22T10:06:24Z"
+    },
+    {
+      "gameId": "star-rail",
+      "periodKey": "4.8",
+      "startsAt": "2026-12-23T11:00:00+08:00",
+      "endsAt": "2027-02-01T06:00:00+08:00",
+      "firstHalfEndsAt": "2027-01-13T11:59:00+08:00",
+      "versionSources": [
+        "https://www.taptap.cn/moment/884460813300010049?group_id=311675"
+      ],
+      "firstHalfSources": [
+        "https://www.taptap.cn/moment/884132350106010229?group_id=311675",
+        "https://www.taptap.cn/moment/882669255609289666?group_id=311675"
+      ],
+      "checkedAt": "2026-12-23T10:01:13Z"
     }
   ],
   "scheduleGaps": [
@@ -530,6 +545,24 @@
       "evidencePath": "catalog-research/cloud/wuthering-waves-3-8-version-end-20261222.json",
       "completedAt": "2026-12-22T10:06:24Z",
       "notes": "4.0上半新增六条限时活动、布法罗山脉及七个子区域。回归邀约截止时分暂定，次日定向核查。现行周期自动推导与官方日历吻合；保留历史灵魂列车和3.7矩阵缺口，不将旧节点标为完成。"
+    },
+    {
+      "key": "star-rail/4.7/version_end",
+      "gameId": "star-rail",
+      "periodKey": "4.7",
+      "node": "version_end",
+      "boundaryAt": "2026-12-23T06:00:00+08:00",
+      "status": "published",
+      "attempts": 1,
+      "updatedAt": "2026-12-23T10:01:13Z",
+      "retryAt": null,
+      "branch": "codex/cloud-baseline/star-rail-4-8-first-half-20261223",
+      "pullRequestUrl": null,
+      "catalogRevision": "2026-12-23.star-rail-4.8-first-half",
+      "catalogSha256": "2ffbefec821dc0613772af34ac015e38fa30c93da432f819bb0a21ab3bb4d841",
+      "evidencePath": "catalog-research/cloud/star-rail-4-7-version-end-20261223.json",
+      "completedAt": "2026-12-23T10:01:13Z",
+      "notes": "4.8上半五项活动、千星城异容所及40天版更例外；三轮周期已核与42天规则一致。位面分裂独立公告后续补查；交错的旋律5.0版末暂据常规周期。"
     }
   ],
   "followUps": [
@@ -569,6 +602,24 @@
         "https://www.taptap.cn/moment/883417318233736070?group_id=330015",
         "https://www.taptap.cn/moment/855043392944475746",
         "https://www.taptap.cn/moment/881850168310235697?group_id=330015"
+      ]
+    },
+    {
+      "gameId": "star-rail",
+      "key": "4.8-planar-fissure-notices-20270104",
+      "targets": [
+        "events"
+      ],
+      "remoteKeys": [
+        "event:4.8:planar-fissure"
+      ],
+      "reviewAt": "2027-01-04T18:00:00+08:00",
+      "checkedAt": "2026-12-23T10:01:13Z",
+      "reason": "速览确认1月4日位面分裂，开放日核对独立规则、后续上半增补公告；交错的旋律绑定5.0版末，5.0版更重核版本基准。",
+      "sources": [
+        "https://www.taptap.cn/moment/882669255609289666?group_id=311675",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1797497509713_6a0b99d1cde06229.jpg/_tap_ugc.jpg",
+        "https://www.taptap.cn/app/224267/topic?type=official"
       ]
     }
   ]
