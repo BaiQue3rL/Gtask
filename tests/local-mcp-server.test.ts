@@ -8,6 +8,7 @@ import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { GTASK_MCP_PROTOCOL_VERSION } from '../src/shared/contracts'
 import { AppDatabase } from '../src/main/database'
 import { createLocalMcpServer } from '../src/main/local-mcp-server'
+import { CheckInCommandError, type CheckInCommand } from '../src/main/check-in/command'
 import { createDailyBackup } from '../src/main/backup'
 
 let database: AppDatabase | null = null
@@ -27,11 +28,11 @@ afterEach(async () => {
   temporaryDirectory = null
 })
 
-async function connect(): Promise<Client> {
+async function connect(checkIn?: CheckInCommand): Promise<Client> {
   database = new AppDatabase(':memory:', { seedBundledBaselines: false })
   temporaryDirectory = mkdtempSync(join(tmpdir(), 'gtask-mcp-resource-test-'))
   await createDailyBackup(database, temporaryDirectory, new Date('2026-07-20T08:00:00+08:00'))
-  server = createLocalMcpServer(database, { backupDirectory: temporaryDirectory })
+  server = createLocalMcpServer(database, { backupDirectory: temporaryDirectory, checkIn })
   client = new Client({ name: 'gtask-test-client', version: '1.0.0' })
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair()
   await Promise.all([server.connect(serverTransport), client.connect(clientTransport)])
@@ -56,7 +57,34 @@ describe('本地 MCP server', () => {
     } })
     expect(absent.structuredContent).toMatchObject({ claimOutcome: 'not_found', job: null })
   })
-  it('公布读写工具并通过协议读取四游戏清单', async () => {
+  it('仅在绑定客户端时提供独立签到工具，严格校验参数且不暴露内部异常', async () => {
+    const run = vi.fn<CheckInCommand>(async (mode, gameId) => ({
+      mode, checkedAt: new Date().toISOString(),
+      results: [{ gameId: gameId ?? 'genshin', status: 'already_signed' }]
+    }))
+    const connected = await connect(run)
+    const tools = (await connected.listTools()).tools
+    expect(tools.find(t => t.name === 'get_checkin_status')?.annotations?.readOnlyHint).toBe(true)
+    expect(tools.find(t => t.name === 'check_in')?.annotations?.readOnlyHint).toBe(false)
+    for (const args of [{ gameId: 'other' }, { gameIds: ['zenless'] }, { token: 'test' }, { force: true }]) {
+      expect((await connected.callTool({ name: 'check_in', arguments: args })).isError).toBe(true)
+    }
+    expect(run).not.toHaveBeenCalled()
+    const reply = await connected.callTool({ name: 'get_checkin_status', arguments: { gameId: 'star-rail' } })
+    expect(run).toHaveBeenLastCalledWith('status', 'star-rail')
+    expect(reply.structuredContent).toMatchObject({
+      mode: 'status', results: [{ gameId: 'star-rail', status: 'already_signed', message: '今日已签到' }]
+    })
+    await connected.callTool({ name: 'check_in', arguments: {} })
+    expect(run).toHaveBeenLastCalledWith('check-in', undefined)
+    run.mockRejectedValueOnce(new CheckInCommandError('未开启签到'))
+    expect((await connected.callTool({ name: 'check_in', arguments: {} })).structuredContent)
+      .toEqual({ error: { message: '未开启签到' } })
+    run.mockRejectedValueOnce(new Error('sensitive'))
+    expect(JSON.stringify(await connected.callTool({ name: 'check_in', arguments: {} }))).not.toContain('sensitive')
+  })
+
+  it('公布读写工具并通过协议读取全部游戏清单', async () => {
     const connected = await connect()
     const tools = await connected.listTools()
     expect(tools.tools.map((tool) => tool.name)).toEqual([
@@ -103,7 +131,8 @@ describe('本地 MCP server', () => {
         { game: { id: 'genshin' } },
         { game: { id: 'star-rail' } },
         { game: { id: 'zenless' } },
-        { game: { id: 'wuthering-waves' } }
+        { game: { id: 'wuthering-waves' } },
+        { game: { id: 'silver-palace' } }
       ]
     })
 

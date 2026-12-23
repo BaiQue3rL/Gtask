@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import type { LegacySeedGameId } from './baseline-catalog'
 import type { GameId } from '../../shared/contracts'
 import type { NormalizedSyncItem } from './types'
 
@@ -7,7 +8,7 @@ interface MapRegionDefinition {
   subregions: readonly string[]
 }
 
-const MAP_CATALOG_VERIFIED_AT: Record<GameId, string> = {
+const MAP_CATALOG_VERIFIED_AT: Record<LegacySeedGameId, string> = {
   genshin: '2026-08-12T18:20:00+08:00',
   'star-rail': '2026-08-09T12:30:00+08:00',
   zenless: '2026-09-14T21:59:40+08:00',
@@ -22,6 +23,7 @@ const MAP_CATALOG_VERIFIED_AT: Record<GameId, string> = {
  * bound to these canonical rows during personal synchronization.
  */
 const MAP_CATALOGS: Record<GameId, readonly MapRegionDefinition[]> = {
+  'silver-palace': [], // Published in the embedded catalog only.
   genshin: [
     {
       title: '至冬',
@@ -370,7 +372,7 @@ export function getBundledMapCatalog(gameId: GameId): NormalizedSyncItem[] {
   })
 }
 
-export function getBundledMapCatalogVerifiedAt(gameId: GameId): string {
+export function getBundledMapCatalogVerifiedAt(gameId: LegacySeedGameId): string {
   return new Date(MAP_CATALOG_VERIFIED_AT[gameId]).toISOString()
 }
 

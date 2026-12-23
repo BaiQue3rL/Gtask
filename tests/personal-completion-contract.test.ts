@@ -1,7 +1,7 @@
 import type { DatabaseSync } from 'node:sqlite'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { AppDatabase } from '../src/main/database'
-import { SUPPORTED_GAME_IDS } from '../src/shared/contracts'
+import { ACCOUNT_GAME_IDS } from '../src/shared/contracts'
 import { GenshinPersonalAdapter } from '../src/main/sync/genshin-personal-adapter'
 import { StarRailPersonalAdapter } from '../src/main/sync/star-rail-personal-adapter'
 import { ZenlessPersonalAdapter } from '../src/main/sync/zenless-personal-adapter'
@@ -22,9 +22,10 @@ function eventAdapters(zenless: unknown = calendars.zenless) {
     genshin: new GenshinPersonalAdapter({ getEventCalendar: async () => calendars.genshin,
       getProfile: unused, getSpiralAbyss: unused, getImaginariumTheater: unused, getStygianOnslaught: unused }),
     'star-rail': new StarRailPersonalAdapter({ getEventCalendar: async () => calendars['star-rail'],
-      getMemoryOfChaos: unused, getPureFiction: unused, getApocalypticShadow: unused, getAnomalyArbitration: unused }),
+      getMemoryOfChaos: unused, getPureFiction: unused, getApocalypticShadow: unused, getAnomalyArbitration: unused,
+      getWeeklyPoints: unused }),
     zenless: new ZenlessPersonalAdapter({ getZenlessEventCalendar: async () => zenless,
-      getShiyuDefense: unused, getDeadlyAssault: unused, getZenlessExploration: unused })
+      getShiyuDefense: unused, getDeadlyAssault: unused, getLabyrinthCommissions: unused, getZenlessExploration: unused })
   }
 }
 
@@ -102,7 +103,7 @@ describe('personal completion from endpoint to persisted baseline', () => {
     expect(storage.prepare('SELECT source_snapshot_id FROM checklist_items WHERE id = ?').get(pinball.id)).toEqual(evidenceBefore)
   })
 
-  it.each(SUPPORTED_GAME_IDS)('%s cycles preserve unknown and can still apply explicit negative evidence', game => {
+  it.each(ACCOUNT_GAME_IDS)('%s cycles preserve unknown and can still apply explicit negative evidence', game => {
     database = new AppDatabase(':memory:', { seedBundledBaselines: false })
     const item: NormalizedSyncItem = { remoteKey: `endgame:${game}:contract`, category: 'endgame',
       title: '周期证据测试', modeKey: 'contract-cycle', startsAt: '2026-10-01T00:00:00Z', endsAt: '2026-11-01T00:00:00Z',

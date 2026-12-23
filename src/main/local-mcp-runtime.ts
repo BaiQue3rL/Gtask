@@ -1,6 +1,7 @@
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { backupDirectoryForDatabase, openDatabaseWithMigrationBackup } from './database-bootstrap'
 import { createLocalMcpServer } from './local-mcp-server'
+import { desktopCheckIn } from './check-in/command'
 
 function argumentValue(name: string): string | undefined {
   const index = process.argv.indexOf(name)
@@ -15,7 +16,11 @@ export async function startLocalMcpServerProcess(): Promise<void> {
   const databasePath = argumentValue('--database') ?? defaultDatabasePath()
   const backupDirectory = backupDirectoryForDatabase(databasePath)
   const database = await openDatabaseWithMigrationBackup(databasePath, backupDirectory)
-  const server = createLocalMcpServer(database, { backupDirectory })
+  const checkInApp = argumentValue('--check-in-app')
+  const server = createLocalMcpServer(database, {
+    backupDirectory,
+    checkIn: checkInApp ? desktopCheckIn(checkInApp) : undefined
+  })
   let closed = false
 
   const closeDatabase = (): void => {

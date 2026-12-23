@@ -1,4 +1,5 @@
 import { CHECKLIST_CATEGORIES, MAP_NODE_KINDS, SCHEDULE_KINDS } from '../../shared/contracts'
+import { availabilitySchema } from '../published-schedules'
 import { normalizeActivityTags } from '../activity-tags'
 import type { EventCompletionEvidence, NormalizedSyncItem } from './types'
 
@@ -120,6 +121,8 @@ export function normalizeSyncItem(value: unknown): NormalizedSyncItem {
     category: value.category as NormalizedSyncItem['category'],
     title: requiredString(value.title, '同步事项名称', 100),
     activityTags: optionalActivityTags(value.activityTags),
+    ...(value.availability !== undefined && { availability: availabilitySchema.parse(value.availability) }),
+    ...(value.weeklyRewards === true && { weeklyRewards: true as const }),
     completed: value.completed as boolean | undefined,
     ...(completionEvidence ? { completionEvidence } : {}),
     progressPercent: value.progressPercent as number | null | undefined,
@@ -135,6 +138,9 @@ export function normalizeSyncItem(value: unknown): NormalizedSyncItem {
     timeZone: nullableString(value.timeZone, '同步时区'),
     modeKey: nullableString(value.modeKey, '同步模式标识'),
     recurrenceRule: null,
+    ...(value.cycleObservedAt !== undefined && {
+      cycleObservedAt: nullableDate(value.cycleObservedAt, '挑战记录读取时间') ?? undefined
+    }),
     sourceIdentity: optionalSourceIdentity(value.sourceIdentity)
   }
 }

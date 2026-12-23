@@ -1,19 +1,22 @@
 import type { GameId } from '../../shared/contracts'
 import type { CodexVersionWindow, NormalizedSyncItem } from './types'
 
+export const LEGACY_SEED_GAME_IDS = ['genshin', 'star-rail', 'zenless', 'wuthering-waves'] as const
+export type LegacySeedGameId = (typeof LEGACY_SEED_GAME_IDS)[number]
+
 export const BUNDLED_BASELINE_VERIFIED_AT = '2026-08-27T20:30:00+08:00'
 
 // These are per-game fallback cadences, not claims about a fixed official
 // schedule. Exact verified windows always take priority; the cadence is only
 // used after a stored window expires before the next calibration arrives.
-const DEFAULT_VERSION_CADENCE_DAYS: Record<GameId, number> = {
+const DEFAULT_VERSION_CADENCE_DAYS: Partial<Record<GameId, number>> = {
   genshin: 42,
   'star-rail': 42,
   zenless: 42,
   'wuthering-waves': 42
 }
 
-const VERSION_WINDOWS: Record<GameId, CodexVersionWindow> = {
+const VERSION_WINDOWS: Record<LegacySeedGameId, CodexVersionWindow> = {
   genshin: {
     periodKey: 'genshin-version-7.0-2026',
     startsAt: '2026-08-12T11:00:00+08:00',
@@ -61,7 +64,7 @@ const ZENLESS_RETURN_TO_RIDU = 'https://zzz.mihoyo.com/news/165267?category=278'
 const ZENLESS_32_UPDATE = 'https://zenless.hoyoverse.com/m/zh-cn/news/166000'
 const WUTHERING_WAVES_36 = 'https://www.taptap.cn/moment/839214754839921356?group_id=330015'
 
-const ACTIVITIES: Record<GameId, readonly ActivitySeed[]> = {
+const ACTIVITIES: Record<LegacySeedGameId, readonly ActivitySeed[]> = {
   genshin: [
     { remoteKey: 'event:7.0:seasonal-training', title: '砺行修远', activityTags: ['quest', 'material-reward'], startsAt: '2026-08-10T04:00:00+08:00', endsAt: '2026-11-02T03:59:59+08:00', sourceUrl: GENSHIN_SEASONAL_TRAINING },
     { remoteKey: 'event:7.0:sprout-mutual-aid-snowfield', title: '新芽相助·初探雪原', activityTags: ['exploration', 'photography', 'collection'], startsAt: '2026-08-12T11:00:00+08:00', endsAt: '2026-08-24T03:59:59+08:00', sourceUrl: GENSHIN_70_SPROUT_EVENT },
@@ -112,15 +115,15 @@ const ACTIVITIES: Record<GameId, readonly ActivitySeed[]> = {
   ]
 }
 
-export function getBundledVersionWindow(gameId: GameId): CodexVersionWindow {
+export function getBundledVersionWindow(gameId: LegacySeedGameId): CodexVersionWindow {
   return { ...VERSION_WINDOWS[gameId] }
 }
 
-export function getDefaultVersionCadenceDays(gameId: GameId): number {
-  return DEFAULT_VERSION_CADENCE_DAYS[gameId]
+export function getDefaultVersionCadenceDays(gameId: GameId): number | null {
+  return DEFAULT_VERSION_CADENCE_DAYS[gameId] ?? null
 }
 
-export function getBundledActivityCatalog(gameId: GameId): NormalizedSyncItem[] {
+export function getBundledActivityCatalog(gameId: LegacySeedGameId): NormalizedSyncItem[] {
   return ACTIVITIES[gameId].map((item) => ({
     ...item,
     category: 'limited_event' as const,

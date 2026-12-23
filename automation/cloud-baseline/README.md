@@ -1,6 +1,6 @@
 # Gtask 云端基准维护
 
-每个游戏有一个原有 Work Cloud 独立任务，每次新建聊天，GPT-6.2 Sol / Max、Asia/Shanghai。每轮从 GitHub BaiQue3rL/Gtask 最新 main 读取 AGENTS.md、本文件、state.json、updates/catalog.json、本游戏研究及未合并PR，按 sync-gtask-schedules Skill 交付。只研究、修改和改期本游戏，不重置长期状态，不创建本机替代任务。
+每个游戏有一个原有 Work Cloud 独立任务，每次新建聊天，GPT-6.2 Sol / Max、Asia/Shanghai。每轮从 GitHub BaiQue3rL/Gtask 最新 main 读取 AGENTS.md、本文件、state.json、updates/v4/catalog.json、本游戏研究及未合并PR，按 sync-gtask-schedules Skill 交付。只研究、修改和改期本游戏，不重置长期状态，不创建本机替代任务。
 
 ## 收录和研究时间
 
@@ -18,7 +18,7 @@
 3. 定时执行使用 `node automation/cloud-baseline/plan.mjs --game <gameId>`。临近已排时刻时，命令在本轮等到真实时间再输出计划。每轮先查各模块的官方时间调整，尤其是周期提前换期、当期截止和版本例外。`version_end` 核查新版本当前上半活动、已开放地图及周期定义。`first_half_end` 核查当前下半及仍有效旧项。`follow_up` 深入 due 的目标和公告区间。`--at` 用于历史回放或即时预览。
 4. 枚举当前范围并与已有清单逐项比较，复用已核验证据与稳定身份；不能只搜已有标题。必要字段未知保持partial/pending，不写verified_unchanged。原神仅收本体，千星奇域全部保持排除；不因公告渠道或原石奖励改变归属。
 5. 研究写入 catalog-research/cloud/<gameId>-<唯一摘要>.json，保存 sources、decisions、pending、auditComplete、announcementReview。活动核查在 announcementReview 的本游戏记录填写 `eventNotices`：since 为实际核查的区间起点，sources 为用于发现新活动的公告列表或完整资料，reason 说明本半场后续公告的覆盖情况。已覆盖时 status 为 covered、nextReviewKey 为 null；仍有本半场缺口时 status 为 follow_up，nextReviewKey 指向本游戏未来的 events 补查，整体标为 partial。用 `--verify-review <研究文件> --game <gameId> --base-ref <本轮开始的main提交>` 按原任务核验。若暂缓活动已合格，用原键恢复。
-6. 只允许修改updates/catalog.json、automation/cloud-baseline/state.json和本游戏cloud研究文件；共享数据保留最新main中其他游戏的原样。不能修改软件、版本、标签、Release、权限或个人数据。使用codex/cloud-baseline/<gameId>-<唯一摘要>分支并续接已有PR，发布前重读main合并其他游戏最新数据。
+6. 只允许修改 updates/v4/catalog.json、编译生成的兼容清单 updates/catalog.json、automation/cloud-baseline/state.json 和本游戏 cloud 研究文件。共享数据保留最新 main 中其他游戏的原样。不能修改软件、版本、标签、Release、权限或个人数据。使用codex/cloud-baseline/<gameId>-<唯一摘要>分支并续接已有PR，发布前重读main合并其他游戏最新数据。
 7. 按维护标准使用真实CLI编译累计差异、消费器及必要测试，所有实际head的CI通过后自行合并并读回线上清单。用户已授权范围内研究、发布和动态改期，例行步骤不交回用户。无变化不推动清单修订，不例行发布未变化的周期/版本窗口。
 
 ## 更新原云端任务

@@ -1,0 +1,152 @@
+{
+  "revision": "20261222-gtask-1.3.0-cn",
+  "checkedAt": "2026-12-22T10:31:11.082Z",
+  "server": "CN",
+  "timeZone": "Asia/Shanghai",
+  "scope": "1.3.0 软件接入。核对常驻周奖励、现行清单中可确认的关卡解锁和跨日要求、白银之城首发基准及鸣潮头像。其他既有条目与退役记录沿用原核查结果。",
+  "weekly": {
+    "rule": "常驻挑战按周刷新，能获得抽卡资源。以奖励进度为单位，共用积分只记一次。按国服周一 04:00 换期。排除体力、商店、通行证、单次战斗和材料周本。",
+    "genshin": "原神本体未核到符合范围的独立周奖励，不新增通用周常，不含千星奇域。",
+    "star-rail": {
+      "decision": "4.2 起货币战争、模拟宇宙共享周期积分和奖励。",
+      "sources": [
+        "https://www.taptap.cn/moment/795235602436984376",
+        "https://www.taptap.cn/moment/795739048386760193"
+      ]
+    },
+    "zenless": {
+      "decision": "迷宫诡域的周常委托接续周悬赏奖励。沿用国服周刷新边界。拍卖大亨的拍卖任务奖励为该活动货币，保留原活动身份。",
+      "sources": [
+        "https://www.139y.com/gl/7111482.html",
+        "https://zzz.gachabase.net/tutorials/other-tutorials/9997001/enigma-of-the-labyrinth/beta/3.2.4/18389295?lang=chs",
+        "https://www.miyoushe.com/wd/article/79947635",
+        "https://www.ghzs666.com/bbs/thread-323878"
+      ]
+    },
+    "wuthering-waves": {
+      "decision": "3.4 起按周度游历累计值领取，千道门扉等入口不重复列出。",
+      "sources": [
+        "https://www.taptap.cn/moment/812806954857530196"
+      ]
+    },
+    "silver-palace": {
+      "decision": "希尔伯特旅馆的周功绩独立结算。",
+      "sources": [
+        "https://silverpalace.life/zh-hans/database/rules/",
+        "https://allthings.how/silver-palace-hilberts-hotel-guide-unlock-and-rewards/"
+      ]
+    }
+  },
+  "availability": [
+    {
+      "titles": [
+        "详寻殊异之理",
+        "满格音浪大作战"
+      ],
+      "basis": "12 月 18 日、23 日起逐日开放五关、五首曲目。第五天为 12 月 22 日、27 日。只采用日精度，满格音浪的玩法说明同时确认节奏类标签。",
+      "sources": [
+        "https://www.taptap.cn/moment/881944449540687423?group_id=201765",
+        "https://www.taptap.cn/moment/884022711439853113?group_id=330333"
+      ]
+    },
+    {
+      "titles": [
+        "畅所欲言茶话会！"
+      ],
+      "basis": "有前置委托及指定时间限制，未公布最后一关精确时点。",
+      "sources": [
+        "https://zenless.hoyoverse.com/m/zh-cn/news/167653"
+      ]
+    },
+    {
+      "titles": [
+        "心意不可思议！",
+        "全新放送",
+        "星途赴约",
+        "「嗯呢」从天降"
+      ],
+      "basis": "心笺共十四封，每日登录和首次用电各提供一次机会。其余为累计登录，不按全服最后解锁日提示。",
+      "sources": [
+        "https://www.taptap.cn/moment/881485924389620510?group_id=330333",
+        "https://www.taptap.cn/moment/876786314928718982?group_id=330333",
+        "https://www.taptap.cn/moment/884021402435324812?group_id=330333",
+        "https://www.taptap.cn/moment/876883340051874263"
+      ]
+    },
+    {
+      "titles": [
+        "新联邦风闻录",
+        "旷野赠礼",
+        "回音盈域"
+      ],
+      "basis": "前两项要求累计七天。回音盈域按最近同名活动每日三次的规则提示，4.0 单独说明公布后再检查。",
+      "sources": [
+        "https://newfederation.kurogames-global.com/",
+        "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+        "https://news.17173.com/content/11252026/232550261.shtml"
+      ]
+    },
+    {
+      "titles": [
+        "异器盈界"
+      ],
+      "basis": "本期详情表示全期共享次数，未沿用旧攻略的每日限制。",
+      "sources": [
+        "https://www.sina.cn/news/detail/5374546489381482.html",
+        "https://wiki.biligame.com/sr/「异器盈界」第十三期"
+      ]
+    }
+  ],
+  "silverPalace": {
+    "version": {
+      "timeBasis": "nominal_maintenance",
+      "basis": "公测名义开服时间 12 月 14 日 11 点，日历 1 月 4 日进入下半，1 月 25 日换版本。同版活动和第二期头脑风暴至 05:59，暂取当日 06:00 为排他边界，后续版本不外推。",
+      "sources": [
+        "https://www.taptap.cn/moment/880178663713145952",
+        "https://silverpalace.leyuansu.com/zh-cn/newsDetail?id=26",
+        "https://www.taptap.cn/moment/880767406656456062?group_id=955839",
+        "https://www.taptap.cn/moment/880783906981285572?group_id=955839",
+        "https://silverpalace.leyuansu.com/zh-cn/newsDetail?id=53"
+      ]
+    },
+    "events": {
+      "basis": "开幕签到累计七天，日历截止 1 月 25 日，暂用同版边界。常驻新手奖励与抽取池排除。",
+      "sources": [
+        "https://www.taptap.cn/moment/881292019828261222?group_id=955839",
+        "https://silverpalace.life/zh-hans/events/"
+      ]
+    },
+    "cycles": {
+      "basis": "假想实验只计周期轮换的头脑风暴。首期 12 月 14 日 04:00 至 1 月 11 日 03:59，第二期 1 月 11 日 04:00 至 1 月 25 日 05:59。按下一分钟作排他截止，保留非常规第二期，不推算永久双周规则。",
+      "sources": [
+        "https://sp.csxylic.com/abyss/2000/",
+        "https://sp.csxylic.com/abyss/3000/",
+        "https://silverpalace.life/zh-hans/database/thought-experiment/"
+      ]
+    },
+    "exploration": {
+      "verifiedAt": "2026-12-22T10:31:11.082Z",
+      "basis": "城区探索十二个街区与区域地图核对。莫戈街四个、四冠街六个、白日大道两个。公司分部和中心环塔均有独立探索清单。",
+      "sources": [
+        "https://silverpalace.life/zh-hans/database/exploration/",
+        "https://silverpalace.life/zh-hans/map/",
+        "https://silverpalace.life/zh-hans/database/places/",
+        "https://www.bilibili.com/video/BV1mRzNBtE6Q/"
+      ]
+    }
+  },
+  "icons": {
+    "wuthering-waves": [
+      "https://www.taptap.cn/app/234280",
+      "https://img-tc.tapimg.com/market/images/fac0316dafe59618d50fa8186cf37fb6.png/_tap_appicon.jpg"
+    ],
+    "silver-palace": [
+      "https://www.taptap.cn/app/754910",
+      "https://img-tc.tapimg.com/market/images/43e9d957644ca94e74896814c6081df4.jpg/_tap_appicon.jpg"
+    ]
+  },
+  "pending": [
+    "白银之城短途旅行指南的起止时分、开幕签到和版本截止时刻、头脑风暴第二期以后的稳定规则。见仓库排期 1.0-travel-guide-20261223。",
+    "未核实能否补做或分阶段开放的活动不做猜测。"
+  ]
+}

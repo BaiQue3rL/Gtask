@@ -6,7 +6,7 @@ The current workflow is defined in `docs/catalog-maintenance.md`. This guide add
 
 Maps contain official names, stable identities, and hierarchy only. Personal interfaces may update progress on uniquely matched public rows; they cannot create or rename nodes, change parents, or override the catalog. Region groups display completed/open-catalog child counts, not an averaged exploration percentage. Personal region percentages remain separate reference data; they never override the group's child-based completion or filtering. Missing progress blocks completion, and newly published open children reopen the group without resetting previous child progress.
 
-New map additions, corrections, and retirements go through verified deltas compiled into `updates/catalog.json`. The application embeds that exact publication, and remote updates consume it too. Do not edit a player's SQLite database or duplicate every change in TypeScript.
+New map additions, corrections, and retirements go through verified deltas compiled into `updates/v4/catalog.json`. The application embeds that exact publication, and remote updates consume it too. Do not edit a player's SQLite database or duplicate every change in TypeScript.
 
 `src/main/sync/map-catalog.ts` is the frozen initial inventory and compatibility seed. `stableKey()` and its historical aliases explain existing identities, but a new publication supplies explicit remoteKey values. Preserve each published remoteKey on a rename or parent correction; no new hash or alias is needed merely to rename a published JSON row. Do not rewrite the legacy seed verification timestamp to claim a new complete audit.
 
@@ -18,6 +18,7 @@ New map additions, corrections, and retirements go through verified deltas compi
 | 崩坏：星穹铁道 | star-rail |
 | 绝区零 | zenless |
 | 鸣潮 | wuthering-waves |
+| 白银之城 | silver-palace |
 
 There are exactly two levels:
 
@@ -35,7 +36,7 @@ Examples: 璃月 → 沉玉谷/层岩巨渊·地下矿区; 匹诺康尼 → 黄�
 1. Read the current public inventory with `pnpm catalog:check --inventory` after building. Existing MCP jobs also provide matchCandidates and sanitized observations. Inspect the full requested game's map scope, not only names already present.
 2. Prefer official localized map navigation, community map/battle-record structure, version pages, or user-provided images of official interfaces. Cross-check incomplete sources; a search snippet alone cannot establish a parent relationship. Keep official Simplified Chinese names for the Chinese catalog.
 3. Prepare only actual additions, corrections, or explicit retirements. Preserve stable keys and verify each parent dependency; include a newly added parent with its children in the same batch. No progress, completion, account IDs, credentials, placeholders, or inferred third level.
-4. Compile the delta against `updates/catalog.json`, review the resulting diff, and preserve all prior retirement decisions. Missing rows in a delta do not mean deletion. Record the affected game's full-scope verification time and sources in the maintenance report; publication time describes the actual changed facts.
+4. Compile the delta against `updates/v4/catalog.json`, review the resulting diff, and preserve all prior retirement decisions. Missing rows in a delta do not mean deletion. Record the affected game's full-scope verification time and sources in the maintenance report; publication time describes the actual changed facts.
 5. Validate using the real consumer. The same batch must remain legal on top of the existing catalog; an orphan, duplicate identity, or retired parent must fail without partial writes.
 
 A public subregion row has `remoteKey`, `category: exploration`, `mapNodeKind: subregion`, `title`, `parentRemoteKey`, and `sourceUrl`; parentTitle is optional display metadata. A region uses mapNodeKind: region and has no parentRemoteKey. Keep deliberate display order where an explicit order exists; never change an identity just to move or rename a row.

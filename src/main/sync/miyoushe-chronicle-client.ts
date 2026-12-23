@@ -5,12 +5,12 @@ import {
   SyncVerificationRequiredError,
   throwIfSyncCancelled
 } from './types'
-import type { SyncProgressReporter } from './types'
+import type { PersonalRole, SyncProgressReporter } from './types'
 import { ZenlessPersonalAdapter, type ZenlessBattleChronicleClient } from './zenless-personal-adapter'
 import { GenshinPersonalAdapter, type GenshinBattleChronicleClient } from './genshin-personal-adapter'
 import { StarRailPersonalAdapter, type StarRailBattleChronicleClient } from './star-rail-personal-adapter'
 
-const ACCOUNT_ROLES_URL = 'https://api-takumi.mihoyo.com/binding/api/getUserGameRolesByCookie'
+export const ACCOUNT_ROLES_URL = 'https://api-takumi.mihoyo.com/binding/api/getUserGameRolesByCookie'
 const ZENLESS_RECORD_BASE = 'https://api-takumi-record.mihoyo.com/event/game_record_zzz/api/zzz'
 const GENSHIN_RECORD_BASE = 'https://api-takumi-record.mihoyo.com/game_record/app/genshin/api'
 const STAR_RAIL_RECORD_BASE = 'https://api-takumi-record.mihoyo.com/game_record/app/hkrpg/api'
@@ -76,7 +76,8 @@ export type MiyousheGeetestSolver = (
 ) => Promise<MiyousheGeetestResult | null>
 
 class MiyousheChronicleClient {
-  private readonly accounts = new Map<string, { uid: string; region: string }>()
+  private readonly accounts = new Map<string, Promise<{ uid: string; region: string }>>()
+  personalRole?: PersonalRole
   private verificationAttempted = false
   private readonly deviceId: string | null
   private deviceFp: string | null = null
@@ -117,6 +118,14 @@ class MiyousheChronicleClient {
     return normalizeDeadlyAssault(data)
   }
 
+  async getLabyrinthCommissions(): Promise<unknown> {
+    const account = await this.getAccount('nap_cn', '绝区零')
+    return await this.request(`${ZENLESS_RECORD_BASE}/zenkov_abstract_info`, {
+      uid: account.uid,
+      region: account.region
+    })
+  }
+
   async getZenlessEventCalendar(): Promise<unknown> {
     const account = await this.getAccount('nap_cn', '绝区零')
     return await this.request(`${ZENLESS_RECORD_BASE}/activity_calendar`, {
@@ -136,16 +145,30 @@ class MiyousheChronicleClient {
   protected async getAccount(gameBiz: string, gameLabel: string): Promise<{ uid: string; region: string }> {
     const cached = this.accounts.get(gameBiz)
     if (cached) return cached
+    const request = this.readAccount(gameBiz, gameLabel)
+    this.accounts.set(gameBiz, request)
+    try {
+      return await request
+    } catch (error) {
+      this.accounts.delete(gameBiz)
+      throw error
+    }
+  }
+
+  private async readAccount(gameBiz: string, gameLabel: string) {
     const data = await this.request(ACCOUNT_ROLES_URL, {})
     const record = asRecord(data)
     const accounts = Array.isArray(record.list) ? record.list.filter(isRecord) as MiyousheGameAccount[] : []
-    const account = accounts.find((candidate) => candidate.game_biz === gameBiz)
+    const roles = accounts.filter((candidate) => candidate.game_biz === gameBiz)
+    const account = roles[0]
     const uid = toNonEmptyString(account?.game_uid)
     const region = toNonEmptyString(account?.region)
     if (!uid || !region) throw new SyncVerificationRequiredError(`米游社账号未绑定${gameLabel}国服角色`)
-    const result = { uid, region }
-    this.accounts.set(gameBiz, result)
-    return result
+    this.personalRole = {
+      digest: createHash('sha256').update(JSON.stringify([gameBiz, region, uid])).digest('hex'),
+      onlyRole: roles.length === 1
+    }
+    return { uid, region }
   }
 
   protected async request(
@@ -505,6 +528,14 @@ export class MiyousheStarRailClient extends MiyousheChronicleClient implements S
     return await this.getChallenge('challenge_boss', { need_all: 'true' })
   }
 
+  async getWeeklyPoints(): Promise<unknown> {
+    const account = await this.getAccount('hkrpg_cn', '崩坏：星穹铁道')
+    return await this.request(`${STAR_RAIL_RECORD_BASE}/note`, {
+      role_id: account.uid,
+      server: account.region
+    })
+  }
+
   async getAnomalyArbitration(): Promise<unknown> {
     // 新接口返回最近三期，解析器会优先选择当前状态记录。
     return await this.getChallenge('challenge_peak', { schedule_type: '3' })
@@ -582,7 +613,7 @@ export function createMiyousheStarRailPersonalAdapter(
   )
 }
 
-function generateCnDynamicSecret(
+export function generateCnDynamicSecret(
   query: Record<string, string>,
   body?: Record<string, string>
 ): string {
@@ -618,13 +649,13 @@ function createBbsVerificationHeaders(
   }
 }
 
-function generateBbsDynamicSecret(): string {
+export function generateBbsDynamicSecret(salt = BBS_DS_SALT): string {
   const timestamp = Math.floor(Date.now() / 1000)
   const alphabet = 'abcdefghijklmnopqrstuvwxyz0123456789'
   let random = ''
   for (let index = 0; index < 6; index += 1) random += alphabet[randomInt(0, alphabet.length)]
   const hash = createHash('md5')
-    .update(`salt=${BBS_DS_SALT}&t=${timestamp}&r=${random}`)
+    .update(`salt=${salt}&t=${timestamp}&r=${random}`)
     .digest('hex')
   return `${timestamp},${random},${hash}`
 }

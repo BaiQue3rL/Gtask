@@ -64,6 +64,19 @@ export class KuroCommunityClient {
     return await this.requestRoleData('/aki/roleBox/akiBox/newTowerDetail')
   }
 
+  async getWeeklyJourney(): Promise<unknown> {
+    await this.prepare()
+    // Request the selected role explicitly. The widget otherwise defaults to the community's primary role.
+    const data = await this.request('/gamer/widget/game3/refresh', {
+      ...this.roleBody(), type: '2', sizeType: '1'
+    }, { includeToken: true, includeDid: true })
+    if (!data || typeof data !== 'object' || Array.isArray(data)) return undefined
+    const widget = data as Record<string, unknown>
+    if (String(widget.roleId) !== this.credential.roleId || widget.serverId !== this.credential.serverId ||
+      (widget.gameId != null && String(widget.gameId) !== '3')) return undefined
+    return { weeklyFrameData: widget.weeklyFrameData, serverTime: widget.serverTime }
+  }
+
   private async prepare(): Promise<void> {
     this.preparation ??= (async () => {
       if (!this.bat) await this.refreshBat()
@@ -273,6 +286,7 @@ function requestLabel(path: string): string {
   if (path.endsWith('/towerDataDetail')) return '逆境深塔战绩'
   if (path.endsWith('/slashDetail')) return '冥歌海墟战绩'
   if (path.endsWith('/newTowerDetail')) return '终焉矩阵战绩'
+  if (path.endsWith('/game3/refresh')) return '周度游历进度'
   return '库街区请求'
 }
 

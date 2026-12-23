@@ -34,8 +34,8 @@ try {
   })
   if (snapshot.isError) throw new Error('打包 MCP 读取清单失败')
   const snapshots = snapshot.structuredContent?.snapshots
-  if (!Array.isArray(snapshots) || snapshots.length !== 4) {
-    throw new Error('打包 MCP 未返回四款游戏')
+  if (!Array.isArray(snapshots) || snapshots.length !== 5 || !snapshots.some(entry => entry.game?.id === 'silver-palace')) {
+    throw new Error('打包 MCP 未返回完整游戏清单')
   }
   process.stdout.write(`${JSON.stringify({
     toolCount: tools.tools.length,

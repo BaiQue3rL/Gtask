@@ -1,4 +1,5 @@
 import type {
+  ActivityAvailability,
   ChecklistCategory,
   CredentialProvider,
   GameId,
@@ -27,6 +28,8 @@ export interface NormalizedSyncItem {
   startsAt?: string | null
   endsAt?: string | null
   deadlineReview?: DeadlineReview
+  availability?: ActivityAvailability
+  weeklyRewards?: true
   resetRule?: string | null
   periodKey?: string | null
   scheduleKind?: ScheduleKind | null
@@ -34,6 +37,8 @@ export interface NormalizedSyncItem {
   timeZone?: string | null
   modeKey?: string | null
   recurrenceRule?: string | null
+  /** Personal observation only. Never publish this instant as a schedule boundary. */
+  cycleObservedAt?: string
   /** Stable identity supplied by an authenticated official endpoint. */
   sourceIdentity?: {
     provider: 'miyoushe' | 'kuro-community' | string
@@ -143,6 +148,8 @@ export interface SyncAdapterOutput {
    * It must never contain a raw UID, role id, Cookie or token.
    */
   accountScope?: string
+  /** Previous account-only digest, supplied only for a unique role during upgrade. */
+  previousAccountScope?: string
   message: string
 }
 
@@ -156,7 +163,13 @@ export interface SyncAdapterProgress {
 
 export type SyncProgressReporter = (progress: SyncAdapterProgress) => void
 
+export interface PersonalRole {
+  digest: string
+  onlyRole: boolean
+}
+
 export interface SyncAdapter {
+  readonly personalRole?: PersonalRole
   sync: (
     gameId: GameId,
     target?: SyncTarget,

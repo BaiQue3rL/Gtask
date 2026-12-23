@@ -14,15 +14,19 @@ import { scheduleObservationsFromItems } from './schedule-observations'
 import { personalEventsFromCandidates, withPersonalIdentity } from './personal-snapshot'
 
 export interface StarRailBattleChronicleClient {
+  readonly personalRole?: SyncAdapter['personalRole']
   getMemoryOfChaos: () => Promise<unknown>
   getPureFiction: () => Promise<unknown>
   getApocalypticShadow: () => Promise<unknown>
   getAnomalyArbitration: () => Promise<unknown>
+  getWeeklyPoints: () => Promise<unknown>
   getEventCalendar: () => Promise<unknown>
 }
 
 export class StarRailPersonalAdapter implements SyncAdapter {
   constructor(private readonly client: StarRailBattleChronicleClient) {}
+
+  get personalRole() { return this.client.personalRole }
 
   async sync(
     gameId: GameId,
@@ -55,13 +59,14 @@ export class StarRailPersonalAdapter implements SyncAdapter {
         items: eventItems,
         scheduleObservations: scheduleObservationsFromItems(eventItems),
         snapshotCompleteness: 'complete',
-        adapterVersion: 'star-rail-personal-v2',
+        adapterVersion: 'star-rail-personal-v3',
         message: '星铁活动进度已读取'
       }
     }
     // 保持顺序请求，降低短时间并发触发米游社风控的概率。
     const outcomes: PersonalRequestOutcome[] = []
-    const total = target === 'cycles' ? 4 : 5
+    const weeklyRequestedAt = Date.now()
+    const total = target === 'cycles' ? 5 : 6
     let current = 0
     const request = async (message: string, operation: () => Promise<unknown>): Promise<unknown> => {
       current += 1
@@ -89,6 +94,9 @@ export class StarRailPersonalAdapter implements SyncAdapter {
     const anomalyArbitration = ['all', 'cycles'].includes(target)
       ? await request('正在读取异相仲裁战绩', () => this.client.getAnomalyArbitration())
       : undefined
+    const weeklyPoints = ['all', 'cycles'].includes(target)
+      ? await request('正在读取星铁周期积分', () => this.client.getWeeklyPoints())
+      : undefined
     const eventCalendar = target === 'all'
       ? await request('正在读取星铁活动进度', () => this.client.getEventCalendar())
       : undefined
@@ -98,14 +106,17 @@ export class StarRailPersonalAdapter implements SyncAdapter {
       memoryOfChaos,
       pureFiction,
       apocalypticShadow,
-      anomalyArbitration
+      anomalyArbitration,
+      weeklyPoints
     ].some((value) => value !== undefined)
     const cycleItems = hasCycleData
       ? parseStarRailPersonalData({
           memoryOfChaos,
           pureFiction,
           apocalypticShadow,
-          anomalyArbitration
+          anomalyArbitration,
+          weeklyPoints,
+          weeklyRequestedAt
         })
       : []
     const eventCandidates = eventCalendar === undefined
@@ -126,8 +137,8 @@ export class StarRailPersonalAdapter implements SyncAdapter {
       items,
       scheduleObservations: scheduleObservationsFromItems(items),
       snapshotCompleteness: outcomes.every((outcome) => outcome.succeeded) ? 'complete' : 'partial',
-      adapterVersion: 'star-rail-personal-v2',
-      message: '星铁四种周期战绩已同步' + suffix
+      adapterVersion: 'star-rail-personal-v3',
+      message: (target === 'cycles' ? '星铁周期挑战记录已同步' : '星铁周期挑战和活动进度已读取') + suffix
     }
   }
 }

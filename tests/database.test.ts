@@ -384,7 +384,8 @@ describe('AppDatabase', () => {
       'genshin',
       'star-rail',
       'zenless',
-      'wuthering-waves'
+      'wuthering-waves',
+      'silver-palace'
     ])
 
     for (const game of database.listGames()) {
@@ -407,11 +408,12 @@ describe('AppDatabase', () => {
         { gameId: 'genshin', endsAt: '2026-08-20T00:00:00.000Z' },
         { gameId: 'star-rail', endsAt: null },
         { gameId: 'zenless', endsAt: null },
-        { gameId: 'wuthering-waves', endsAt: null }
+        { gameId: 'wuthering-waves', endsAt: null },
+        { gameId: 'silver-palace', endsAt: null }
       ])
   })
 
-  it.each(SUPPORTED_GAME_IDS)(
+  it.each(SUPPORTED_GAME_IDS.filter(id => id !== 'silver-palace'))(
     '官方窗口过期后按 %s 的独立常规周期续出 42 天低置信度窗口',
     (gameId) => {
       database = new AppDatabase(':memory:', { seedBundledBaselines: false })

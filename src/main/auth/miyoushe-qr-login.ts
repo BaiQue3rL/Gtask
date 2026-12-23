@@ -16,6 +16,7 @@ const REQUIRED_COOKIE_NAMES = [
 ] as const
 
 interface PendingQrLogin {
+  controller: AbortController
   ticket: string
   qrCodeDataUrl: string
   expiresAt: number
@@ -60,7 +61,8 @@ export class MiyousheQrLoginService {
       width: 280,
       color: { dark: '#07152d', light: '#ffffffff' }
     })
-    this.sessions.set(sessionId, { ticket, qrCodeDataUrl, expiresAt })
+    if (this.disposed) throw new Error('米游社登录服务已关闭')
+    this.sessions.set(sessionId, { ticket, qrCodeDataUrl, expiresAt, controller: new AbortController() })
     this.pruneExpired()
     return this.toState(sessionId, 'waiting_scan', '请使用米游社 App 扫描二维码', qrCodeDataUrl, expiresAt)
   }
@@ -77,7 +79,12 @@ export class MiyousheQrLoginService {
       }
     }
 
-    const response = await this.request(CHECK_QR_URL, { ticket: session.ticket })
+    const response = await this.request(CHECK_QR_URL, { ticket: session.ticket }, session.controller.signal)
+    if (this.disposed || this.sessions.get(sessionId) !== session) throw new Error('登录已取消，请重新获取二维码')
+    if (session.expiresAt <= this.now()) {
+      this.cancel(sessionId)
+      return { state: this.toState(sessionId, 'expired', '二维码已过期，请重新获取', null, session.expiresAt), credential: null }
+    }
     const status = readNonEmptyString(response.body.data?.status, '米游社未返回扫码状态')
     if (status === 'Created') {
       return {
@@ -108,6 +115,7 @@ export class MiyousheQrLoginService {
   }
 
   cancel(sessionId: string): boolean {
+    this.sessions.get(sessionId)?.controller.abort()
     return this.sessions.delete(sessionId)
   }
 
@@ -118,7 +126,7 @@ export class MiyousheQrLoginService {
     this.requestControllers.clear()
   }
 
-  private async request(url: string, body?: Record<string, string>): Promise<{ response: Response; body: JsonEnvelope }> {
+  private async request(url: string, body?: Record<string, string>, signal?: AbortSignal): Promise<{ response: Response; body: JsonEnvelope }> {
     const controller = new AbortController()
     this.requestControllers.add(controller)
     const timeout = setTimeout(() => controller.abort(), 15_000)
@@ -126,7 +134,7 @@ export class MiyousheQrLoginService {
       const response = await this.fetcher(url, {
         method: 'POST',
         redirect: 'error',
-        signal: controller.signal,
+        signal: signal ? AbortSignal.any([signal, controller.signal]) : controller.signal,
         headers: {
           'content-type': 'application/json',
           'x-rpc-app_id': 'bll8iq97cem8',
@@ -144,6 +152,7 @@ export class MiyousheQrLoginService {
       if (!parsed.data) throw new Error('米游社登录服务未返回有效数据')
       return { response, body: parsed }
     } catch (error) {
+      if (signal?.aborted) throw new Error('登录已取消，请重新获取二维码')
       if (error instanceof Error && error.name === 'AbortError') throw new Error('米游社登录请求超时，请稍后重试')
       throw error
     } finally {
@@ -165,7 +174,7 @@ export class MiyousheQrLoginService {
   private pruneExpired(): void {
     const now = this.now()
     for (const [sessionId, session] of this.sessions) {
-      if (session.expiresAt <= now) this.sessions.delete(sessionId)
+      if (session.expiresAt <= now) this.cancel(sessionId)
     }
   }
 }

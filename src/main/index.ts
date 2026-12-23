@@ -1,6 +1,6 @@
 import { SingleFlight } from './single-flight'
 import { persistUpdateCache } from './update-cache'
-import bundledCatalogPublication from '../../updates/catalog.json'
+import bundledCatalogPublication from '../../updates/v4/catalog.json'
 import { appendFileSync, cpSync, mkdirSync } from 'node:fs'
 import { arch, cpus, release, totalmem } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -21,6 +21,8 @@ import {
   restoreBackup
 } from './backup'
 import { CredentialVault, removeRetiredDeepSeekCredential } from './credential-vault'
+import { CheckInService, readCheckInSettings, writeCheckInSettings } from './check-in/service'
+import { CHECK_IN_SWITCH, executeCheckInSwitch } from './check-in/command'
 import {
   CODEX_PLUGIN_REQUIRED_MESSAGE,
   detectCodexPlugin,
@@ -74,14 +76,11 @@ import {
 } from './remote-catalog-update'
 import {
   MANUAL_REMOTE_CATALOG_COOLDOWN_MS,
-  automaticRemoteCheckDelay,
+  automaticSoftwareCheckDelay,
   remoteCheckCooldownRemaining
 } from './remote-check-cooldown'
+import { RemoteCatalogScheduler } from './remote-catalog-scheduler'
 import { migrateLegacyAppDataPaths } from './data-paths'
-import {
-  getBundledMapCatalog,
-  getBundledMapCatalogVerifiedAt
-} from './sync/map-catalog'
 import {
   getPersonalSyncTargets,
   supportsPersonalSyncTarget
@@ -89,7 +88,6 @@ import {
 import {
   SUPPORTED_GAME_IDS,
   type AiScheduleJob,
-  type GameId,
   type RenderingMode,
   type RenderingModeState,
   type RemoteCatalogCheckResult,
@@ -168,7 +166,6 @@ let periodTimer: ReturnType<typeof setInterval> | null = null
 let externalChangeTimer: ReturnType<typeof setInterval> | null = null
 let aiJobProgressTimer: ReturnType<typeof setInterval> | null = null
 let softwareUpdateTimer: ReturnType<typeof setTimeout> | null = null
-let remoteCatalogUpdateTimer: ReturnType<typeof setTimeout> | null = null
 const aiJobProgressSignatures = new Map<string, string>()
 let codexScheduleWorkerPool: CodexScheduleWorkerPool | null = null
 let credentialVault: CredentialVault | null = null
@@ -205,13 +202,7 @@ process.on('unhandledRejection', (reason) => {
 function maintainChecklistTimeState(): void {
   if (!appDatabase || isShuttingDown) return
   try {
-    // Recurring entries must advance first. Any system time-limited rows left
-    // behind are expired one-off entries and are permanently removed.
-    const changes =
-      appDatabase.rolloverDueCycleItems() +
-      appDatabase.rolloverExpiredVersionWindows() +
-      appDatabase.pruneExpiredSystemItems() +
-      appDatabase.markStaleSyncStates()
+    const changes = appDatabase.maintainChecklistTimeState()
     if (changes > 0 && mainWindow && !mainWindow.isDestroyed()) {
       mainWindow.webContents.send('checklist:changed')
     }
@@ -242,11 +233,12 @@ function shutdownApplicationRuntime(): void {
   aiJobProgressTimer = null
   if (softwareUpdateTimer) clearTimeout(softwareUpdateTimer)
   softwareUpdateTimer = null
-  if (remoteCatalogUpdateTimer) clearTimeout(remoteCatalogUpdateTimer)
-  remoteCatalogUpdateTimer = null
+  remoteCatalogScheduler.setEnabled(false)
   if (app.isReady()) {
     powerMonitor.removeListener('resume', maintainChecklistTimeState)
     powerMonitor.removeListener('unlock-screen', maintainChecklistTimeState)
+    powerMonitor.removeListener('resume', rescheduleRemoteCatalog)
+    powerMonitor.removeListener('unlock-screen', rescheduleRemoteCatalog)
   }
   aiJobProgressSignatures.clear()
 
@@ -339,23 +331,23 @@ function cacheRemoteCatalogState(state: RemoteCatalogUpdateState): RemoteCatalog
 }
 
 const remoteCatalogFlight = new SingleFlight<RemoteCatalogCheckResult>()
-async function checkForRemoteCatalogUpdate(automatic: boolean): Promise<RemoteCatalogCheckResult> {
-  const result = await remoteCatalogFlight.run(() => performRemoteCatalogUpdate(automatic))
-  if (!automatic && result.outcome !== 'cooldown' &&
-    (!remoteCatalogUpdateState.lastSuccessfulManualCheckAt ||
-      Date.parse(remoteCatalogUpdateState.lastSuccessfulManualCheckAt) < Date.parse(result.checkedAt))) {
-    remoteCatalogUpdateState = cacheRemoteCatalogState({ ...remoteCatalogUpdateState,
-      lastSuccessfulManualCheckAt: new Date().toISOString() })
-    return { ...result, manualRetryAt: getRemoteCatalogUpdateStatus().manualRetryAt }
-  }
-  return result
+const remoteCatalogScheduler = new RemoteCatalogScheduler(
+  () => remoteCatalogUpdateState,
+  () => checkForRemoteCatalogUpdate(true),
+  (timing) => {
+    remoteCatalogUpdateState = cacheRemoteCatalogState({ ...remoteCatalogUpdateState, ...timing })
+  },
+  (error) => reportBackgroundError('后台更新公共清单', error)
+)
+
+function rescheduleRemoteCatalog(): void {
+  remoteCatalogScheduler.schedule()
 }
 
-async function performRemoteCatalogUpdate(automatic: boolean): Promise<RemoteCatalogCheckResult> {
-  if (!remoteCatalogUpdateService || !appDatabase) throw new Error('公共清单更新服务尚未初始化')
-  const reference = new Date()
-  getRemoteCatalogUpdateStatus(reference)
+async function checkForRemoteCatalogUpdate(automatic: boolean): Promise<RemoteCatalogCheckResult> {
+  // A throttled button click must not consume a scheduled background check.
   if (!automatic) {
+    const reference = new Date()
     const status = getRemoteCatalogUpdateStatus(reference)
     if (status.manualRetryAt) {
       return {
@@ -372,20 +364,23 @@ async function performRemoteCatalogUpdate(automatic: boolean): Promise<RemoteCat
       }
     }
   }
-  if (automatic) {
+  const result = await remoteCatalogFlight.run(performRemoteCatalogUpdate)
+  if (!automatic) {
     remoteCatalogUpdateState = cacheRemoteCatalogState({
       ...remoteCatalogUpdateState,
-      lastAutomaticCheckAt: reference.toISOString()
+      lastSuccessfulManualCheckAt: new Date().toISOString()
     })
+    return { ...result, manualRetryAt: getRemoteCatalogUpdateStatus().manualRetryAt }
   }
+  return result
+}
+
+async function performRemoteCatalogUpdate(): Promise<RemoteCatalogCheckResult> {
+  if (!remoteCatalogUpdateService || !appDatabase || isShuttingDown) throw new Error('公共清单更新服务尚未初始化')
+  const reference = new Date()
+  getRemoteCatalogUpdateStatus(reference)
   const update = await remoteCatalogUpdateService.check(remoteCatalogUpdateState, reference)
   if (!update) {
-    if (!automatic) {
-      remoteCatalogUpdateState = cacheRemoteCatalogState({
-        ...remoteCatalogUpdateState,
-        lastSuccessfulManualCheckAt: reference.toISOString()
-      })
-    }
     return {
       outcome: 'up_to_date',
       revision: remoteCatalogUpdateState.revision,
@@ -401,14 +396,11 @@ async function performRemoteCatalogUpdate(automatic: boolean): Promise<RemoteCat
   }
   if (!appDatabase || isShuttingDown) throw new Error('应用正在退出')
   const merge = appDatabase.applyRemoteCatalogFeed(update.feed)
-  remoteCatalogUpdateState = cacheRemoteCatalogState({
+  remoteCatalogUpdateState = {
+    ...remoteCatalogUpdateState,
     ...appDatabase.getRemoteCatalogReceipt()!,
-    providerId: update.providerId,
-    lastAutomaticCheckAt: remoteCatalogUpdateState.lastAutomaticCheckAt,
-    lastSuccessfulManualCheckAt: automatic
-      ? remoteCatalogUpdateState.lastSuccessfulManualCheckAt
-      : reference.toISOString()
-  })
+    providerId: update.providerId
+  }
   applicationLogger?.info('remote_catalog_updated', {
     revision: remoteCatalogUpdateState.revision,
     publishedAt: update.feed.publishedAt,
@@ -469,7 +461,7 @@ async function checkForSoftwareUpdate(automatic: boolean): Promise<SoftwareUpdat
 
 function scheduleStartupUpdateCheck(): void {
   if (!softwareUpdateSettings.autoCheckEnabled || softwareUpdateTimer) return
-  const delay = automaticRemoteCheckDelay(
+  const delay = automaticSoftwareCheckDelay(
     softwareUpdateSettings.lastAutomaticCheckAt,
     new Date(),
     2_000
@@ -479,23 +471,6 @@ function scheduleStartupUpdateCheck(): void {
     void checkForSoftwareUpdate(true).catch((error) => {
       // Automatic checks never interrupt startup or surface transient network errors.
       reportBackgroundError('后台检查更新', error)
-    })
-  }, delay)
-}
-
-function scheduleStartupRemoteCatalogUpdate(): void {
-  if (!softwareUpdateSettings.autoCheckEnabled || remoteCatalogUpdateTimer) return
-  const delay = automaticRemoteCheckDelay(
-    remoteCatalogUpdateState.lastAutomaticCheckAt,
-    new Date(),
-    750
-  )
-  remoteCatalogUpdateTimer = setTimeout(() => {
-    remoteCatalogUpdateTimer = null
-    void checkForRemoteCatalogUpdate(true).catch((error) => {
-      // The last valid persistent baseline remains active when every remote
-      // source fails or a payload cannot pass validation/transaction checks.
-      reportBackgroundError('后台更新公共清单', error)
     })
   }, delay)
 }
@@ -516,6 +491,7 @@ function codexMcpLauncherOptions() {
   return {
     integrationDirectory,
     executablePath,
+    checkInAppPath: app.isPackaged ? process.execPath : undefined,
     mcpScriptPath: join(runtimeDirectory, 'local-mcp-server-cli.js'),
     databasePath: appDatabasePath ?? join(app.getPath('documents'), 'Gtask', 'data', 'gtask.sqlite'),
     commandShellPath: process.env.ComSpec ??
@@ -858,7 +834,7 @@ function createWindow(): void {
       }
     })
     scheduleStartupUpdateCheck()
-    scheduleStartupRemoteCatalogUpdate()
+    remoteCatalogScheduler.setEnabled(softwareUpdateSettings.autoCheckEnabled && !isShuttingDown)
   })
   mainWindow.webContents.on('render-process-gone', (_event, details) => {
     applicationLogger?.error('renderer_process_gone', details)
@@ -904,10 +880,8 @@ function registerIpcHandlers(): void {
     configureSoftwareUpdateService()
     if (softwareUpdateTimer) clearTimeout(softwareUpdateTimer)
     softwareUpdateTimer = null
-    if (remoteCatalogUpdateTimer) clearTimeout(remoteCatalogUpdateTimer)
-    remoteCatalogUpdateTimer = null
     scheduleStartupUpdateCheck()
-    scheduleStartupRemoteCatalogUpdate()
+    remoteCatalogScheduler.setEnabled(softwareUpdateSettings.autoCheckEnabled && !isShuttingDown)
     return softwareUpdateSettings
   })
   ipcMain.handle('software-update:check', () => checkForSoftwareUpdate(false))
@@ -959,11 +933,16 @@ function registerIpcHandlers(): void {
       ? await dialog.showMessageBox(mainWindow, confirmationOptions)
       : await dialog.showMessageBox(confirmationOptions)
     if (confirmation.response !== 1) return false
+    if (!appDatabase) throw new Error('已有恢复操作正在进行，请稍候')
+    const restoring = appDatabase
+    syncOrchestrator?.shutdown()
+    syncOrchestrator = null
+    appDatabase = null
     try {
-      await restoreBackup(appDatabase, appDatabasePath, appBackupDirectory, fileName)
+      await restoreBackup(restoring, appDatabasePath, appBackupDirectory, fileName)
     } catch (error) {
       try {
-        appDatabase.close()
+        restoring.close()
       } catch {
         // The restore helper may already have closed this handle.
       }
@@ -1061,7 +1040,7 @@ function registerIpcHandlers(): void {
   })
   ipcMain.handle('sync:get-target-states', (_event, gameId: unknown) => {
     if (!appDatabase) throw new Error('数据库尚未初始化')
-    return appDatabase.getSyncTargetStates(parseGameId(gameId))
+    return appDatabase.getSyncTargetStates(parseGameId(gameId), true)
   })
   ipcMain.handle('sync:get-personal-targets', (_event, gameId: unknown) =>
     getPersonalSyncTargets(parseGameId(gameId))
@@ -1095,6 +1074,13 @@ function registerIpcHandlers(): void {
       parsedRequestContext
     )
     return result
+  })
+  ipcMain.handle('check-in:settings', () => readCheckInSettings(app.getPath('userData')))
+  ipcMain.handle('check-in:update-settings', (_event, value: unknown) =>
+    writeCheckInSettings(app.getPath('userData'), value))
+  ipcMain.handle('check-in:run', () => {
+    if (!credentialVault) throw new Error('安全凭据存储尚未初始化')
+    return createCheckInService(credentialVault).run('check-in', 'manual')
   })
   ipcMain.handle('credentials:list-status', () => {
     if (!credentialVault) throw new Error('安全凭据存储尚未初始化')
@@ -1176,7 +1162,30 @@ function registerIpcHandlers(): void {
   })
 }
 
-if (!app.requestSingleInstanceLock()) {
+function openCredentialVault(): CredentialVault {
+  return new CredentialVault(join(app.getPath('userData'), 'credentials'), {
+    isAvailable: () => safeStorage.isEncryptionAvailable(),
+    protect: (plainText) => safeStorage.encryptString(plainText),
+    unprotect: (encrypted) => safeStorage.decryptString(encrypted)
+  })
+}
+
+function createCheckInService(vault: CredentialVault): CheckInService {
+  const checkInSession = session.fromPartition('game-check-in', { cache: false })
+  return new CheckInService(app.getPath('userData'), vault,
+    createElectronNetFetcher((url, init) => checkInSession.fetch(url, init)))
+}
+
+// A one-shot local call must not focus an existing window, open the checklist
+// database, start sync workers or run normal desktop startup tasks.
+const checkInSwitch = process.argv.find(arg => arg.startsWith(CHECK_IN_SWITCH))
+if (checkInSwitch) {
+  void app.whenReady().then(async () => {
+    const reply = await executeCheckInSwitch(checkInSwitch, (mode, gameId) =>
+      createCheckInService(openCredentialVault()).run(mode, 'local', gameId))
+    process.stdout.write(reply + '\n', () => app.exit(0))
+  }).catch(() => app.exit(1))
+} else if (!app.requestSingleInstanceLock()) {
   app.quit()
 } else {
   app.on('second-instance', () => {
@@ -1270,10 +1279,6 @@ if (!app.requestSingleInstanceLock()) {
           explorationState?.catalogCoverage === 'complete' &&
           explorationState.catalogSource === 'public_schedule'
         ) {
-          maintainBundledMapCatalog(appDatabase, gameId, new Date(), {
-            recordSuccess: false,
-            preserveActiveSourceState: true
-          })
           appDatabase.recoverInterruptedPublicCatalogMaintenance(gameId, 'exploration')
         }
       }
@@ -1287,11 +1292,7 @@ if (!app.requestSingleInstanceLock()) {
     }
     const credentialDirectory = join(app.getPath('userData'), 'credentials')
     removeRetiredDeepSeekCredential(credentialDirectory)
-    credentialVault = new CredentialVault(credentialDirectory, {
-      isAvailable: () => safeStorage.isEncryptionAvailable(),
-      protect: (plainText) => safeStorage.encryptString(plainText),
-      unprotect: (encrypted) => safeStorage.decryptString(encrypted)
-    })
+    credentialVault = openCredentialVault()
     const fetcher = createElectronNetFetcher(net.fetch)
     configureSoftwareUpdateService()
     miyousheQrLogin = new MiyousheQrLoginService(fetcher)
@@ -1323,6 +1324,8 @@ if (!app.requestSingleInstanceLock()) {
     createWindow()
     powerMonitor.on('resume', maintainChecklistTimeState)
     powerMonitor.on('unlock-screen', maintainChecklistTimeState)
+    powerMonitor.on('resume', rescheduleRemoteCatalog)
+    powerMonitor.on('unlock-screen', rescheduleRemoteCatalog)
     periodTimer = setInterval(maintainChecklistTimeState, 15_000)
     let lastDataVersion = appDatabase.getDataVersion()
     let lastChecklistRevision = appDatabase.getChecklistRevision()
@@ -1449,26 +1452,4 @@ function createAppSyncOrchestrator(database: AppDatabase): SyncOrchestrator {
       )
     }
   }, reportProgress)
-}
-
-function maintainBundledMapCatalog(
-  database: AppDatabase,
-  gameId: GameId,
-  reference = new Date(),
-  options: {
-    recordSuccess?: boolean
-    preserveActiveSourceState?: boolean
-  } = {}
-): { added: number; updated: number; preserved: number } {
-  const { recordSuccess = true, preserveActiveSourceState = false } = options
-  const merge = database.replacePublicCatalog(
-    gameId,
-    'exploration',
-    getBundledMapCatalog(gameId),
-    getBundledMapCatalogVerifiedAt(gameId),
-    { identityPolicy: 'remote-key-only', preserveActiveSourceState, bundled: true }
-  )
-  database.recordCatalogCoverage(gameId, 'exploration', 'public_schedule', 'complete')
-  if (recordSuccess) database.recordSyncTargetSuccess(gameId, 'exploration', reference)
-  return merge
 }

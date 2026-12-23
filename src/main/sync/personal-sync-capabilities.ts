@@ -4,7 +4,8 @@ const PERSONAL_SYNC_TARGETS: Record<GameId, readonly PersonalSyncTarget[]> = {
   genshin: ['events', 'cycles', 'exploration'],
   'star-rail': ['events', 'cycles'],
   zenless: ['events', 'cycles', 'exploration'],
-  'wuthering-waves': ['cycles', 'exploration']
+  'wuthering-waves': ['cycles', 'exploration'],
+  'silver-palace': []
 }
 
 export function getPersonalSyncTargets(gameId: GameId): PersonalSyncTarget[] {

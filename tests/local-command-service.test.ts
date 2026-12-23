@@ -15,7 +15,7 @@ describe('LocalCommandService', () => {
     const result = new LocalCommandService(database).execute({ command: 'describe_commands' })
     expect(result).toMatchObject({
       schemaVersion: 1,
-      supportedGameIds: ['genshin', 'star-rail', 'zenless', 'wuthering-waves'],
+      supportedGameIds: ['genshin', 'star-rail', 'zenless', 'wuthering-waves', 'silver-palace'],
       destructiveCommands: ['archive_item', 'archive_items', 'archive_completed_section'],
       maximumBatchSize: 100
     })
@@ -72,7 +72,7 @@ describe('LocalCommandService', () => {
     })
   })
 
-  it('一次读取四游戏快照并以事务执行批量写入', () => {
+  it('一次读取所有游戏快照并以事务执行批量写入', () => {
     database = new AppDatabase(':memory:', { seedBundledBaselines: false })
     const service = new LocalCommandService(database)
     const created = service.execute({
@@ -100,7 +100,8 @@ describe('LocalCommandService', () => {
       'genshin',
       'star-rail',
       'zenless',
-      'wuthering-waves'
+      'wuthering-waves',
+      'silver-palace'
     ])
   })
 

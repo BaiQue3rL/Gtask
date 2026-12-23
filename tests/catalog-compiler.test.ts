@@ -32,7 +32,7 @@ describe('public catalog compiler', () => {
   })
   it('exports only public inventory from a temporary consumer', () => {
     const inspection = validateCatalogPublication(base, { inventory: true })
-    expect(inspection.inventory).toHaveLength(4)
+    expect(inspection.inventory).toHaveLength(5)
     const serialized = JSON.stringify(inspection.inventory)
     for (const privateField of ['"completed":', '"progressPercent":', '"credential":', '"sourceIdentity":', '"manualCompletionLocked":']) {
       expect(serialized).not.toContain(privateField)

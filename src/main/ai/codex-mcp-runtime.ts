@@ -11,6 +11,7 @@ import { dirname, join } from 'node:path'
 export interface CodexMcpLauncherOptions {
   integrationDirectory: string
   executablePath: string
+  checkInAppPath?: string
   mcpScriptPath: string
   databasePath: string
   commandShellPath: string
@@ -76,6 +77,8 @@ export function refreshCodexMcpLauncher(options: CodexMcpLauncherOptions): strin
   const executablePath = checkedBatchValue(options.executablePath)
   const mcpScriptPath = checkedBatchValue(options.mcpScriptPath)
   const databasePath = checkedBatchValue(options.databasePath)
+  const checkInArgument = options.checkInAppPath
+    ? ` --check-in-app "${checkedBatchValue(options.checkInAppPath)}"` : ''
   writeFileSync(launcherPath, [
     '@echo off',
     'chcp 65001 >nul',
@@ -83,7 +86,7 @@ export function refreshCodexMcpLauncher(options: CodexMcpLauncherOptions): strin
     'set "ELECTRON_RUN_AS_NODE=1"',
     `if not exist "${executablePath}" exit /b 2`,
     `if not exist "${mcpScriptPath}" exit /b 3`,
-    `"${executablePath}" "${mcpScriptPath}" --database "${databasePath}"`,
+    `"${executablePath}" "${mcpScriptPath}" --database "${databasePath}"${checkInArgument}`,
     'exit /b %errorlevel%',
     ''
   ].join('\r\n'), 'utf8')

@@ -48,6 +48,9 @@ describe('危局强袭战从当前官方接口到本期完成状态', () => {
           ? { zone_id: fixtures.recorded.zone_id, start_time: fixtures.recorded.start_time,
             end_time: fixtures.recorded.end_time }
           : fixtures[state]
+      } else if (url.pathname.endsWith('/zenkov_abstract_info')) {
+        // Weekly participation cannot substitute for a Deadly Assault battle.
+        data = { abyss_duty: { cur_duty: 1, max_duty: 4 } }
       } else if (url.pathname.endsWith('/mem_detail')) {
         // This retired endpoint still returns success, but loses real records.
         data = fixtures.empty
@@ -68,9 +71,11 @@ describe('危局强袭战从当前官方接口到本期完成状态', () => {
     expect(requests).toEqual([
       '/binding/api/getUserGameRolesByCookie',
       '/event/game_record_zzz/api/zzz/hadal_info_v2',
-      '/event/game_record_zzz/api/zzz/hadal_mem_detail_v2'
+      '/event/game_record_zzz/api/zzz/hadal_mem_detail_v2',
+      '/event/game_record_zzz/api/zzz/zenkov_abstract_info'
     ])
     expect(result.status).toBe(state === 'request-failed' ? 'error' : 'success')
+    expect(database.listChecklistItems('zenless')).toHaveLength(1)
     const after = database.getChecklistItem(before.id)
     expect(after.completed).toBe(state !== 'empty')
     expect(after).toMatchObject({ id: before.id, title: before.title, source: 'public_schedule',
