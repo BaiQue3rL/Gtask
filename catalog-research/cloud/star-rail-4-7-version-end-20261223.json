@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 1,
+  "gameId": "star-rail",
+  "nodeKeys": [
+    "star-rail/4.7/version_end"
+  ],
+  "baseMainSha": "00becb8a2fa24ebd632b00fc9890655b5ef5ff88",
+  "checkedAt": "2026-12-23T10:01:13Z",
+  "scope": "国服4.8上半限时活动、公开地图、周期及版更边界",
+  "auditComplete": false,
+  "unresolvedDecisionCount": 1,
+  "catalogChanged": true,
+  "catalogRevision": "2026-12-23.star-rail-4.8-first-half",
+  "catalogSha256": "2ffbefec821dc0613772af34ac015e38fa30c93da432f819bb0a21ab3bb4d841",
+  "sources": [
+    "https://www.taptap.cn/moment/884460813300010049?group_id=311675",
+    "https://www.taptap.cn/moment/882669255609289666?group_id=311675",
+    "https://www.taptap.cn/moment/884132350106010229?group_id=311675",
+    "https://prtimes.jp/main/html/rd/p/000000481.000096124.html",
+    "https://wiki.biligame.com/sr/版本新增内容",
+    "https://www.taptap.cn/moment/884455331055275484?group_id=311675",
+    "https://www.taptap.cn/moment/884029763247669734?group_id=311675",
+    "https://www.taptap.cn/moment/884130336970114631?group_id=311675",
+    "https://img2-tc.tapimg.com/moment/etag/tc_1797497509713_48c51f6ffd70d5b5.jpg/_tap_ugc.jpg",
+    "https://img2-tc.tapimg.com/moment/etag/tc_1797497509713_ac8e1859a829a62b.jpg/_tap_ugc.jpg",
+    "https://img2-tc.tapimg.com/moment/etag/tc_1797497509713_60702a5a4e362fc4.jpg/_tap_ugc.jpg",
+    "https://img2-tc.tapimg.com/moment/etag/tc_1797497509713_6a0b99d1cde06229.jpg/_tap_ugc.jpg",
+    "https://img2-tc.tapimg.com/moment/etag/tc_1797497517272_737f57fcee07beb3.jpg/_tap_ugc.jpg",
+    "https://img2-tc.tapimg.com/moment/etag/tc_1797497517272_3b76ad0996dc944f.jpg/_tap_ugc.jpg",
+    "https://img2-tc.tapimg.com/moment/etag/tc_1797497517272_eef264a6f9c16385.jpg/_tap_ugc.jpg",
+    "https://www.taptap.cn/app/224267/topic?type=official",
+    "https://www.taptap.cn/app/224267/topic?page=2&type=official",
+    "https://www.taptap.cn/app/224267/topic?page=3&type=official",
+    "https://www.taptap.cn/app/224267/topic?page=4&type=official",
+    "https://www.taptap.cn/moment/884038192590751536?group_id=311675"
+  ],
+  "priorEvidence": [
+    "catalog-research/cloud/star-rail-4-7-second-half-notices-20261210.json",
+    "catalog-research/cloud/star-rail-4-7-maps-20261115.json"
+  ],
+  "pending": [
+    "位面分裂独立公告及上半后续活动公告覆盖留到1月4日补查，速览已给可靠起止，不阻挡收录。"
+  ],
+  "decisions": [
+    {
+      "key": "event:4.8:interwoven-melody",
+      "target": "events",
+      "status": "resolved",
+      "previousValue": null,
+      "adoptedValue": {
+        "remoteKey": "event:4.8:interwoven-melody",
+        "title": "交错的旋律",
+        "startsAt": "2026-12-23T11:00:00+08:00",
+        "endsAt": "2027-03-15T06:00:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/884460813300010049?group_id=311675",
+        "category": "limited_event",
+        "activityTags": [
+          "sign-in",
+          "material-reward"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai"
+      },
+      "timeBasis": "nominal_maintenance",
+      "sources": [
+        "https://www.taptap.cn/moment/884460813300010049?group_id=311675",
+        "https://www.taptap.cn/moment/882669255609289666?group_id=311675",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1797497509713_48c51f6ffd70d5b5.jpg/_tap_ugc.jpg"
+      ],
+      "reason": "国服正式公告确认已开，5.0结束前为官方相对截止；4.8结束2月1日06:00，5.0暂用42天常规周期至3月15日06:00；在5.0版更定向重核，不把预测冒充官方日期。"
+    },
+    {
+      "key": "event:4.8:gift-of-odyssey",
+      "target": "events",
+      "status": "resolved",
+      "previousValue": null,
+      "adoptedValue": {
+        "remoteKey": "event:4.8:gift-of-odyssey",
+        "title": "巡星之礼",
+        "startsAt": "2026-12-23T11:00:00+08:00",
+        "endsAt": "2027-01-31T03:59:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/884460813300010049?group_id=311675",
+        "category": "limited_event",
+        "activityTags": [
+          "sign-in"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai"
+      },
+      "timeBasis": "nominal_maintenance",
+      "sources": [
+        "https://www.taptap.cn/moment/884460813300010049?group_id=311675",
+        "https://www.taptap.cn/moment/882669255609289666?group_id=311675",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1797497509713_48c51f6ffd70d5b5.jpg/_tap_ugc.jpg"
+      ],
+      "reason": "国服更新与速览一致，累计7日登录获专票与随宠。"
+    },
+    {
+      "key": "event:4.8:en-na-park-symphony",
+      "target": "events",
+      "status": "resolved",
+      "previousValue": null,
+      "adoptedValue": {
+        "remoteKey": "event:4.8:en-na-park-symphony",
+        "title": "「嗯呢」乐园交响！",
+        "startsAt": "2026-12-23T11:00:00+08:00",
+        "endsAt": "2027-02-01T03:59:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/884460813300010049?group_id=311675",
+        "category": "limited_event",
+        "activityTags": [
+          "tower-defense",
+          "story"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai"
+      },
+      "timeBasis": "nominal_maintenance",
+      "sources": [
+        "https://www.taptap.cn/moment/884460813300010049?group_id=311675",
+        "https://www.taptap.cn/moment/882669255609289666?group_id=311675",
+        "https://www.taptap.cn/moment/884130336970114631?group_id=311675"
+      ],
+      "reason": "正式联动规则及速览明确独立限时玩法；塔防配合剧情，永久开拓续闻不另建记录。"
+    },
+    {
+      "key": "event:4.8:train-feast-party-beta",
+      "target": "events",
+      "status": "resolved",
+      "previousValue": null,
+      "adoptedValue": {
+        "remoteKey": "event:4.8:train-feast-party-beta",
+        "title": "列车贪吃派对（测试版）",
+        "startsAt": "2026-12-28T12:00:00+08:00",
+        "endsAt": "2027-02-01T05:59:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/884460813300010049?group_id=311675",
+        "category": "limited_event",
+        "activityTags": [
+          "card",
+          "web-event"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai"
+      },
+      "timeBasis": "official_exact_minute",
+      "sources": [
+        "https://www.taptap.cn/moment/884460813300010049?group_id=311675",
+        "https://www.taptap.cn/moment/882669255609289666?group_id=311675",
+        "https://www.taptap.cn/moment/884029763247669734?group_id=311675"
+      ],
+      "reason": "明确起止并属于上半；AI网页卡牌玩法独立限时测试，预约畅行券仅入场优先权益不重建。"
+    },
+    {
+      "key": "event:4.8:planar-fissure",
+      "target": "events",
+      "status": "resolved",
+      "previousValue": null,
+      "adoptedValue": {
+        "remoteKey": "event:4.8:planar-fissure",
+        "title": "位面分裂",
+        "startsAt": "2027-01-04T04:00:00+08:00",
+        "endsAt": "2027-01-18T03:59:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/882669255609289666?group_id=311675",
+        "category": "limited_event",
+        "activityTags": [
+          "double-drop"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai"
+      },
+      "timeBasis": "official_exact_minute",
+      "sources": [
+        "https://www.taptap.cn/moment/884460813300010049?group_id=311675",
+        "https://www.taptap.cn/moment/882669255609289666?group_id=311675",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1797497509713_6a0b99d1cde06229.jpg/_tap_ugc.jpg"
+      ],
+      "reason": "官方速览原图第8张(编号11)直接确认1月4日04:00至1月18日03:59；属于当前上半开始的跨期活动，独立规则在开放节点核对。"
+    },
+    {
+      "key": "map-catalog:star-rail:subregion:asc-center",
+      "target": "exploration",
+      "status": "resolved",
+      "previousValue": null,
+      "adoptedValue": {
+        "remoteKey": "map-catalog:star-rail:subregion:asc-center",
+        "title": "异容所",
+        "category": "exploration",
+        "mapNodeKind": "subregion",
+        "parentRemoteKey": "map-catalog:star-rail:region:astropolis",
+        "parentTitle": "千星城",
+        "sourceUrl": "https://www.taptap.cn/moment/884460813300010049?group_id=311675"
+      },
+      "timeBasis": "official_open",
+      "sources": [
+        "https://www.taptap.cn/moment/884460813300010049?group_id=311675",
+        "https://www.taptap.cn/moment/882669255609289666?group_id=311675",
+        "https://prtimes.jp/main/html/rd/p/000000481.000096124.html"
+      ],
+      "reason": "国服正式更新仅新增此场景，发行方12月11日稿明确千星城指针塔地下，BWiki版本表也列千星城；物理地下位置不创造第三级，沿用千星城父键。"
+    },
+    {
+      "key": "star-rail/4.8",
+      "target": "tasks",
+      "status": "resolved",
+      "previousValue": {
+        "periodKey": "predicted:star-rail:version:2026-09-27T22:00:00.000Z",
+        "startsAt": "2026-09-28T06:00:00+08:00",
+        "endsAt": "2026-11-11T06:00:00+08:00",
+        "timeZone": "Asia/Shanghai",
+        "sourceUrl": "https://hsr.hoyoverse.com/de-de/news/166468",
+        "confidence": 1
+      },
+      "adoptedValue": {
+        "periodKey": "predicted:star-rail:version:2026-12-22T22:00:00.000Z",
+        "startsAt": "2026-12-23T06:00:00+08:00",
+        "endsAt": "2027-02-01T06:00:00+08:00",
+        "timeZone": "Asia/Shanghai",
+        "sourceUrl": "https://www.taptap.cn/moment/884460813300010049?group_id=311675",
+        "confidence": 1
+      },
+      "timeBasis": "official_maintenance",
+      "sources": [
+        "https://www.taptap.cn/moment/884460813300010049?group_id=311675",
+        "https://www.taptap.cn/moment/884132350106010229?group_id=311675"
+      ],
+      "reason": "官方4.8版末2月1日06:00而常规42天应2月3日06:00，是40天例外。保持预测期标识及停服边界起点；活动开始是预计11:00开服。半场1月13日11:59来自返场跃迁公告。"
+    },
+    {
+      "key": "stable-recurring-challenges",
+      "target": "cycles",
+      "status": "resolved",
+      "sources": [
+        "https://www.taptap.cn/moment/884460813300010049?group_id=311675"
+      ],
+      "reason": "末日幻影12月28日04:00-2月8日03:59、虚构叙事1月11日04:00-2月22日03:59、混沌回忆1月25日04:00-3月8日03:59与各自42天公布锚点吻合；异相仲裁随版本更新受40天版本窗口驱动。常规换期不写周期行。"
+    },
+    {
+      "key": "later-half-and-exclusions",
+      "status": "excluded",
+      "sources": [
+        "https://www.taptap.cn/moment/884460813300010049?group_id=311675",
+        "https://www.taptap.cn/moment/882669255609289666?group_id=311675",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1797497509713_48c51f6ffd70d5b5.jpg/_tap_ugc.jpg",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1797497509713_ac8e1859a829a62b.jpg/_tap_ugc.jpg",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1797497509713_60702a5a4e362fc4.jpg/_tap_ugc.jpg",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1797497509713_6a0b99d1cde06229.jpg/_tap_ugc.jpg",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1797497517272_737f57fcee07beb3.jpg/_tap_ugc.jpg",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1797497517272_3b76ad0996dc944f.jpg/_tap_ugc.jpg",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1797497517272_eef264a6f9c16385.jpg/_tap_ugc.jpg"
+      ],
+      "reason": "收容，从骰开始1月13日12:00及整装待发1月20日20:30均归下半；商城时装、礼包、无名勋礼、跃迁、常驻货币战争、维护邮件、角色宣传及社区抽奖不为独立限时参与事项。旧4.7截至本日自然过期，不做手动退役。"
+    }
+  ],
+  "announcementReview": {
+    "checkedAt": "2026-12-23T10:01:13Z",
+    "games": [
+      {
+        "gameId": "star-rail",
+        "coverage": "partial",
+        "checkedSources": [
+          "https://www.taptap.cn/moment/884460813300010049?group_id=311675",
+          "https://www.taptap.cn/moment/882669255609289666?group_id=311675",
+          "https://www.taptap.cn/moment/884132350106010229?group_id=311675",
+          "https://prtimes.jp/main/html/rd/p/000000481.000096124.html",
+          "https://wiki.biligame.com/sr/版本新增内容",
+          "https://www.taptap.cn/moment/884455331055275484?group_id=311675",
+          "https://www.taptap.cn/moment/884029763247669734?group_id=311675",
+          "https://www.taptap.cn/moment/884130336970114631?group_id=311675",
+          "https://img2-tc.tapimg.com/moment/etag/tc_1797497509713_48c51f6ffd70d5b5.jpg/_tap_ugc.jpg",
+          "https://img2-tc.tapimg.com/moment/etag/tc_1797497509713_ac8e1859a829a62b.jpg/_tap_ugc.jpg",
+          "https://img2-tc.tapimg.com/moment/etag/tc_1797497509713_60702a5a4e362fc4.jpg/_tap_ugc.jpg",
+          "https://img2-tc.tapimg.com/moment/etag/tc_1797497509713_6a0b99d1cde06229.jpg/_tap_ugc.jpg",
+          "https://img2-tc.tapimg.com/moment/etag/tc_1797497517272_737f57fcee07beb3.jpg/_tap_ugc.jpg",
+          "https://img2-tc.tapimg.com/moment/etag/tc_1797497517272_3b76ad0996dc944f.jpg/_tap_ugc.jpg",
+          "https://img2-tc.tapimg.com/moment/etag/tc_1797497517272_eef264a6f9c16385.jpg/_tap_ugc.jpg",
+          "https://www.taptap.cn/app/224267/topic?type=official",
+          "https://www.taptap.cn/app/224267/topic?page=2&type=official",
+          "https://www.taptap.cn/app/224267/topic?page=3&type=official",
+          "https://www.taptap.cn/app/224267/topic?page=4&type=official",
+          "https://www.taptap.cn/moment/884038192590751536?group_id=311675"
+        ],
+        "evidencePath": "catalog-research/cloud/star-rail-4-7-version-end-20261223.json",
+        "pending": [
+          "位面分裂独立公告及上半后续活动公告覆盖留到1月4日补查，速览已给可靠起止，不阻挡收录。"
+        ],
+        "eventNotices": {
+          "since": "2026-11-11T03:00:00.000Z",
+          "sources": [
+            "https://www.taptap.cn/app/224267/topic?type=official",
+            "https://www.taptap.cn/app/224267/topic?page=2&type=official",
+            "https://www.taptap.cn/app/224267/topic?page=3&type=official",
+            "https://www.taptap.cn/app/224267/topic?page=4&type=official",
+            "https://www.taptap.cn/moment/884460813300010049?group_id=311675",
+            "https://www.taptap.cn/moment/882669255609289666?group_id=311675"
+          ],
+          "status": "follow_up",
+          "reason": "复用12月10日前完整审核，官方列表第4页回复覆盖至12月10日及以前；读取4.8更新说明以及速览第5至11张原图，1月4日独立双倍公告合理预计在上半发布。",
+          "nextReviewKey": "4.8-planar-fissure-notices-20270104"
+        }
+      }
+    ]
+  },
+  "delta": {
+    "schemaVersion": 3,
+    "revision": "2026-12-23.star-rail-4.8-first-half",
+    "publishedAt": "2026-12-23T10:01:13Z",
+    "games": [
+      {
+        "gameId": "star-rail",
+        "versionWindow": {
+          "periodKey": "predicted:star-rail:version:2026-12-22T22:00:00.000Z",
+          "startsAt": "2026-12-23T06:00:00+08:00",
+          "endsAt": "2027-02-01T06:00:00+08:00",
+          "timeZone": "Asia/Shanghai",
+          "sourceUrl": "https://www.taptap.cn/moment/884460813300010049?group_id=311675",
+          "confidence": 1
+        },
+        "upserts": [
+          {
+            "remoteKey": "event:4.8:interwoven-melody",
+            "title": "交错的旋律",
+            "startsAt": "2026-12-23T11:00:00+08:00",
+            "endsAt": "2027-03-15T06:00:00+08:00",
+            "sourceUrl": "https://www.taptap.cn/moment/884460813300010049?group_id=311675",
+            "category": "limited_event",
+            "activityTags": [
+              "sign-in",
+              "material-reward"
+            ],
+            "scheduleKind": "fixed_window",
+            "timeZone": "Asia/Shanghai"
+          },
+          {
+            "remoteKey": "event:4.8:gift-of-odyssey",
+            "title": "巡星之礼",
+            "startsAt": "2026-12-23T11:00:00+08:00",
+            "endsAt": "2027-01-31T03:59:00+08:00",
+            "sourceUrl": "https://www.taptap.cn/moment/884460813300010049?group_id=311675",
+            "category": "limited_event",
+            "activityTags": [
+              "sign-in"
+            ],
+            "scheduleKind": "fixed_window",
+            "timeZone": "Asia/Shanghai"
+          },
+          {
+            "remoteKey": "event:4.8:en-na-park-symphony",
+            "title": "「嗯呢」乐园交响！",
+            "startsAt": "2026-12-23T11:00:00+08:00",
+            "endsAt": "2027-02-01T03:59:00+08:00",
+            "sourceUrl": "https://www.taptap.cn/moment/884460813300010049?group_id=311675",
+            "category": "limited_event",
+            "activityTags": [
+              "tower-defense",
+              "story"
+            ],
+            "scheduleKind": "fixed_window",
+            "timeZone": "Asia/Shanghai"
+          },
+          {
+            "remoteKey": "event:4.8:train-feast-party-beta",
+            "title": "列车贪吃派对（测试版）",
+            "startsAt": "2026-12-28T12:00:00+08:00",
+            "endsAt": "2027-02-01T05:59:00+08:00",
+            "sourceUrl": "https://www.taptap.cn/moment/884460813300010049?group_id=311675",
+            "category": "limited_event",
+            "activityTags": [
+              "card",
+              "web-event"
+            ],
+            "scheduleKind": "fixed_window",
+            "timeZone": "Asia/Shanghai"
+          },
+          {
+            "remoteKey": "event:4.8:planar-fissure",
+            "title": "位面分裂",
+            "startsAt": "2027-01-04T04:00:00+08:00",
+            "endsAt": "2027-01-18T03:59:00+08:00",
+            "sourceUrl": "https://www.taptap.cn/moment/882669255609289666?group_id=311675",
+            "category": "limited_event",
+            "activityTags": [
+              "double-drop"
+            ],
+            "scheduleKind": "fixed_window",
+            "timeZone": "Asia/Shanghai"
+          },
+          {
+            "remoteKey": "map-catalog:star-rail:subregion:asc-center",
+            "title": "异容所",
+            "category": "exploration",
+            "mapNodeKind": "subregion",
+            "parentRemoteKey": "map-catalog:star-rail:region:astropolis",
+            "parentTitle": "千星城",
+            "sourceUrl": "https://www.taptap.cn/moment/884460813300010049?group_id=311675"
+          }
+        ],
+        "archives": []
+      }
+    ]
+  }
+}
