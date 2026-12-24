@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "gameId": "silver-palace",
+  "nodeKeys": [
+    "silver-palace/follow-up/1.0-travel-guide-20261223"
+  ],
+  "baseMainSha": "9e119638730f61222f12835fb4cc0122d1f5db09",
+  "checkedAt": "2026-12-24T10:03:11Z",
+  "scope": "白银之城1.0上半，12月14日至24日全官方公告、短途旅行指南、开幕签到、版本及挑战窗口。",
+  "auditComplete": false,
+  "unresolvedDecisionCount": 4,
+  "catalogChanged": false,
+  "catalogRevision": "2026-12-23.zenless-3.4-rhythm-event",
+  "catalogSha256": "a5eb97987d839be74642fc459974a39ca21ed8a79280f6497c1d9716204691c2",
+  "sources": [
+    "https://www.taptap.cn/app/754910/topic?type=official",
+    "https://www.taptap.cn/app/754910/topic?page=2&type=official",
+    "https://www.taptap.cn/moment/880767406656456062?group_id=955839",
+    "https://img2-tc.tapimg.com/moment/etag/tc_1797043067162_ea25ae36e5ab9152.png/_tap_ugc.jpg",
+    "https://www.taptap.cn/moment/881292019828261222?group_id=955839",
+    "https://www.taptap.cn/moment/880178663713145952",
+    "https://silverpalace.leyuansu.com/zh-cn/newsDetail?id=53",
+    "https://www.taptap.cn/moment/883348977867555734",
+    "https://www.taptap.cn/moment/880783906981285572",
+    "https://www.taptap.cn/moment/880458143438473735",
+    "https://silverpalace.life/zh-hans/events/",
+    "https://silverpalace.life/zh-hans/database/events/",
+    "https://silverpalace.life/zh-hans/database/rules/",
+    "https://sp.csxylic.com/abyss/",
+    "https://sp.csxylic.com/abyss/2000/",
+    "https://sp.csxylic.com/abyss/3000/",
+    "https://silverpalace.life/zh-hans/database/thought-experiment/"
+  ],
+  "priorEvidence": [
+    "catalog-research/weekly-availability-silver-palace-20261222.json"
+  ],
+  "pending": [
+    "短途旅行指南官方日历仅确认12月31日开放、1月17日与日常筹措交接；未开放且无可靠起止时分，12月31日核对活动开放、截止、7日重置锚点、3次足迹是否须不同日及继承/补做，不能推断每日不可补领或全开时间。",
+    "开幕签到7日累计已确认，现有1月25日06:00为有依据的暂定截止；独立活动规则未给出精确截止，开放日补查。",
+    "1月25日05:59维护前的邮件领取窗口强化06:00名义版本结束基准，非单独停服/开服公告；保留日精度业务节点，1月4日下半及1月25日实际版更时核实。",
+    "头脑风暴两期现有client-derived时段未改变；日历列下版本1月25日至2月8日一期，尚无正式稳定长期周期，1月25日版更核验。"
+  ],
+  "decisions": [
+    {
+      "key": "event:1.0:travel-guide",
+      "target": "events",
+      "status": "pending",
+      "sources": [
+        "https://www.taptap.cn/moment/880767406656456062?group_id=955839",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1797043067162_ea25ae36e5ab9152.png/_tap_ugc.jpg",
+        "https://silverpalace.life/zh-hans/database/events/",
+        "https://silverpalace.life/zh-hans/database/rules/"
+      ],
+      "reason": "短途旅行指南官方日历仅确认12月31日开放、1月17日与日常筹措交接；未开放且无可靠起止时分，12月31日核对活动开放、截止、7日重置锚点、3次足迹是否须不同日及继承/补做，不能推断每日不可补领或全开时间。 粉丝任务表提供登录1天、100足迹1/3次、240/720精力及每7天重置的线索；独立城中漫游04:00每日重置不等于活动每日损失。"
+    },
+    {
+      "key": "event:1.0:opening-sign-in",
+      "target": "events",
+      "status": "pending",
+      "sources": [
+        "https://www.taptap.cn/moment/881292019828261222?group_id=955839",
+        "https://www.taptap.cn/moment/880178663713145952",
+        "https://silverpalace.life/zh-hans/events/"
+      ],
+      "reason": "开幕签到7日累计已确认，现有1月25日06:00为有依据的暂定截止；独立活动规则未给出精确截止，开放日补查。 活动解锁城中大事，7日签到10审视弹；保持原稳定键与multi_day，不标daily。"
+    },
+    {
+      "key": "version:1.0",
+      "target": "version",
+      "status": "pending",
+      "sources": [
+        "https://www.taptap.cn/moment/880767406656456062?group_id=955839",
+        "https://silverpalace.leyuansu.com/zh-cn/newsDetail?id=53",
+        "https://www.taptap.cn/moment/883348977867555734"
+      ],
+      "reason": "1月25日05:59维护前的邮件领取窗口强化06:00名义版本结束基准，非单独停服/开服公告；保留日精度业务节点，1月4日下半及1月25日实际版更时核实。 特殊下版本24天不代表一般周期。"
+    },
+    {
+      "key": "endgame:brainstorm",
+      "target": "cycles",
+      "status": "pending",
+      "sources": [
+        "https://www.taptap.cn/moment/880767406656456062?group_id=955839",
+        "https://sp.csxylic.com/abyss/",
+        "https://sp.csxylic.com/abyss/2000/",
+        "https://sp.csxylic.com/abyss/3000/",
+        "https://silverpalace.life/zh-hans/database/thought-experiment/"
+      ],
+      "reason": "头脑风暴两期现有client-derived时段未改变；日历列下版本1月25日至2月8日一期，尚无正式稳定长期周期，1月25日版更核验。 首期12/14 04:00至1/11 03:59；第二期1/11 04:00至1/25 05:59，保留下一分钟排他边界。"
+    },
+    {
+      "key": "endgame:hilbert-hotel",
+      "target": "cycles",
+      "status": "resolved",
+      "sources": [
+        "https://silverpalace.life/zh-hans/database/rules/",
+        "https://sp.csxylic.com/hotel/rewards/"
+      ],
+      "reason": "按周功绩独立奖励线，一行/周规则保持；当前周有效参与即可勾选，不要求全功绩，非发布新一期。"
+    },
+    {
+      "key": "other-current-notices",
+      "target": "events",
+      "status": "excluded",
+      "sources": [
+        "https://www.taptap.cn/app/754910/topic?type=official",
+        "https://www.taptap.cn/app/754910/topic?page=2&type=official",
+        "https://www.taptap.cn/moment/880767406656456062?group_id=955839",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1797043067162_ea25ae36e5ab9152.png/_tap_ugc.jpg",
+        "https://www.taptap.cn/moment/881292019828261222?group_id=955839",
+        "https://www.taptap.cn/moment/880178663713145952",
+        "https://silverpalace.leyuansu.com/zh-cn/newsDetail?id=53",
+        "https://www.taptap.cn/moment/883348977867555734",
+        "https://www.taptap.cn/moment/880783906981285572",
+        "https://www.taptap.cn/moment/880458143438473735"
+      ],
+      "reason": "拾星入夜为限时付费/首次免费抽奖池；搭档首演为随卡池角色试用关卡，非独立活动；启幕珍赏为商店礼包；信笺/见面礼包是邮件领取而非独立活动；常驻十四日推演、成长叙事、街头探路指南、剧情长期任务、线下广场打卡、服装解锁、角色动态不纳入。未来日常筹措属下半；待下半核对。"
+    }
+  ],
+  "announcementReview": {
+    "checkedAt": "2026-12-24T10:03:11Z",
+    "games": [
+      {
+        "gameId": "silver-palace",
+        "coverage": "partial",
+        "checkedSources": [
+          "https://www.taptap.cn/app/754910/topic?type=official",
+          "https://www.taptap.cn/app/754910/topic?page=2&type=official",
+          "https://www.taptap.cn/moment/880767406656456062?group_id=955839",
+          "https://img2-tc.tapimg.com/moment/etag/tc_1797043067162_ea25ae36e5ab9152.png/_tap_ugc.jpg",
+          "https://www.taptap.cn/moment/881292019828261222?group_id=955839",
+          "https://www.taptap.cn/moment/880178663713145952",
+          "https://silverpalace.leyuansu.com/zh-cn/newsDetail?id=53",
+          "https://www.taptap.cn/moment/883348977867555734",
+          "https://www.taptap.cn/moment/880783906981285572",
+          "https://www.taptap.cn/moment/880458143438473735",
+          "https://silverpalace.life/zh-hans/events/",
+          "https://silverpalace.life/zh-hans/database/events/",
+          "https://silverpalace.life/zh-hans/database/rules/",
+          "https://sp.csxylic.com/abyss/",
+          "https://sp.csxylic.com/abyss/2000/",
+          "https://sp.csxylic.com/abyss/3000/",
+          "https://silverpalace.life/zh-hans/database/thought-experiment/"
+        ],
+        "evidencePath": "catalog-research/cloud/silver-palace-1-0-travel-guide-20261224.json",
+        "pending": [
+          "短途旅行指南官方日历仅确认12月31日开放、1月17日与日常筹措交接；未开放且无可靠起止时分，12月31日核对活动开放、截止、7日重置锚点、3次足迹是否须不同日及继承/补做，不能推断每日不可补领或全开时间。",
+          "开幕签到7日累计已确认，现有1月25日06:00为有依据的暂定截止；独立活动规则未给出精确截止，开放日补查。",
+          "1月25日05:59维护前的邮件领取窗口强化06:00名义版本结束基准，非单独停服/开服公告；保留日精度业务节点，1月4日下半及1月25日实际版更时核实。",
+          "头脑风暴两期现有client-derived时段未改变；日历列下版本1月25日至2月8日一期，尚无正式稳定长期周期，1月25日版更核验。"
+        ],
+        "eventNotices": {
+          "since": "2026-12-14T03:00:00.000Z",
+          "sources": [
+            "https://www.taptap.cn/app/754910/topic?type=official",
+            "https://www.taptap.cn/app/754910/topic?page=2&type=official",
+            "https://www.taptap.cn/moment/880767406656456062?group_id=955839",
+            "https://img2-tc.tapimg.com/moment/etag/tc_1797043067162_ea25ae36e5ab9152.png/_tap_ugc.jpg",
+            "https://www.taptap.cn/moment/881292019828261222?group_id=955839",
+            "https://www.taptap.cn/moment/880178663713145952",
+            "https://silverpalace.leyuansu.com/zh-cn/newsDetail?id=53",
+            "https://www.taptap.cn/moment/883348977867555734",
+            "https://www.taptap.cn/moment/880783906981285572",
+            "https://www.taptap.cn/moment/880458143438473735",
+            "https://silverpalace.life/zh-hans/events/",
+            "https://silverpalace.life/zh-hans/database/events/",
+            "https://silverpalace.life/zh-hans/database/rules/"
+          ],
+          "status": "follow_up",
+          "reason": "官方列表已向前复核至公测上线；当前没有已证新合格活动或日期更改，短途旅行指南有明确12/31开放日期、规则时分仍未证实，安排开放日定向补查。",
+          "nextReviewKey": "1.0-travel-guide-20261223"
+        }
+      }
+    ]
+  }
+}
