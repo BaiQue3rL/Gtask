@@ -633,14 +633,25 @@
         "event:1.0:opening-sign-in",
         "endgame:brainstorm"
       ],
-      "reviewAt": "2026-12-23T18:00:00+08:00",
-      "checkedAt": "2026-12-22T10:28:44.426Z",
-      "reason": "上半场短途旅行指南有日期但缺少可靠时分。复核活动公告、开幕签到和版本边界，确认头脑风暴第二期后的规则。",
+      "reviewAt": "2026-12-31T18:00:00+08:00",
+      "checkedAt": "2026-12-24T10:03:11Z",
+      "reason": "已复核12/14至12/24公告及现行资料；短途旅行指南官方日历为12/31起，1/17日常筹措交接，开放日核实确切窗口及参与/解锁规则，顺查开幕签到截止；下半与版更边界、头脑风暴后续规则保留当前业务节点核查。",
       "sources": [
-        "https://silverpalace.leyuansu.com/zh-cn/newsDetail?id=26",
+        "https://www.taptap.cn/app/754910/topic?type=official",
+        "https://www.taptap.cn/app/754910/topic?page=2&type=official",
         "https://www.taptap.cn/moment/880767406656456062?group_id=955839",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1797043067162_ea25ae36e5ab9152.png/_tap_ugc.jpg",
+        "https://www.taptap.cn/moment/881292019828261222?group_id=955839",
+        "https://www.taptap.cn/moment/880178663713145952",
+        "https://silverpalace.leyuansu.com/zh-cn/newsDetail?id=53",
+        "https://www.taptap.cn/moment/883348977867555734",
         "https://silverpalace.life/zh-hans/events/",
-        "https://sp.csxylic.com/abyss/3000/"
+        "https://silverpalace.life/zh-hans/database/events/",
+        "https://silverpalace.life/zh-hans/database/rules/",
+        "https://sp.csxylic.com/abyss/",
+        "https://sp.csxylic.com/abyss/2000/",
+        "https://sp.csxylic.com/abyss/3000/",
+        "https://silverpalace.life/zh-hans/database/thought-experiment/"
       ]
     }
   ]
