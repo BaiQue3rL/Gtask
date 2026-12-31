@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "gameId": "silver-palace",
+  "nodeKeys": [
+    "silver-palace/follow-up/1.0-travel-guide-20261223"
+  ],
+  "baseMainSha": "9e7f9ade94c6700124301a6e17844d6e6244e58f",
+  "checkedAt": "2026-12-31T10:03:36Z",
+  "scope": "白银之城1.0上半，12月14日至31日公告扫查（与12月24日研究衔接），开放日短途旅行指南，开幕签到、版本与周期窗口复核。",
+  "auditComplete": false,
+  "unresolvedDecisionCount": 4,
+  "catalogChanged": true,
+  "catalogRevision": "2026-12-31.silver-palace-travel-guide",
+  "catalogSha256": "0daa042e0c5353c93400a65cbff366d13fc051bd1097c1257853808a642fdaa5",
+  "sources": [
+    "https://www.taptap.cn/app/754910/topic?type=official",
+    "https://www.taptap.cn/app/754910/topic?page=2&type=official",
+    "https://www.taptap.cn/moment/880767406656456062?group_id=955839",
+    "https://img2-tc.tapimg.com/moment/etag/tc_1797043067162_ea25ae36e5ab9152.png/_tap_ugc.jpg",
+    "https://www.taptap.cn/moment/881292019828261222?group_id=955839",
+    "https://www.taptap.cn/moment/880178663713145952",
+    "https://silverpalace.leyuansu.com/zh-cn/newsDetail?id=53",
+    "https://www.taptap.cn/moment/883348977867555734",
+    "https://www.taptap.cn/moment/880783906981285572",
+    "https://www.taptap.cn/moment/880458143438473735",
+    "https://silverpalace.life/zh-hans/events/",
+    "https://silverpalace.life/zh-hans/database/events/",
+    "https://silverpalace.life/zh-hans/database/rules/",
+    "https://sp.csxylic.com/abyss/",
+    "https://sp.csxylic.com/abyss/2000/",
+    "https://sp.csxylic.com/abyss/3000/",
+    "https://silverpalace.life/zh-hans/database/thought-experiment/",
+    "https://www.taptap.cn/moment/886987165609758485?group_id=955839",
+    "https://silvernia.dev/zh-tw/news/short-jaunts/",
+    "https://www.taptap.cn/moment/887704263554237339?group_id=955839",
+    "https://silverpalace.life/zh-hans/database/sign-in/",
+    "https://silvernia.dev/zh-tw/guides/reputation-farming/"
+  ],
+  "priorEvidence": [
+    "catalog-research/cloud/silver-palace-1-0-travel-guide-20261224.json",
+    "catalog-research/weekly-availability-silver-palace-20261222.json"
+  ],
+  "pending": [
+    "两批互斥与首批累积3日已证。按7日计算首批预计1月7日04:00前结束，需补核国服实际活动页第8日切换时钟、第二批实际任务列表和是否继承；后批尚未开放。1月4日下半节点前核实首批领取时限；若仍无后批内容，在1月7日自然开启补查。当前协议不能展示两段截止；研究证据留存，发布通知突出前7天。",
+    "开幕签到7日累计确认；专门签到资料列12月14日至1月25日并记每日04:00后签到，但没有结束小时。12月31日追加补偿发放到1月25日05:59维护前，只是名义维护基准佐证，不是签到的实际截止；保留现有1月25日06:00暂定截止及multi_day，1月4日下半复核独立规则/游戏内倒计时。",
+    "12月31日官方再确认1月25日05:59（UTC+8）版本维护前的补偿发放界限；不等同单独停服公告，维持06:00名义维护起点及日期精度业务节点。1月4日下半、1月25日实际版更核实；不从下一特殊24天版本外推长期周期。",
+    "本轮再次核查两期静态配置窗口：首期12/14 04:00–1/11 03:59，第二期1/11 04:00–1/25 05:59。没有新改时，保持现有cycle_window；下版本1/25–2/8尚无稳定长期节奏，1/25节点查。"
+  ],
+  "decisions": [
+    {
+      "key": "event:1.0:travel-guide",
+      "target": "events",
+      "status": "resolved",
+      "sources": [
+        "https://www.taptap.cn/moment/886987165609758485?group_id=955839",
+        "https://silvernia.dev/zh-tw/news/short-jaunts/",
+        "https://silverpalace.life/zh-hans/database/events/",
+        "https://silverpalace.life/zh-hans/database/rules/",
+        "https://silvernia.dev/zh-tw/guides/reputation-farming/"
+      ],
+      "reason": "12月30日国服官方独立公告的新规则覆盖旧日历及粉丝表（此前误估1月17日截止）。官方活动时间为2026-12-31 04:00:00至2027-01-14 03:59:59服务器时间，地区以游戏内为准；亚洲服/UTC+8同日窗口由12月31日更新的白银城书库交叉支持。按国服/北京时间发布，当前已过开放时点，不声称登录玩家客户端验证。前7日开放首批，第8日关闭首批且未领不可补领，同时后批开启；两批不能同时开放，故不写fullyOpenAt。前半实际任务表（书库12月31日更新，与较早静态资料五项吻合）为登录1天、城中漫游达到100足迹1次及3次、消耗精力240及720；漫游每日04:00重置，100进度每天一次，累积3个有效日才能完成此项，故participation=multi_day（并非每日每项必须参与或固定每日奖励）；标签quest。首批关闭在1月7日，按开场加7日及亚洲服攻略暂以04:00为估算，未独立见国服活动页倒计时，不把估算当官方精确时钟。现有v4仅支持单一活动起止、fullyOpenAt与participation，无分批失效时钟字段；保持独立活动原键，不新增虚假独立阶段。",
+      "oldValue": {
+        "status": "pending",
+        "calendarEndEstimate": "2027-01-17",
+        "source": "12月24日初步日历与社区静态数据"
+      },
+      "adoptedValue": {
+        "startsAt": "2026-12-31T04:00:00+08:00",
+        "endsAt": "2027-01-14T03:59:59+08:00",
+        "participation": "multi_day",
+        "firstBatchEstimatedClosesAt": "2027-01-07T04:00:00+08:00",
+        "firstBatchClosesRule": "开始后第8天；无法完成或领取已关闭任务",
+        "fullyOpenAt": null
+      },
+      "timeBasis": "official_server_time_utc8_with_phase_estimate"
+    },
+    {
+      "key": "event:1.0:travel-guide:phase-details",
+      "target": "events",
+      "status": "pending",
+      "sources": [
+        "https://www.taptap.cn/moment/886987165609758485?group_id=955839",
+        "https://silvernia.dev/zh-tw/news/short-jaunts/",
+        "https://silverpalace.life/zh-hans/database/events/"
+      ],
+      "reason": "两批互斥与首批累积3日已证。按7日计算首批预计1月7日04:00前结束，需补核国服实际活动页第8日切换时钟、第二批实际任务列表和是否继承；后批尚未开放。1月4日下半节点前核实首批领取时限；若仍无后批内容，在1月7日自然开启补查。当前协议不能展示两段截止；研究证据留存，发布通知突出前7天。"
+    },
+    {
+      "key": "event:1.0:opening-sign-in",
+      "target": "events",
+      "status": "pending",
+      "sources": [
+        "https://www.taptap.cn/moment/881292019828261222?group_id=955839",
+        "https://www.taptap.cn/moment/880178663713145952",
+        "https://silverpalace.life/zh-hans/events/",
+        "https://silverpalace.life/zh-hans/database/sign-in/",
+        "https://www.taptap.cn/moment/887704263554237339?group_id=955839"
+      ],
+      "reason": "开幕签到7日累计确认；专门签到资料列12月14日至1月25日并记每日04:00后签到，但没有结束小时。12月31日追加补偿发放到1月25日05:59维护前，只是名义维护基准佐证，不是签到的实际截止；保留现有1月25日06:00暂定截止及multi_day，1月4日下半复核独立规则/游戏内倒计时。"
+    },
+    {
+      "key": "version:1.0",
+      "target": "version",
+      "status": "pending",
+      "sources": [
+        "https://www.taptap.cn/moment/880767406656456062?group_id=955839",
+        "https://silverpalace.leyuansu.com/zh-cn/newsDetail?id=53",
+        "https://www.taptap.cn/moment/883348977867555734",
+        "https://www.taptap.cn/moment/887704263554237339?group_id=955839"
+      ],
+      "reason": "12月31日官方再确认1月25日05:59（UTC+8）版本维护前的补偿发放界限；不等同单独停服公告，维持06:00名义维护起点及日期精度业务节点。1月4日下半、1月25日实际版更核实；不从下一特殊24天版本外推长期周期。"
+    },
+    {
+      "key": "endgame:brainstorm",
+      "target": "cycles",
+      "status": "pending",
+      "sources": [
+        "https://www.taptap.cn/moment/880767406656456062?group_id=955839",
+        "https://sp.csxylic.com/abyss/",
+        "https://sp.csxylic.com/abyss/2000/",
+        "https://sp.csxylic.com/abyss/3000/",
+        "https://silverpalace.life/zh-hans/database/thought-experiment/"
+      ],
+      "reason": "本轮再次核查两期静态配置窗口：首期12/14 04:00–1/11 03:59，第二期1/11 04:00–1/25 05:59。没有新改时，保持现有cycle_window；下版本1/25–2/8尚无稳定长期节奏，1/25节点查。"
+    },
+    {
+      "key": "endgame:hilbert-hotel",
+      "target": "cycles",
+      "status": "resolved",
+      "sources": [
+        "https://silverpalace.life/zh-hans/database/rules/",
+        "https://sp.csxylic.com/hotel/rewards/"
+      ],
+      "reason": "官方列表无新周期调整；资料保持周功绩单独奖励线和周例行重置。无需发布常规当周窗口；有有效参与即可勾选，不要求完整奖励。"
+    },
+    {
+      "key": "other-current-notices",
+      "target": "events",
+      "status": "excluded",
+      "sources": [
+        "https://www.taptap.cn/app/754910/topic?type=official",
+        "https://www.taptap.cn/app/754910/topic?page=2&type=official",
+        "https://www.taptap.cn/moment/880767406656456062?group_id=955839",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1797043067162_ea25ae36e5ab9152.png/_tap_ugc.jpg",
+        "https://www.taptap.cn/moment/881292019828261222?group_id=955839",
+        "https://www.taptap.cn/moment/880178663713145952",
+        "https://silverpalace.leyuansu.com/zh-cn/newsDetail?id=53",
+        "https://www.taptap.cn/moment/883348977867555734",
+        "https://www.taptap.cn/moment/880783906981285572",
+        "https://www.taptap.cn/moment/880458143438473735",
+        "https://www.taptap.cn/moment/887704263554237339?group_id=955839"
+      ],
+      "reason": "12/14至12/31公告列表与上轮回执衔接；当前两条实质新增公告为短途旅行指南和12/31追加补偿。追加补偿为一封一次性邮件，反应釜晶体300、稳定剂15；发放12/31 15:00至1/25 05:59维护前（UTC+8），收到后各自30天有效，不是独立活动。其余见面礼/随信邮件、付费抽奖拾星入夜、随卡池试用搭档首演、商店、常驻成长、线下宣传及评奖投票均排除；后半日常筹措1/17线索不提前发布。非官方停服传言不构成公告。"
+    }
+  ],
+  "announcementReview": {
+    "checkedAt": "2026-12-31T10:03:36Z",
+    "games": [
+      {
+        "gameId": "silver-palace",
+        "coverage": "partial",
+        "checkedSources": [
+          "https://www.taptap.cn/app/754910/topic?type=official",
+          "https://www.taptap.cn/app/754910/topic?page=2&type=official",
+          "https://www.taptap.cn/moment/880767406656456062?group_id=955839",
+          "https://img2-tc.tapimg.com/moment/etag/tc_1797043067162_ea25ae36e5ab9152.png/_tap_ugc.jpg",
+          "https://www.taptap.cn/moment/881292019828261222?group_id=955839",
+          "https://www.taptap.cn/moment/880178663713145952",
+          "https://silverpalace.leyuansu.com/zh-cn/newsDetail?id=53",
+          "https://www.taptap.cn/moment/883348977867555734",
+          "https://www.taptap.cn/moment/880783906981285572",
+          "https://www.taptap.cn/moment/880458143438473735",
+          "https://silverpalace.life/zh-hans/events/",
+          "https://silverpalace.life/zh-hans/database/events/",
+          "https://silverpalace.life/zh-hans/database/rules/",
+          "https://sp.csxylic.com/abyss/",
+          "https://sp.csxylic.com/abyss/2000/",
+          "https://sp.csxylic.com/abyss/3000/",
+          "https://silverpalace.life/zh-hans/database/thought-experiment/",
+          "https://www.taptap.cn/moment/886987165609758485?group_id=955839",
+          "https://silvernia.dev/zh-tw/news/short-jaunts/",
+          "https://www.taptap.cn/moment/887704263554237339?group_id=955839",
+          "https://silverpalace.life/zh-hans/database/sign-in/",
+          "https://silvernia.dev/zh-tw/guides/reputation-farming/"
+        ],
+        "evidencePath": "catalog-research/cloud/silver-palace-1-0-travel-guide-20261231.json",
+        "pending": [
+          "两批互斥与首批累积3日已证。按7日计算首批预计1月7日04:00前结束，需补核国服实际活动页第8日切换时钟、第二批实际任务列表和是否继承；后批尚未开放。1月4日下半节点前核实首批领取时限；若仍无后批内容，在1月7日自然开启补查。当前协议不能展示两段截止；研究证据留存，发布通知突出前7天。",
+          "开幕签到7日累计确认；专门签到资料列12月14日至1月25日并记每日04:00后签到，但没有结束小时。12月31日追加补偿发放到1月25日05:59维护前，只是名义维护基准佐证，不是签到的实际截止；保留现有1月25日06:00暂定截止及multi_day，1月4日下半复核独立规则/游戏内倒计时。",
+          "12月31日官方再确认1月25日05:59（UTC+8）版本维护前的补偿发放界限；不等同单独停服公告，维持06:00名义维护起点及日期精度业务节点。1月4日下半、1月25日实际版更核实；不从下一特殊24天版本外推长期周期。",
+          "本轮再次核查两期静态配置窗口：首期12/14 04:00–1/11 03:59，第二期1/11 04:00–1/25 05:59。没有新改时，保持现有cycle_window；下版本1/25–2/8尚无稳定长期节奏，1/25节点查。"
+        ],
+        "eventNotices": {
+          "since": "2026-12-14T03:00:00.000Z",
+          "sources": [
+            "https://www.taptap.cn/app/754910/topic?type=official",
+            "https://www.taptap.cn/app/754910/topic?page=2&type=official",
+            "https://www.taptap.cn/moment/880767406656456062?group_id=955839",
+            "https://img2-tc.tapimg.com/moment/etag/tc_1797043067162_ea25ae36e5ab9152.png/_tap_ugc.jpg",
+            "https://www.taptap.cn/moment/881292019828261222?group_id=955839",
+            "https://www.taptap.cn/moment/880178663713145952",
+            "https://silverpalace.leyuansu.com/zh-cn/newsDetail?id=53",
+            "https://www.taptap.cn/moment/883348977867555734",
+            "https://www.taptap.cn/moment/880783906981285572",
+            "https://www.taptap.cn/moment/880458143438473735",
+            "https://silverpalace.life/zh-hans/events/",
+            "https://silverpalace.life/zh-hans/database/events/",
+            "https://silverpalace.life/zh-hans/database/rules/",
+            "https://www.taptap.cn/moment/886987165609758485?group_id=955839",
+            "https://silvernia.dev/zh-tw/news/short-jaunts/",
+            "https://www.taptap.cn/moment/887704263554237339?group_id=955839",
+            "https://silverpalace.life/zh-hans/database/sign-in/",
+            "https://silvernia.dev/zh-tw/guides/reputation-farming/"
+          ],
+          "status": "follow_up",
+          "reason": "已覆盖上线至本轮官方列表及最新独立活动规则，新增已开放短途旅行指南；首批精确交接时间、后批任务及签到精确截止仍缺，1月4日同下半节点补查且在首批截止前；未开放后半候选留自然节点。",
+          "nextReviewKey": "1.0-travel-guide-20261223"
+        }
+      }
+    ]
+  }
+}
