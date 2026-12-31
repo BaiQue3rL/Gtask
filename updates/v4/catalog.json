@@ -1,7 +1,7 @@
 {
   "schemaVersion": 4,
-  "revision": "2026-12-23.zenless-3.4-rhythm-event",
-  "publishedAt": "2026-12-23T10:09:33Z",
+  "revision": "2026-12-31.silver-palace-travel-guide",
+  "publishedAt": "2026-12-31T10:02:59Z",
   "games": [
     {
       "gameId": "genshin",
@@ -2670,6 +2670,22 @@
           "mapNodeKind": "subregion",
           "parentRemoteKey": "map-catalog:silver-palace:region:9fa2bf5828dd23eb0657",
           "parentTitle": "白日大道"
+        },
+        {
+          "remoteKey": "event:1.0:travel-guide",
+          "title": "短途旅行指南",
+          "startsAt": "2026-12-31T04:00:00+08:00",
+          "endsAt": "2027-01-14T03:59:59+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/886987165609758485?group_id=955839",
+          "category": "limited_event",
+          "availability": {
+            "participation": "multi_day"
+          },
+          "activityTags": [
+            "quest"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
         }
       ],
       "archives": [],

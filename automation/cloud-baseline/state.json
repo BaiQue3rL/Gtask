@@ -630,12 +630,13 @@
         "cycles"
       ],
       "remoteKeys": [
+        "event:1.0:travel-guide",
         "event:1.0:opening-sign-in",
         "endgame:brainstorm"
       ],
-      "reviewAt": "2026-12-31T18:00:00+08:00",
-      "checkedAt": "2026-12-24T10:03:11Z",
-      "reason": "已复核12/14至12/24公告及现行资料；短途旅行指南官方日历为12/31起，1/17日常筹措交接，开放日核实确切窗口及参与/解锁规则，顺查开幕签到截止；下半与版更边界、头脑风暴后续规则保留当前业务节点核查。",
+      "reviewAt": "2027-01-04T18:00:00+08:00",
+      "checkedAt": "2026-12-31T10:03:36Z",
+      "reason": "12月31日官宣确认短途旅行指南起止、首批第8天不可补做/领、累积3日；已同键增补。1月4日与自然下半节点同轮核实首批预计1月7日04:00截止的国服实际时钟、开幕签到确切截止及后半公告；后批任务只在可查时核验，版本/头脑风暴后续例外续查。",
       "sources": [
         "https://www.taptap.cn/app/754910/topic?type=official",
         "https://www.taptap.cn/app/754910/topic?page=2&type=official",
@@ -645,13 +646,20 @@
         "https://www.taptap.cn/moment/880178663713145952",
         "https://silverpalace.leyuansu.com/zh-cn/newsDetail?id=53",
         "https://www.taptap.cn/moment/883348977867555734",
+        "https://www.taptap.cn/moment/880783906981285572",
+        "https://www.taptap.cn/moment/880458143438473735",
         "https://silverpalace.life/zh-hans/events/",
         "https://silverpalace.life/zh-hans/database/events/",
         "https://silverpalace.life/zh-hans/database/rules/",
         "https://sp.csxylic.com/abyss/",
         "https://sp.csxylic.com/abyss/2000/",
         "https://sp.csxylic.com/abyss/3000/",
-        "https://silverpalace.life/zh-hans/database/thought-experiment/"
+        "https://silverpalace.life/zh-hans/database/thought-experiment/",
+        "https://www.taptap.cn/moment/886987165609758485?group_id=955839",
+        "https://silvernia.dev/zh-tw/news/short-jaunts/",
+        "https://www.taptap.cn/moment/887704263554237339?group_id=955839",
+        "https://silverpalace.life/zh-hans/database/sign-in/",
+        "https://silvernia.dev/zh-tw/guides/reputation-farming/"
       ]
     }
   ]
