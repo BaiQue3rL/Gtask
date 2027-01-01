@@ -1,0 +1,427 @@
+{
+  "schemaVersion": 1,
+  "gameId": "zenless",
+  "nodeKeys": [
+    "zenless/3.2/version_end",
+    "zenless/3.3/first_half_end",
+    "zenless/3.3/version_end",
+    "zenless/3.4/first_half_end"
+  ],
+  "baseMainSha": "d217ba5c2abd838ed63d5bd30edc3ddf58c38af3",
+  "checkedAt": "2027-01-01T10:00:00Z",
+  "scope": "绝区零3.4下半自然节点：国服本半公告（追溯上半已覆盖记录）、独立活动规则及图表、现行已收录旧条目、周期/版本例外、历史缺口；只修改绝区零公共基准。",
+  "auditComplete": false,
+  "unresolvedDecisionCount": 6,
+  "catalogChanged": true,
+  "catalogRevision": "2027-01-01.zenless-3.4-second-half",
+  "catalogSha256": "6901173d3e7394c2f711cdb2c2c067376a43a1b3e1930c1c6c0d207949b0e09b",
+  "sources": [
+    "https://www.taptap.cn/moment/876883340051874263?group_id=330333",
+    "https://zzz.mihoyo.com/news/167568",
+    "https://www.taptap.cn/moment/887743955867799301?group_id=330333",
+    "https://img2-tc.tapimg.com/moment/etag/tc_1798707449616_349a8652ef9434aa.jpg/_tap_ugc.jpg",
+    "https://www.taptap.cn/moment/887278428951153009?group_id=330333",
+    "https://zenless.hoyoverse.com/zh-cn/news/168539?catchSpider=1",
+    "https://www.taptap.cn/moment/887279492794419027?group_id=330333",
+    "https://img2-tc.tapimg.com/moment/etag/e7ff2d03b587efaffbff0cf9b33b7ce9.png/_tap_ugc.jpg",
+    "https://www.taptap.cn/app/234493/topic?type=official",
+    "https://www.taptap.cn/moment/887277562307282152?group_id=330333",
+    "https://www.taptap.cn/moment/872895687367328295?group_id=330333",
+    "https://zenless.hoyoverse.com/zh-cn/news/167400?catchSpider=1",
+    "https://www.ourplay.net/news/detail/13703",
+    "https://www.taptap.cn/moment/878947537971580602",
+    "https://img2-tc.tapimg.com/moment/etag/tc_1796610211089_c9f4e2f1f2df54cd.png/_tap_ugc.jpg",
+    "https://www.miyoushe.com/zzz/accountCenter/postList?id=160946056",
+    "https://www.taptap.cn/moment/881485924389620510?group_id=330333",
+    "https://www.taptap.cn/moment/884022711439853113?group_id=330333",
+    "https://www.taptap.cn/moment/884021402435324812?group_id=330333",
+    "https://www.taptap.cn/moment/884019858600103501?group_id=330333",
+    "https://www.taptap.cn/moment/876785297755475472?group_id=330333",
+    "https://www.taptap.cn/moment/876786314928718982?group_id=330333",
+    "https://www.taptap.cn/moment/877109478565087988?group_id=330333",
+    "https://www.taptap.cn/moment/876424707224634761?group_id=330333",
+    "https://www.taptap.cn/moment/876788975702903065?group_id=330333",
+    "https://www.taptap.cn/moment/880399225332958301?group_id=330333",
+    "https://zzz.mihoyo.com/news/168521",
+    "https://www.taptap.cn/app/234493/topic?page=2&type=official",
+    "https://www.taptap.cn/app/234493/topic?page=3&type=official",
+    "https://www.taptap.cn/app/234493/topic?page=4&type=official",
+    "https://www.miyoushe.com/zzz/",
+    "https://dukezzz.com/tuning?v=20261117-team-lazy-beta-launch-1"
+  ],
+  "priorEvidence": [
+    "catalog-research/cloud/zenless-3-4-first-half-20261202.json",
+    "catalog-research/cloud/zenless-3-4-dec23-events-20261223.json",
+    "catalog-research/cloud/zenless-3-4-heartfelt-messages-notices-20261214.json",
+    "catalog-research/cloud/zenless-3-4-regional-patrol-notices-20261212.json"
+  ],
+  "pending": [
+    "咔嚓！热点追踪！按国服1月1日开场、六关逐日各开一关确定1月6日日期；实际最后一关开放时分、是否可一次补做待末批客户端/新规则证据，不标daily或multi_day。",
+    "数据悬赏-实战模拟1月7日开、已用正式起止收录；独立规则尚未发布，具体每日次数/是否重置不沿用旧期，1月6日末批核查同时查新公告，若尚无在开放日复核。",
+    "畅所欲言茶话会！五项委托有时间与前置双门槛，官方未明确逐日或最后指定日期；已完结攻略页面可能后改，不能把发帖时间当末批，保留phased；截止1月4日03:59，34版单项无下一批线索，不设机械回查。",
+    "「决战于黎明之前」为独立480菲林累计7日游戏内签到，前瞻及媒体指向预热期，当前仍无适用国服精确时段/3.4开服后可参与实证；不能取同名网页截止、回归活动或1600活动代填，不新增无据轮询。",
+    "拟境湮灭战适用国服重置锚点、间隔与开放时长仍未有足够证据，历史pending保持。",
+    "官方下期公告确认1月1日已开启，活动10:00、频段12:00分属不同事项；整体边界时分未证，保留日期精度。卡芙卡1月21日14:59、爱丽丝1月12日14:59为各频段，不替代3.4版本结束或统一半场边界。"
+  ],
+  "decisions": [
+    {
+      "key": "event:3.4:surprise-delivery",
+      "target": "events",
+      "status": "resolved",
+      "sources": [
+        "https://www.taptap.cn/moment/887278428951153009?group_id=330333",
+        "https://zenless.hoyoverse.com/zh-cn/news/168539?catchSpider=1",
+        "https://www.taptap.cn/moment/887743955867799301?group_id=330333",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1798707449616_349a8652ef9434aa.jpg/_tap_ugc.jpg"
+      ],
+      "reason": "国服单项2027/01/01 10:00至1/12 03:59，累计登录7天1600菲林，multi_day；不是每日机会过期，也无公共最后一批定时关卡。",
+      "adoptedValue": {
+        "remoteKey": "event:3.4:surprise-delivery",
+        "title": "惊喜派送中",
+        "startsAt": "2027-01-01T10:00:00+08:00",
+        "endsAt": "2027-01-12T03:59:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/887278428951153009?group_id=330333",
+        "category": "limited_event",
+        "availability": {
+          "participation": "multi_day"
+        },
+        "activityTags": [
+          "sign-in"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai"
+      },
+      "timeBasis": "official_exact_minute"
+    },
+    {
+      "key": "event:3.4:snapshot-hotspot-tracking",
+      "target": "events",
+      "status": "resolved",
+      "sources": [
+        "https://www.taptap.cn/moment/887279492794419027?group_id=330333",
+        "https://www.taptap.cn/moment/887743955867799301?group_id=330333",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1798707449616_349a8652ef9434aa.jpg/_tap_ugc.jpg",
+        "https://img2-tc.tapimg.com/moment/etag/e7ff2d03b587efaffbff0cf9b33b7ce9.png/_tap_ugc.jpg"
+      ],
+      "reason": "国服今日10:00开，单项规则6主题且每个活动日开放1个新关，首日到第六日为1月6日；该值日期精度，复核末批运行时分；专注拍摄需个人先通关，不计定时关；奖励图无数量，猜测机会是否过期无证据，participation留空。",
+      "adoptedValue": {
+        "remoteKey": "event:3.4:snapshot-hotspot-tracking",
+        "title": "咔嚓！热点追踪！",
+        "startsAt": "2027-01-01T10:00:00+08:00",
+        "endsAt": "2027-01-12T03:59:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/887279492794419027?group_id=330333",
+        "category": "limited_event",
+        "availability": {
+          "fullyOpenAt": "2027-01-06"
+        },
+        "activityTags": [
+          "combat",
+          "photography"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai"
+      },
+      "timeBasis": "derived_cn_calendar_date"
+    },
+    {
+      "key": "event:3.4:combat-simulation-bounty",
+      "target": "events",
+      "status": "resolved",
+      "sources": [
+        "https://www.taptap.cn/moment/876883340051874263?group_id=330333",
+        "https://www.taptap.cn/moment/887743955867799301?group_id=330333",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1798707449616_349a8652ef9434aa.jpg/_tap_ugc.jpg",
+        "https://dukezzz.com/tuning?v=20261117-team-lazy-beta-launch-1"
+      ],
+      "reason": "1月1日下半三项图和国服版本公告一致，1/7 04:00至1/12 03:59双倍奖励，属当前半场有可靠起止的未来活动，按原同系列版本化键收录。先保留已证实事实；不将双倍自动等同daily。",
+      "adoptedValue": {
+        "remoteKey": "event:3.4:combat-simulation-bounty",
+        "title": "数据悬赏-实战模拟",
+        "startsAt": "2027-01-07T04:00:00+08:00",
+        "endsAt": "2027-01-12T03:59:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/876883340051874263?group_id=330333",
+        "category": "limited_event",
+        "activityTags": [
+          "combat",
+          "double-reward"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai"
+      },
+      "timeBasis": "official_exact_minute"
+    },
+    {
+      "key": "event:3.4:tea-party",
+      "target": "events",
+      "status": "pending",
+      "sources": [
+        "https://www.taptap.cn/moment/878947537971580602",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1796610211089_c9f4e2f1f2df54cd.png/_tap_ugc.jpg",
+        "https://www.miyoushe.com/zzz/accountCenter/postList?id=160946056"
+      ],
+      "reason": "畅所欲言茶话会！五项委托有时间与前置双门槛，官方未明确逐日或最后指定日期；已完结攻略页面可能后改，不能把发帖时间当末批，保留phased；截止1月4日03:59，34版单项无下一批线索，不设机械回查。",
+      "previousValue": {
+        "remoteKey": "event:3.4:tea-party",
+        "title": "畅所欲言茶话会！",
+        "startsAt": "2026-12-09T10:00:00+08:00",
+        "endsAt": "2027-01-04T03:59:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/876883340051874263",
+        "category": "limited_event",
+        "availability": {
+          "fullyOpenAt": "phased"
+        },
+        "activityTags": [
+          "quest"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai"
+      }
+    },
+    {
+      "key": "event:3.4:heartfelt-messages",
+      "target": "events",
+      "status": "resolved",
+      "sources": [
+        "https://www.taptap.cn/moment/881485924389620510?group_id=330333",
+        "https://www.taptap.cn/moment/876883340051874263?group_id=330333"
+      ],
+      "reason": "12月25日更新的官方单项规则证实14封，登录1封、首次电量消费1张心意卡可读另一封，multi_day不变；未证明单日机会的独立奖励必失。"
+    },
+    {
+      "key": "event:3.4:full-volume-operation",
+      "target": "events",
+      "status": "resolved",
+      "sources": [
+        "https://www.taptap.cn/moment/884022711439853113?group_id=330333",
+        "https://www.taptap.cn/moment/876883340051874263?group_id=330333"
+      ],
+      "reason": "国服单项5首歌逐日解锁、12/23起，已有12/27日期保留；没有新证据支持补时分或daily。"
+    },
+    {
+      "key": "event:3.4:starbound-appointment",
+      "target": "events",
+      "status": "resolved",
+      "sources": [
+        "https://www.taptap.cn/moment/884021402435324812?group_id=330333",
+        "https://www.taptap.cn/moment/876883340051874263?group_id=330333"
+      ],
+      "reason": "七累计登录240菲林与帕姆趴趴，起止、multi_day保留。"
+    },
+    {
+      "key": "event:3.4:boopons-from-above",
+      "target": "events",
+      "status": "resolved",
+      "sources": [
+        "https://www.taptap.cn/moment/884019858600103501?group_id=330333",
+        "https://www.taptap.cn/moment/876883340051874263?group_id=330333"
+      ],
+      "reason": "七日累计登录10邦布券，起止、multi_day保留。"
+    },
+    {
+      "key": "event:3.4:all-new-program",
+      "target": "events",
+      "status": "resolved",
+      "sources": [
+        "https://www.taptap.cn/moment/876786314928718982?group_id=330333",
+        "https://www.taptap.cn/moment/876883340051874263?group_id=330333"
+      ],
+      "reason": "七日累计登录十母带，multi_day不变。"
+    },
+    {
+      "key": "event:3.4:special-visitor",
+      "target": "events",
+      "status": "resolved",
+      "sources": [
+        "https://www.taptap.cn/moment/876785297755475472?group_id=330333",
+        "https://www.taptap.cn/moment/876883340051874263?group_id=330333"
+      ],
+      "reason": "登录一次即领知更鸟，活动跨至2月24日05:59，非累计签到。"
+    },
+    {
+      "key": "event:3.4:lost-in-a-theatrical-dream",
+      "target": "events",
+      "status": "resolved",
+      "sources": [
+        "https://www.taptap.cn/moment/876883340051874263?group_id=330333"
+      ],
+      "reason": "联动限时奖励任务、个人剧情完成，不支持公共阶段开放或多天参与推断。"
+    },
+    {
+      "key": "event:3.4:return-to-ridu",
+      "target": "events",
+      "status": "resolved",
+      "sources": [
+        "https://www.taptap.cn/moment/877109478565087988?group_id=330333",
+        "https://www.taptap.cn/moment/876883340051874263?group_id=330333"
+      ],
+      "reason": "邀请回归/绑定/活动库存非公共分段时间或每日机会，独立网页规则结止1/13 05:59:59留存。"
+    },
+    {
+      "key": "event:3.4:premiere-rewards",
+      "target": "events",
+      "status": "resolved",
+      "sources": [
+        "https://www.taptap.cn/moment/876424707224634761?group_id=330333",
+        "https://www.taptap.cn/moment/876883340051874263?group_id=330333"
+      ],
+      "reason": "累充独立限时命名活动，沿已核收录决定；购物档位不另列，无公共时间门槛或多日参与。"
+    },
+    {
+      "key": "event:3.4:potential-preview-thunder",
+      "target": "events",
+      "status": "resolved",
+      "sources": [
+        "https://www.taptap.cn/moment/876788975702903065?group_id=330333",
+        "https://www.taptap.cn/moment/876883340051874263?group_id=330333"
+      ],
+      "reason": "独立潜能预演而非随调频附属试镜，重复挑战、首次一次奖励；不标daily。"
+    },
+    {
+      "key": "event:3.4:auction-tycoon",
+      "target": "events",
+      "status": "resolved",
+      "sources": [
+        "https://www.taptap.cn/moment/876883340051874263?group_id=330333"
+      ],
+      "reason": "限时拍卖1/13 05:59:59关闭，解算/基地长线内容与拍卖独立，有效既有键保留。"
+    },
+    {
+      "key": "event:3.4:opening-act-enter-the-knight",
+      "target": "events",
+      "status": "resolved",
+      "sources": [
+        "https://www.taptap.cn/moment/876883340051874263?group_id=330333"
+      ],
+      "reason": "四幕随完成前一幕首要委托解锁，为个人进度，不标全开。"
+    },
+    {
+      "key": "480-preheat-sign-in",
+      "target": "events",
+      "status": "pending",
+      "sources": [
+        "https://www.taptap.cn/moment/872895687367328295?group_id=330333",
+        "https://zenless.hoyoverse.com/zh-cn/news/167400?catchSpider=1",
+        "https://www.ourplay.net/news/detail/13703"
+      ],
+      "reason": "「决战于黎明之前」为独立480菲林累计7日游戏内签到，前瞻及媒体指向预热期，当前仍无适用国服精确时段/3.4开服后可参与实证；不能取同名网页截止、回归活动或1600活动代填，不新增无据轮询。"
+    },
+    {
+      "key": "version:3.4-first-half",
+      "target": "version",
+      "status": "pending",
+      "sources": [
+        "https://www.taptap.cn/moment/887743955867799301?group_id=330333",
+        "https://www.taptap.cn/moment/887277562307282152?group_id=330333",
+        "https://www.taptap.cn/moment/876883340051874263?group_id=330333"
+      ],
+      "reason": "官方下期公告确认1月1日已开启，活动10:00、频段12:00分属不同事项；整体边界时分未证，保留日期精度。卡芙卡1月21日14:59、爱丽丝1月12日14:59为各频段，不替代3.4版本结束或统一半场边界。"
+    },
+    {
+      "key": "endgame:deadly-assault",
+      "target": "cycles",
+      "status": "resolved",
+      "sources": [
+        "https://www.taptap.cn/moment/876883340051874263?group_id=330333",
+        "https://zzz.mihoyo.com/news/167568"
+      ],
+      "reason": "3.4首次提前换期已发布，后续常规14天周五周期原规则。1月1日在锚点12月4日+28日上；本次未见例外，不能例行新造期。"
+    },
+    {
+      "key": "endgame:simulated-annihilation",
+      "target": "cycles",
+      "status": "pending",
+      "sources": [
+        "https://www.taptap.cn/moment/876883340051874263?group_id=330333",
+        "https://zzz.mihoyo.com/news/167568",
+        "https://zzz.mihoyo.com/news/168521"
+      ],
+      "reason": "拟境湮灭战适用国服重置锚点、间隔与开放时长仍未有足够证据，历史pending保持。"
+    },
+    {
+      "key": "other-current-notices",
+      "target": "events",
+      "status": "excluded",
+      "sources": [
+        "https://www.taptap.cn/app/234493/topic?type=official",
+        "https://www.taptap.cn/app/234493/topic?page=2&type=official",
+        "https://www.taptap.cn/app/234493/topic?page=3&type=official",
+        "https://www.taptap.cn/app/234493/topic?page=4&type=official",
+        "https://www.taptap.cn/moment/887743955867799301?group_id=330333",
+        "https://www.taptap.cn/moment/887277562307282152?group_id=330333",
+        "https://www.taptap.cn/moment/876883340051874263?group_id=330333",
+        "https://www.miyoushe.com/zzz/"
+      ],
+      "reason": "首四页到12月14日已覆盖公告与前次12月23日回执重叠；拍摄分享周边活动、线下展会、角色宣传、卡池/附属试镜、商店、邮件补偿、兑换码不收录。3.5前瞻尚属新版本；不提前写。"
+    }
+  ],
+  "announcementReview": {
+    "checkedAt": "2027-01-01T10:00:00Z",
+    "games": [
+      {
+        "gameId": "zenless",
+        "coverage": "partial",
+        "checkedSources": [
+          "https://www.taptap.cn/moment/876883340051874263?group_id=330333",
+          "https://zzz.mihoyo.com/news/167568",
+          "https://www.taptap.cn/moment/887743955867799301?group_id=330333",
+          "https://img2-tc.tapimg.com/moment/etag/tc_1798707449616_349a8652ef9434aa.jpg/_tap_ugc.jpg",
+          "https://www.taptap.cn/moment/887278428951153009?group_id=330333",
+          "https://zenless.hoyoverse.com/zh-cn/news/168539?catchSpider=1",
+          "https://www.taptap.cn/moment/887279492794419027?group_id=330333",
+          "https://img2-tc.tapimg.com/moment/etag/e7ff2d03b587efaffbff0cf9b33b7ce9.png/_tap_ugc.jpg",
+          "https://www.taptap.cn/app/234493/topic?type=official",
+          "https://www.taptap.cn/moment/887277562307282152?group_id=330333",
+          "https://www.taptap.cn/moment/872895687367328295?group_id=330333",
+          "https://zenless.hoyoverse.com/zh-cn/news/167400?catchSpider=1",
+          "https://www.ourplay.net/news/detail/13703",
+          "https://www.taptap.cn/moment/878947537971580602",
+          "https://img2-tc.tapimg.com/moment/etag/tc_1796610211089_c9f4e2f1f2df54cd.png/_tap_ugc.jpg",
+          "https://www.miyoushe.com/zzz/accountCenter/postList?id=160946056",
+          "https://www.taptap.cn/moment/881485924389620510?group_id=330333",
+          "https://www.taptap.cn/moment/884022711439853113?group_id=330333",
+          "https://www.taptap.cn/moment/884021402435324812?group_id=330333",
+          "https://www.taptap.cn/moment/884019858600103501?group_id=330333",
+          "https://www.taptap.cn/moment/876785297755475472?group_id=330333",
+          "https://www.taptap.cn/moment/876786314928718982?group_id=330333",
+          "https://www.taptap.cn/moment/877109478565087988?group_id=330333",
+          "https://www.taptap.cn/moment/876424707224634761?group_id=330333",
+          "https://www.taptap.cn/moment/876788975702903065?group_id=330333",
+          "https://www.taptap.cn/moment/880399225332958301?group_id=330333",
+          "https://zzz.mihoyo.com/news/168521",
+          "https://www.taptap.cn/app/234493/topic?page=2&type=official",
+          "https://www.taptap.cn/app/234493/topic?page=3&type=official",
+          "https://www.taptap.cn/app/234493/topic?page=4&type=official",
+          "https://www.miyoushe.com/zzz/",
+          "https://dukezzz.com/tuning?v=20261117-team-lazy-beta-launch-1"
+        ],
+        "evidencePath": "catalog-research/cloud/zenless-3-4-second-half-20270101.json",
+        "pending": [
+          "咔嚓！热点追踪！按国服1月1日开场、六关逐日各开一关确定1月6日日期；实际最后一关开放时分、是否可一次补做待末批客户端/新规则证据，不标daily或multi_day。",
+          "数据悬赏-实战模拟1月7日开、已用正式起止收录；独立规则尚未发布，具体每日次数/是否重置不沿用旧期，1月6日末批核查同时查新公告，若尚无在开放日复核。",
+          "畅所欲言茶话会！五项委托有时间与前置双门槛，官方未明确逐日或最后指定日期；已完结攻略页面可能后改，不能把发帖时间当末批，保留phased；截止1月4日03:59，34版单项无下一批线索，不设机械回查。",
+          "「决战于黎明之前」为独立480菲林累计7日游戏内签到，前瞻及媒体指向预热期，当前仍无适用国服精确时段/3.4开服后可参与实证；不能取同名网页截止、回归活动或1600活动代填，不新增无据轮询。",
+          "拟境湮灭战适用国服重置锚点、间隔与开放时长仍未有足够证据，历史pending保持。",
+          "官方下期公告确认1月1日已开启，活动10:00、频段12:00分属不同事项；整体边界时分未证，保留日期精度。卡芙卡1月21日14:59、爱丽丝1月12日14:59为各频段，不替代3.4版本结束或统一半场边界。"
+        ],
+        "eventNotices": {
+          "since": "2026-12-02T03:00:00.000Z",
+          "sources": [
+            "https://www.taptap.cn/app/234493/topic?type=official",
+            "https://www.taptap.cn/app/234493/topic?page=2&type=official",
+            "https://www.taptap.cn/app/234493/topic?page=3&type=official",
+            "https://www.taptap.cn/app/234493/topic?page=4&type=official",
+            "https://www.miyoushe.com/zzz/",
+            "https://www.taptap.cn/moment/887743955867799301?group_id=330333",
+            "https://img2-tc.tapimg.com/moment/etag/tc_1798707449616_349a8652ef9434aa.jpg/_tap_ugc.jpg",
+            "https://www.taptap.cn/moment/876883340051874263?group_id=330333",
+            "https://www.taptap.cn/moment/887278428951153009?group_id=330333",
+            "https://www.taptap.cn/moment/887279492794419027?group_id=330333"
+          ],
+          "status": "follow_up",
+          "reason": "今日下期图及独立规则确认两项已开、一项1/7开放，扫查官方列表至12月14日与前次重叠；既有条目逐项复核，确认可发差异先交付，1月6日末批开放及1月7日双倍独立规则为定向补查。",
+          "nextReviewKey": "3.4-final-stage-bounty-notices-20270106"
+        }
+      }
+    ]
+  }
+}
