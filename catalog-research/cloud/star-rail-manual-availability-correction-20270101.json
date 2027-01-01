@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "gameId": "star-rail",
+  "nodeKeys": [],
+  "manualCorrection": true,
+  "baseMainSha": "9705458ce6113476bacb8b7edcf64288a1441df2",
+  "checkedAt": "2027-01-01T02:39:05Z",
+  "scope": "用户授权的即时旧条目纠错；只核对指定国服活动的时间门槛和参与限制，快速扫查近期官方公告，不视为完整定时节点审计、不改排期或关闭已有补查。",
+  "auditComplete": false,
+  "unresolvedDecisionCount": 0,
+  "catalogChanged": true,
+  "catalogRevision": "2027-01-01.activity-availability-corrections",
+  "catalogSha256": "3274ab5a43c2921236aa3951b95abede47a3405e03d5b71c45cdf6a0391cc042",
+  "sources": [
+    "https://www.taptap.cn/moment/884460813300010049?group_id=311675",
+    "https://www.taptap.cn/moment/884455331055275484?group_id=311675",
+    "https://www.taptap.cn/app/224267/topic?type=official"
+  ],
+  "priorEvidence": [
+    "catalog-research/cloud/star-rail-4-7-version-end-20261223.json"
+  ],
+  "pending": [],
+  "decisions": [
+    {
+      "key": "event:4.8:gift-of-odyssey",
+      "target": "events",
+      "status": "resolved",
+      "correctionReason": "当前已收录的活动缺少独立的最后时间门槛或参与限制标记；用户要求即时修正，不等后半。",
+      "oldValue": {
+        "remoteKey": "event:4.8:gift-of-odyssey",
+        "title": "巡星之礼",
+        "startsAt": "2026-12-23T11:00:00+08:00",
+        "endsAt": "2027-01-31T03:59:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/884460813300010049?group_id=311675",
+        "category": "limited_event",
+        "activityTags": [
+          "sign-in"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai"
+      },
+      "adoptedValue": {
+        "remoteKey": "event:4.8:gift-of-odyssey",
+        "title": "巡星之礼",
+        "startsAt": "2026-12-23T11:00:00+08:00",
+        "endsAt": "2027-01-31T03:59:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/884460813300010049?group_id=311675",
+        "category": "limited_event",
+        "activityTags": [
+          "sign-in"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai",
+        "availability": {
+          "participation": "multi_day"
+        }
+      },
+      "timePrecision": "not_applicable",
+      "sources": [
+        "https://www.taptap.cn/moment/884460813300010049?group_id=311675",
+        "https://www.taptap.cn/moment/884455331055275484?group_id=311675",
+        "https://www.taptap.cn/app/224267/topic?type=official"
+      ],
+      "reason": "2026-12-22国服4.8更新说明及12月23日开服公告明确累计完成7日签到，领取10星轨专票与随宠伊埃斯，截止1月31日03:59。个人累计签到日数不可一次完成，设multi_day；没有统一最后一批定时开放，不设fullyOpenAt，未确认每天失去单独奖励机会，不设daily。"
+    }
+  ],
+  "manualCoverage": {
+    "checkedSources": [
+      "https://www.taptap.cn/moment/884460813300010049?group_id=311675",
+      "https://www.taptap.cn/moment/884455331055275484?group_id=311675",
+      "https://www.taptap.cn/app/224267/topic?type=official"
+    ],
+    "scope": "指定旧条目已按可证事实校正；近期列表仅快速筛查，保留原定全范围节点",
+    "pending": [],
+    "followUpScheduleUnchanged": true
+  },
+  "futureMaintenanceRule": "所有游戏统一执行：每个活动独立核对最后定时开放和可否补做；预告只有起止先收录，单项规则/开放日定向复核含图表与既有条目，有分阶段但末日未知写phased，核实后沿原键校正；每日机会不可补才daily、累计多日multi_day；个人进度解锁或前批失效不标全开。"
+}

@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "gameId": "genshin",
+  "nodeKeys": [],
+  "manualCorrection": true,
+  "baseMainSha": "9705458ce6113476bacb8b7edcf64288a1441df2",
+  "checkedAt": "2027-01-01T02:39:05Z",
+  "scope": "用户授权的即时旧条目纠错；只核对指定国服活动的时间门槛和参与限制，快速扫查近期官方公告，不视为完整定时节点审计、不改排期或关闭已有补查。",
+  "auditComplete": false,
+  "unresolvedDecisionCount": 0,
+  "catalogChanged": true,
+  "catalogRevision": "2027-01-01.activity-availability-corrections",
+  "catalogSha256": "3274ab5a43c2921236aa3951b95abede47a3405e03d5b71c45cdf6a0391cc042",
+  "sources": [
+    "https://www.taptap.cn/moment/886931049454502782?group_id=201765",
+    "https://img2-tc.tapimg.com/moment/etag/tc_1798513470344_f58afa0378a2d582.png/_tap_ugc.jpg",
+    "https://www.taptap.cn/moment/887300825066506531?group_id=201765",
+    "https://www.taptap.cn/app/168332/topic?sort=created&type=official"
+  ],
+  "priorEvidence": [
+    "catalog-research/cloud/genshin-7-2-version-end-20261216.json"
+  ],
+  "pending": [],
+  "decisions": [
+    {
+      "key": "event:7.3:song-of-wind-and-flowers",
+      "target": "events",
+      "status": "resolved",
+      "correctionReason": "当前已收录的活动缺少独立的最后时间门槛或参与限制标记；用户要求即时修正，不等后半。",
+      "oldValue": {
+        "remoteKey": "event:7.3:song-of-wind-and-flowers",
+        "title": "风之歌与花之名",
+        "startsAt": "2026-12-31T10:00:00+08:00",
+        "endsAt": "2027-01-18T03:59:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/881485098325641776?group_id=201765",
+        "category": "limited_event",
+        "activityTags": [
+          "festival",
+          "challenge"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai"
+      },
+      "adoptedValue": {
+        "remoteKey": "event:7.3:song-of-wind-and-flowers",
+        "title": "风之歌与花之名",
+        "startsAt": "2026-12-31T10:00:00+08:00",
+        "endsAt": "2027-01-18T03:59:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/881485098325641776?group_id=201765",
+        "category": "limited_event",
+        "activityTags": [
+          "festival",
+          "challenge"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai",
+        "availability": {
+          "fullyOpenAt": "2027-01-04T04:00:00+08:00"
+        }
+      },
+      "timePrecision": "exact",
+      "sources": [
+        "https://www.taptap.cn/moment/886931049454502782?group_id=201765",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1798513470344_f58afa0378a2d582.png/_tap_ugc.jpg",
+        "https://www.taptap.cn/moment/887300825066506531?group_id=201765",
+        "https://www.taptap.cn/app/168332/topic?sort=created&type=official"
+      ],
+      "reason": "2026-12-29 西风快报员国服单项规则的活动时间图：三阶段依次为12月31日10:00、1月2日04:00、1月4日04:00；统一结束1月18日03:59。最后时间门槛是第三阶段，保留精确时区时刻。玩法说明为完成挑战累计庆典氛围，未见每日失效或必须跨日证据，不额外标 participation。"
+    }
+  ],
+  "manualCoverage": {
+    "checkedSources": [
+      "https://www.taptap.cn/moment/886931049454502782?group_id=201765",
+      "https://img2-tc.tapimg.com/moment/etag/tc_1798513470344_f58afa0378a2d582.png/_tap_ugc.jpg",
+      "https://www.taptap.cn/moment/887300825066506531?group_id=201765",
+      "https://www.taptap.cn/app/168332/topic?sort=created&type=official"
+    ],
+    "scope": "指定旧条目已按可证事实校正；近期列表仅快速筛查，保留原定全范围节点",
+    "pending": [],
+    "followUpScheduleUnchanged": true
+  },
+  "futureMaintenanceRule": "所有游戏统一执行：每个活动独立核对最后定时开放和可否补做；预告只有起止先收录，单项规则/开放日定向复核含图表与既有条目，有分阶段但末日未知写phased，核实后沿原键校正；每日机会不可补才daily、累计多日multi_day；个人进度解锁或前批失效不标全开。"
+}
