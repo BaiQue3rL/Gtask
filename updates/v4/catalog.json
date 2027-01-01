@@ -1,7 +1,7 @@
 {
   "schemaVersion": 4,
-  "revision": "2027-01-01.activity-availability-corrections",
-  "publishedAt": "2027-01-01T02:39:05Z",
+  "revision": "2027-01-01.zenless-3.4-second-half",
+  "publishedAt": "2027-01-01T10:00:00Z",
   "games": [
     {
       "gameId": "genshin",
@@ -1771,6 +1771,53 @@
           "periodKey": "labyrinth-commissions:2026-12-21",
           "scheduleKind": "remote_schedule",
           "weeklyRewards": true,
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.4:surprise-delivery",
+          "title": "惊喜派送中",
+          "startsAt": "2027-01-01T10:00:00+08:00",
+          "endsAt": "2027-01-12T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/887278428951153009?group_id=330333",
+          "category": "limited_event",
+          "availability": {
+            "participation": "multi_day"
+          },
+          "activityTags": [
+            "sign-in"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.4:snapshot-hotspot-tracking",
+          "title": "咔嚓！热点追踪！",
+          "startsAt": "2027-01-01T10:00:00+08:00",
+          "endsAt": "2027-01-12T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/887279492794419027?group_id=330333",
+          "category": "limited_event",
+          "availability": {
+            "fullyOpenAt": "2027-01-06"
+          },
+          "activityTags": [
+            "combat",
+            "photography"
+          ],
+          "scheduleKind": "fixed_window",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "remoteKey": "event:3.4:combat-simulation-bounty",
+          "title": "数据悬赏-实战模拟",
+          "startsAt": "2027-01-07T04:00:00+08:00",
+          "endsAt": "2027-01-12T03:59:00+08:00",
+          "sourceUrl": "https://www.taptap.cn/moment/876883340051874263?group_id=330333",
+          "category": "limited_event",
+          "activityTags": [
+            "combat",
+            "double-reward"
+          ],
+          "scheduleKind": "fixed_window",
           "timeZone": "Asia/Shanghai"
         }
       ],

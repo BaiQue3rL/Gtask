@@ -90,9 +90,12 @@
       "sources": [
         "https://zenless.hoyoverse.com/zh-cn/news/167400",
         "https://www.taptap.cn/game-event/14137",
-        "https://www.taptap.cn/moment/877105911565388181?group_id=330333"
+        "https://www.taptap.cn/moment/877105911565388181?group_id=330333",
+        "https://www.taptap.cn/moment/887743955867799301?group_id=330333",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1798707449616_349a8652ef9434aa.jpg/_tap_ugc.jpg",
+        "https://www.taptap.cn/moment/887277562307282152?group_id=330333"
       ],
-      "checkedAt": "2026-12-02T10:06:49.227Z"
+      "checkedAt": "2027-01-01T10:00:00Z"
     },
     {
       "gameId": "silver-palace",
@@ -329,12 +332,14 @@
     {
       "gameId": "zenless",
       "periodKey": "3.4",
-      "reason": "官方前瞻给出1月1日的后段调频日期，但本轮未取得国服官方适用于整体下半的精确切换时刻。",
+      "reason": "官方下期公告确认1月1日已开启，活动10:00、频段12:00分属不同事项；整体边界时分未证，保留日期精度。卡芙卡1月21日14:59、爱丽丝1月12日14:59为各频段，不替代3.4版本结束或统一半场边界。",
       "checkedSources": [
-        "https://zenless.hoyoverse.com/zh-cn/news/167400",
-        "https://www.taptap.cn/moment/877105911565388181?group_id=330333"
+        "https://www.taptap.cn/moment/887743955867799301?group_id=330333",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1798707449616_349a8652ef9434aa.jpg/_tap_ugc.jpg",
+        "https://www.taptap.cn/moment/887277562307282152?group_id=330333",
+        "https://www.taptap.cn/moment/876883340051874263?group_id=330333"
       ],
-      "checkedAt": "2026-12-02T10:06:49.227Z"
+      "checkedAt": "2027-01-01T10:00:00Z"
     },
     {
       "gameId": "wuthering-waves",
@@ -600,6 +605,24 @@
       "evidencePath": "catalog-research/cloud/star-rail-4-7-version-end-20261223.json",
       "completedAt": "2026-12-23T10:01:13Z",
       "notes": "4.8上半五项活动、千星城异容所及40天版更例外；三轮周期已核与42天规则一致。位面分裂独立公告后续补查；交错的旋律5.0版末暂据常规周期。"
+    },
+    {
+      "key": "zenless/3.4/first_half_end",
+      "gameId": "zenless",
+      "periodKey": "3.4",
+      "node": "first_half_end",
+      "boundaryAt": "2027-01-01T11:00:00+08:00",
+      "status": "published",
+      "attempts": 1,
+      "updatedAt": "2027-01-01T10:00:00Z",
+      "retryAt": null,
+      "branch": "codex/cloud-baseline/zenless-3-4-second-half-20270101",
+      "pullRequestUrl": null,
+      "catalogRevision": "2027-01-01.zenless-3.4-second-half",
+      "catalogSha256": "6901173d3e7394c2f711cdb2c2c067376a43a1b3e1930c1c6c0d207949b0e09b",
+      "evidencePath": "catalog-research/cloud/zenless-3-4-second-half-20270101.json",
+      "completedAt": "2027-01-01T10:00:00Z",
+      "notes": "3.4下半三项有官方起止活动已据同一编译发布：惊喜派送中7日累计、咔嚓热点追踪六关逐日，末批日期1月6日、数据悬赏1月7日开启。此状态表示交付完成，研究仍partial，历史拟境湮灭战与480签到缺口保留；1月6日定向补查最后时分/补做及双倍独立规则。不改其他游戏与原定版本窗口。"
     }
   ],
   "followUps": [
@@ -660,6 +683,27 @@
         "https://www.taptap.cn/moment/887704263554237339?group_id=955839",
         "https://silverpalace.life/zh-hans/database/sign-in/",
         "https://silvernia.dev/zh-tw/guides/reputation-farming/"
+      ]
+    },
+    {
+      "gameId": "zenless",
+      "key": "3.4-final-stage-bounty-notices-20270106",
+      "targets": [
+        "events"
+      ],
+      "remoteKeys": [
+        "event:3.4:snapshot-hotspot-tracking",
+        "event:3.4:combat-simulation-bounty"
+      ],
+      "reviewAt": "2027-01-06T18:00:00+08:00",
+      "checkedAt": "2027-01-01T10:00:00Z",
+      "reason": "1月6日预计热点追踪第6批定时开放，核验国服实际时分及补做；数据悬赏1月7日04:00开，按预计独立规则发布或开放日校核每日次数/重置，确认后同键更新。此节点前后只存在这一批已知下半活动待规则，已确认起止先发布。",
+      "sources": [
+        "https://www.taptap.cn/moment/887279492794419027?group_id=330333",
+        "https://www.taptap.cn/moment/887743955867799301?group_id=330333",
+        "https://img2-tc.tapimg.com/moment/etag/tc_1798707449616_349a8652ef9434aa.jpg/_tap_ugc.jpg",
+        "https://www.taptap.cn/moment/876883340051874263?group_id=330333",
+        "https://www.taptap.cn/app/234493/topic?type=official"
       ]
     }
   ]
