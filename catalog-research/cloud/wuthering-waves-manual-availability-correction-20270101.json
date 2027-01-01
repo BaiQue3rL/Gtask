@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "gameId": "wuthering-waves",
+  "nodeKeys": [],
+  "manualCorrection": true,
+  "baseMainSha": "9705458ce6113476bacb8b7edcf64288a1441df2",
+  "checkedAt": "2027-01-01T02:39:05Z",
+  "scope": "用户授权的即时旧条目纠错；只核对指定国服活动的时间门槛和参与限制，快速扫查近期官方公告，不视为完整定时节点审计、不改排期或关闭已有补查。",
+  "auditComplete": false,
+  "unresolvedDecisionCount": 1,
+  "catalogChanged": true,
+  "catalogRevision": "2027-01-01.activity-availability-corrections",
+  "catalogSha256": "3274ab5a43c2921236aa3951b95abede47a3405e03d5b71c45cdf6a0391cc042",
+  "sources": [
+    "https://www.taptap.cn/moment/887383044531422302",
+    "https://mc.kurogames.com/main/news/detail/6045",
+    "https://nod.wiki/zh-cn/wuthering-waves/wiki/events/112600001",
+    "https://www.taptap.cn/app/234280/topic?type=official"
+  ],
+  "priorEvidence": [
+    "catalog-research/cloud/wuthering-waves-3-8-version-end-20261222.json"
+  ],
+  "pending": [
+    "准确末批开放时分及往日委托的补做条件未获国服明确证据；日期已核实，参与限制保持未知。后续按原维护流程在有单项规则/开放证据时复核，不改排期。"
+  ],
+  "decisions": [
+    {
+      "key": "ww:event:4.0:traces-of-the-past",
+      "target": "events",
+      "status": "resolved",
+      "correctionReason": "当前已收录的活动缺少独立的最后时间门槛或参与限制标记；用户要求即时修正，不等后半。",
+      "oldValue": {
+        "remoteKey": "ww:event:4.0:traces-of-the-past",
+        "title": "昔影寻踪",
+        "startsAt": "2026-12-31T04:00:00+08:00",
+        "endsAt": "2027-01-14T03:59:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+        "category": "limited_event",
+        "activityTags": [
+          "exploration",
+          "photography",
+          "puzzle"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai"
+      },
+      "adoptedValue": {
+        "remoteKey": "ww:event:4.0:traces-of-the-past",
+        "title": "昔影寻踪",
+        "startsAt": "2026-12-31T04:00:00+08:00",
+        "endsAt": "2027-01-14T03:59:00+08:00",
+        "sourceUrl": "https://www.taptap.cn/moment/884388036517824123?group_id=330015",
+        "category": "limited_event",
+        "activityTags": [
+          "exploration",
+          "photography",
+          "puzzle"
+        ],
+        "scheduleKind": "fixed_window",
+        "timeZone": "Asia/Shanghai",
+        "availability": {
+          "fullyOpenAt": "2027-01-06"
+        }
+      },
+      "timePrecision": "date",
+      "sources": [
+        "https://www.taptap.cn/moment/887383044531422302",
+        "https://mc.kurogames.com/main/news/detail/6045",
+        "https://nod.wiki/zh-cn/wuthering-waves/wiki/events/112600001",
+        "https://www.taptap.cn/app/234280/topic?type=official"
+      ],
+      "reason": "国服4.0版本说明与12月30日鸣潮官方单项规则确认12月31日04:00至1月14日03:59，每天发两份委托。第三方NOD简中表虽标国际服服务器时间，列出第1至第7天、14份普通/困难关卡，其星声400和封装箱数量与国服官方奖励一致，支持同一活动结构；依国服首日12/31加六日推得第七批1/6。没有国服逐批时分证据，仅写日期。官方猜测次数不限，未明言往日委托失效，亦未证明需在多个实际参与日完成，故不标daily或multi_day，暂不声称可一次补做。"
+    }
+  ],
+  "manualCoverage": {
+    "checkedSources": [
+      "https://www.taptap.cn/moment/887383044531422302",
+      "https://mc.kurogames.com/main/news/detail/6045",
+      "https://nod.wiki/zh-cn/wuthering-waves/wiki/events/112600001",
+      "https://www.taptap.cn/app/234280/topic?type=official"
+    ],
+    "scope": "指定旧条目已按可证事实校正；近期列表仅快速筛查，保留原定全范围节点",
+    "pending": [
+      "准确末批开放时分及往日委托的补做条件未获国服明确证据；日期已核实，参与限制保持未知。后续按原维护流程在有单项规则/开放证据时复核，不改排期。"
+    ],
+    "followUpScheduleUnchanged": true
+  },
+  "futureMaintenanceRule": "所有游戏统一执行：每个活动独立核对最后定时开放和可否补做；预告只有起止先收录，单项规则/开放日定向复核含图表与既有条目，有分阶段但末日未知写phased，核实后沿原键校正；每日机会不可补才daily、累计多日multi_day；个人进度解锁或前批失效不标全开。"
+}
